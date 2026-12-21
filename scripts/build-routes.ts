@@ -1,7 +1,7 @@
 /**
  * Writes one static page per profile and language after `vite build`.
  *
- * GitHub Pages has no rewrites, so /data-scientist/ needs its own index.html.
+ * GitHub Pages has no rewrites, so /data-engineer/ needs its own index.html.
  * Each copy gets its own <html lang>, title, description, canonical URL, Open
  * Graph tags and hreflang links to the same page in the other language. The app
  * reads the path at runtime and shows only that profile.

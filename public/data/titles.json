@@ -7,10 +7,6 @@
     "de": {
       "es": "Senior Data Engineer (Databricks)",
       "en": "Senior Data Engineer (Databricks)"
-    },
-    "ds": {
-      "es": "Senior Data Scientist",
-      "en": "Senior Data Scientist"
     }
   },
   "taglines": {
@@ -21,15 +17,10 @@
     "de": {
       "es": "Construyo el lakehouse y los pipelines que alimentan modelos, audiencias y productos de datos.",
       "en": "I build the lakehouse and the pipelines that feed models, audiences and data products."
-    },
-    "ds": {
-      "es": "Convierto preguntas de negocio en modelos y en respuestas claras.",
-      "en": "I turn business questions into models and clear answers."
     }
   },
   "descriptions": {
     "ml": "Perfil ML Engineer (web y PDF por defecto): productos de datos e IA en Databricks, desarrollo con agentes (Claude Code, MCP).",
-    "de": "Perfil Data Engineering: Databricks (Delta, jobs, IaC), ETL, GCP y BigQuery.",
-    "ds": "Perfil Data Science: ML profundo, GANs, investigación publicada y análisis avanzado."
+    "de": "Perfil Data Engineering: Databricks (Delta, jobs, IaC), ETL, GCP y BigQuery."
   }
 }

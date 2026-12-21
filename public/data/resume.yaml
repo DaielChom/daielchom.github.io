@@ -3,13 +3,13 @@
 # =============================================================================
 # Este archivo es la fuente única de datos para:
 # - El sitio web (versión completa - perfil ML Engineer)
-# - PDFs del CV (3 versiones: ml, de, ds)
+# - PDFs del CV (2 versiones: ml, de). El perfil Data Scientist se retiró en 2026-12:
+#   la experiencia es sobre todo de ingeniería y no se postula a ofertas de DS.
 # - Ambos idiomas (español e inglés)
 # 
 # PERFILES DISPONIBLES:
 # - ml: ML Engineer (web + PDF por defecto)
 # - de: Data Engineer (PDF especializado)
-# - ds: Data Scientist (PDF especializado)
 #
 # REGLA DE LOS PERFILES: una sola historia con distinto énfasis.
 # - Los hechos y los cargos son los mismos en todos los perfiles. Solo cambian el
@@ -27,7 +27,6 @@ meta:
   profiles:
     - ml  # Para web y PDF por defecto
     - de      # Data Engineer
-    - ds      # Data Scientist
 
 # -----------------------------------------------------------------------------
 # INFORMACIÓN PERSONAL
@@ -85,17 +84,6 @@ summary:
         data lake, co-led its migration to Databricks, and now design the serving layer to Postgres and Redis, CI/CD for 7
         repositories, and the marketing audience engine, all with Terraform. I led the team's adoption of LLM agents with
         human review.
-    ds:
-      es: >-
-        Data Scientist con más de 8 años convirtiendo el comportamiento de los clientes en decisiones. En Farmatodo segmenté
-        a millones de clientes en dos países, diseñé un churn calibrado al ciclo de compra de cada uno y alertas de stock
-        priorizadas por venta perdida y evaluadas contra un grupo de control. Investigación publicada en modelos generativos
-        (GANs) aplicados a trading.
-      en: >-
-        Data Scientist with 8+ years turning customer behavior into decisions. At Farmatodo I segmented millions of
-        customers in two countries, designed churn calibrated to each customer's purchase cycle, and built stock alerts
-        ranked by lost sales and tested against a control group. Published research on generative models (GANs) for
-        trading.
 
   # Versión completa para la sección "Sobre mí" de la web
   full:
@@ -126,7 +114,6 @@ summary:
 # Estructura de highlights por perfil:
 # - ml: Web y PDF ML Engineer (producción, Databricks, MLOps)
 # - de: PDF Data Engineer
-# - ds: PDF Data Scientist (investigación y modelado)
 # -----------------------------------------------------------------------------
 experience:
   - company: "Farmatodo"
@@ -135,7 +122,6 @@ experience:
     title:
       ml: { es: "Data Scientist (ML & Data Platform)", en: "Data Scientist (ML & Data Platform)" }
       de: { es: "Data Scientist (ML & Data Platform)", en: "Data Scientist (ML & Data Platform)" }
-      ds: { es: "Data Scientist (ML & Data Platform)", en: "Data Scientist (ML & Data Platform)" }
     startDate: "2023-04"
     endDate: null  # null = presente/current
     # Viñetas de 1 a 2 líneas: verbo + qué + resultado, y la tecnología al final.
@@ -180,25 +166,6 @@ experience:
           - "2025: co-led the BigQuery-to-Databricks migration: Terraform-defined jobs, medallion layers in Unity Catalog, a canonical customer domain, and daily exports to Braze and Amplitude"
           - "2024: built the domain data lake (items, customers, events, sales) on BigQuery and Cloud SQL, ingesting from Oracle, Braze Currents (Cloud Functions, Airflow), Amplitude, Talon.One, and Qualtrics"
           - "2023: wrote the team's engineering standards: layered, versioned Python libraries per source (BigQuery, Oracle, Braze, Amplitude, Datastore), a hexagonal ETL template, and required process docs"
-      ds:
-        es:
-          - "Segmenté a millones de clientes de dos países en 7 segmentos con nombre de negocio (PCA, KMeans); elegí k con Silhouette, Davies-Bouldin y Calinski-Harabasz y medí la estabilidad con ARI"
-          - "Diseñé un churn por ciclo de compra para cerca de 2 millones de clientes con hábito, con umbrales p75/p90 propios y respaldo por segmento, validado contra una medida independiente; alimenta audiencias de retención"
-          - "Modelé la probabilidad de días sin venta por tienda e ítem, prioricé las alertas diarias de stock por venta perdida esperada y las evalué contra un grupo de control"
-          - "Construí la segmentación de tiendas con controles antes de publicar: silhouette en holdout, caída máxima entre entrenamiento y holdout, 5 particiones y estabilidad con ARI, con k elegido para que negocio la interprete"
-          - "Medí la atribución de banners, carruseles y sugeridos a compras en ventanas de 1 a 6 días, con deduplicación de identidad entre plataformas y la lectura de una prueba A/B por segmentos"
-          - "Creé rasgos de cliente para marketing: recencia por canal, unos 20 need states y día estimado de recompra de medicamentos, que habilitan audiencias de retención y retail media"
-          - "Apliqué agentes LLM al análisis: una skill de Claude Code que consulta KPIs corporativos por el MCP de Databricks Genie, con validación automática de Spark SQL"
-          - "2023–2025: análisis de canasta, atribución de banners y content cards (Braze, Amplitude), afinidad por categoría en 15 atributos para personalizar campañas y afinidad de promociones para el recomendador"
-        en:
-          - "Segmented millions of customers in two countries into 7 business-named segments (PCA, KMeans); selected k with Silhouette, Davies-Bouldin, and Calinski-Harabasz and measured stability with ARI"
-          - "Designed purchase-cycle churn for ~2M habitual customers with per-customer p75/p90 thresholds and a segment fallback, validated against an independent measure; it feeds retention audiences"
-          - "Modeled the probability of zero-sales days per store and item, ranked daily stock alerts by expected lost sales, and evaluated them against a control group"
-          - "Built store segmentation with pre-publish quality gates: holdout silhouette, a maximum train-to-holdout drop, 5 splits, and ARI stability, choosing k for business interpretability"
-          - "Measured attribution of banners, carousels, and recommendations to purchases over 1-to-6-day windows, with cross-platform identity deduplication and a segment-level A/B test readout"
-          - "Engineered customer features for marketing: recency by channel, ~20 need states, and predicted medication refill day, enabling retention and retail-media audiences"
-          - "Applied LLM agents to analysis: a Claude Code skill that queries corporate KPIs through the Databricks Genie MCP server, with automated Spark SQL validation"
-          - "2023–2025: market basket analysis, banner and content-card attribution (Braze, Amplitude), 15-attribute category affinity for personalization, and promotion affinity for the recommender"
     keywords:
       - "Python"
       - "SQL"
@@ -226,9 +193,6 @@ experience:
       de:
         es: "Data Engineer"
         en: "Data Engineer"
-      ds:
-        es: "Data Engineer"
-        en: "Data Engineer"
     startDate: "2022-05"
     endDate: "2023-04"
     highlights:
@@ -252,13 +216,6 @@ experience:
           - "Migrated Python pipelines to Cloudera CDP Public Cloud, adjusting dependencies and deployment so they scaled with load"
           - "Deployed Django APIs on AWS (DynamoDB, Glue, S3, CloudFormation) that exposed data-lake data and operations to other teams in the bank"
           - "Reviewed code and applied tests and quality checks before every production deployment"
-      ds:
-        es:
-          - "Mantuve y evolucioné el data warehouse corporativo de Bancolombia: jobs batch en SQL y Python, ajustes al modelo dimensional e ingestas nuevas que pedía negocio"
-          - "Desplegué APIs en Django sobre AWS (DynamoDB, Glue, S3, CloudFormation) que exponían datos y operaciones del data lake a otros equipos del banco"
-        en:
-          - "Maintained and evolved Bancolombia's enterprise data warehouse: SQL and Python batch jobs, dimensional model changes, and new ingestion requested by the business"
-          - "Deployed Django APIs on AWS (DynamoDB, Glue, S3, CloudFormation) that exposed data-lake data and operations to other teams in the bank"
     keywords:
       - "Python"
       - "AWS"
@@ -278,7 +235,6 @@ experience:
     title:
       ml: { es: "Data Scientist", en: "Data Scientist" }
       de: { es: "Data Scientist", en: "Data Scientist" }
-      ds: { es: "Data Scientist", en: "Data Scientist" }
     startDate: "2018-08"
     endDate: "2022-04"
     highlights:
@@ -302,17 +258,6 @@ experience:
           - "Built the real-time trading strategy simulator, the market-data pipelines that fed it, and the monitoring of strategies in production"
           - "ETLs for financial market data behind the metals, energy, and agri models"
           - "Processing of high-resolution satellite imagery for predictive models"
-      ds:
-        es:
-          - "Investigué datos sintéticos con GANs para mejorar las predicciones de trading; fue mi tesis de maestría y una publicación indexada (RIBAF, 2022)"
-          - "Modelos de predicción de mercados con TensorFlow y PyTorch para estrategias de trading en metales, energía y agro, usados por el desk de trading"
-          - "Modelos predictivos para posicionar cartera en el mercado eléctrico español"
-          - "Visión por computador con CNNs sobre imágenes satelitales de alta resolución"
-        en:
-          - "Researched synthetic data with GANs to improve trading predictions; it became my master's thesis and an indexed publication (RIBAF, 2022)"
-          - "Market prediction models in TensorFlow and PyTorch for trading strategies in metals, energy, and agri, used by the trading desk"
-          - "Predictive models for portfolio positioning in the Spanish power market"
-          - "Computer vision with CNNs on high-resolution satellite imagery"
     keywords:
       - "Python"
       - "Deep Learning"
@@ -333,9 +278,6 @@ experience:
       de:
         es: "Desarrollador"
         en: "Developer"
-      ds:
-        es: "Desarrollador"
-        en: "Developer"
     startDate: "2017-09"
     endDate: "2018-06"
     highlights:
@@ -347,13 +289,6 @@ experience:
           - "Automated MOOC grading in Python (MOOC-Grader), cutting manual work for faculty and keeping a per-student trail"
           - "Connected assessments to the Google Sheets API so program coordinators could follow grades and metrics"
       de:
-        es:
-          - "Automaticé la calificación de cursos MOOC con Python (MOOC-Grader), lo que redujo el trabajo manual de los docentes y dejó trazabilidad por estudiante"
-          - "Conecté las evaluaciones a la API de Google Sheets para que la coordinación siguiera notas y métricas del programa"
-        en:
-          - "Automated MOOC grading in Python (MOOC-Grader), cutting manual work for faculty and keeping a per-student trail"
-          - "Connected assessments to the Google Sheets API so program coordinators could follow grades and metrics"
-      ds:
         es:
           - "Automaticé la calificación de cursos MOOC con Python (MOOC-Grader), lo que redujo el trabajo manual de los docentes y dejó trazabilidad por estudiante"
           - "Conecté las evaluaciones a la API de Google Sheets para que la coordinación siguiera notas y métricas del programa"
@@ -375,9 +310,6 @@ experience:
       de:
         es: "Desarrollador Backend"
         en: "Backend Developer"
-      ds:
-        es: "Desarrollador Backend"
-        en: "Backend Developer"
     startDate: "2017-02"
     endDate: "2017-10"
     highlights:
@@ -389,13 +321,6 @@ experience:
           - "Built the Flask backend of a cultural-events chatbot that pulled events from the Facebook Graph API"
           - "Normalized and validated each event's data so the bot answered with consistent information"
       de:
-        es:
-          - "Construí en Flask el backend de un chatbot de eventos culturales, que tomaba los eventos de la API de Facebook Graph"
-          - "Normalicé y validé los datos de cada evento para que el bot respondiera con información consistente"
-        en:
-          - "Built the Flask backend of a cultural-events chatbot that pulled events from the Facebook Graph API"
-          - "Normalized and validated each event's data so the bot answered with consistent information"
-      ds:
         es:
           - "Construí en Flask el backend de un chatbot de eventos culturales, que tomaba los eventos de la API de Facebook Graph"
           - "Normalicé y validé los datos de cada evento para que el bot respondiera con información consistente"
@@ -418,9 +343,6 @@ experience:
       de:
         es: "Administrador de Sala de Cómputo"
         en: "Computer Room Administrator"
-      ds:
-        es: "Administrador de Sala de Cómputo"
-        en: "Computer Room Administrator"
     startDate: "2016-07"
     endDate: "2017-06"
     highlights:
@@ -430,11 +352,6 @@ experience:
         en:
           - "Kept the School of Mathematics computer rooms running and supported faculty and students"
       de:
-        es:
-          - "Mantuve operativas las salas de cómputo de la Escuela de Matemáticas y di soporte a docentes y estudiantes"
-        en:
-          - "Kept the School of Mathematics computer rooms running and supported faculty and students"
-      ds:
         es:
           - "Mantuve operativas las salas de cómputo de la Escuela de Matemáticas y di soporte a docentes y estudiantes"
         en:
@@ -529,16 +446,15 @@ certifications:
     date: "2019-07"
     kind: program
     certificate: "https://1drv.ms/b/c/9240cee7dbe6363d/IQCdI6UMmHbaTLD4x05eiPqqART166xwbBQQb3rzdI0P0mQ?e=KbaCbT"
-    profiles: ["ml", "ds"]
-    pdf: ["ml", "ds"]
+    profiles: ["ml"]
+    pdf: ["ml"]
 
   - name: "DeepLearning.AI TensorFlow Developer Professional Certificate"
     issuer: "DeepLearning.AI · Coursera"
     date: "2019-10"
     kind: program
     certificate: "https://1drv.ms/b/c/9240cee7dbe6363d/IQAbhQ4tIfpxRJbnJ3fISSOgAUtG5Ee_JA8HH6z2Jwlw_S8?e=wgs84i"
-    profiles: ["ml", "ds"]
-    pdf: ["ds"]  # en ml lo reemplaza un curso de Databricks reciente
+    profiles: ["ml"]
 
   # === DATABRICKS Y SPARK ===
   - name: "Get Started with Databricks for Machine Learning"
@@ -546,7 +462,7 @@ certifications:
     date: "2026-05"
     kind: course
     certificate: null
-    profiles: ["ml", "de", "ds"]
+    profiles: ["ml", "de"]
     pdf: ["ml"]
 
   - name: "Databricks and Apache Spark: From Zero to Expert"
@@ -571,7 +487,7 @@ certifications:
     date: "2024-09"
     kind: course
     certificate: "https://1drv.ms/b/c/9240cee7dbe6363d/EZh0oJjmJStJkpLx9umr6zcBwERGQJhzy80xEibq8gOJZA?e=xb8EWS"
-    profiles: ["ml", "de", "ds"]
+    profiles: ["ml", "de"]
     pdf: ["ml"]
 
   # === MACHINE LEARNING ===
@@ -580,30 +496,28 @@ certifications:
     date: "2021-06"
     kind: course
     certificate: null
-    profiles: ["ml", "ds"]
-    pdf: ["ds"]
+    profiles: ["ml"]
 
   - name: "Machine Learning with Python"
     issuer: "Coursera"
     date: "2024-07"
     kind: course
     certificate: "https://1drv.ms/b/c/9240cee7dbe6363d/EfE451mhSilCin8WI9fFPucBXO7lr0_Hznpku8AGQAuz4g?e=nQmhoi"
-    profiles: ["ml", "ds"]
-    pdf: ["ds"]
+    profiles: ["ml"]
 
   - name: "TensorFlow on Google Cloud"
     issuer: "Google Cloud Skills Boost"
     date: "2024-04"
     kind: course
     certificate: null
-    profiles: ["ml", "ds"]
+    profiles: ["ml"]
 
   - name: "Big Data and Machine Learning Fundamentals"
     issuer: "Google Cloud Skills Boost"
     date: "2023-11"
     kind: course
     certificate: null
-    profiles: ["ml", "de", "ds"]
+    profiles: ["ml", "de"]
 
   - name: "Launching into Machine Learning"
     issuer: "Google Cloud Skills Boost"
@@ -642,14 +556,14 @@ certifications:
     date: "2025-08"
     kind: course
     certificate: "https://1drv.ms/b/c/9240cee7dbe6363d/ES9Pbm4fTdVBtkDIPinFdeABXQl1Wj6hR2g0KWkeJocG0Q?e=96o853"
-    profiles: ["de", "ds"]
+    profiles: ["de"]
 
   - name: "Master Course: Python Data Visualizations and Analysis"
     issuer: "Udemy"
     date: "2025-04"
     kind: course
     certificate: "https://1drv.ms/b/c/9240cee7dbe6363d/EdKSydrlSB9PotLbCtFOuIgBAT3aEJjP_5J8pZhiYpsNrw?e=tQbx3L"
-    profiles: ["ds"]
+    hidden: true  # era del perfil Data Scientist, retirado
 
   # === AWS (de la etapa en banca) ===
   - name: "AWS Cloud Technical Essentials"
@@ -671,7 +585,7 @@ certifications:
     date: "2022-11"
     kind: course
     certificate: null
-    profiles: ["de", "ds"]
+    profiles: ["de"]
 
   - name: "Getting Started with AWS Storage"
     issuer: "AWS Skill Builder"
@@ -735,7 +649,7 @@ certifications:
     date: "2025-08"
     kind: course
     certificate: "https://1drv.ms/b/c/9240cee7dbe6363d/EUuwenClmSBKkcUS9Zprhy4B69yfhgPKFvQTknS5WiTYww?e=QjeImg"
-    profiles: ["ml", "de", "ds"]
+    profiles: ["ml", "de"]
 
   - name: "Agile Practices for Software Engineering"
     issuer: "Udemy"
@@ -938,32 +852,6 @@ skills:
       items: ["CI/CD (GitHub Actions)", "Docker", "Git", "Linux", "Claude Code", "MCP", "Databricks Genie"]
       priority: 5
       profiles: ["de"]
-    # ===================== DATA SCIENTIST =====================
-    - name: { es: "Lenguajes y análisis", en: "Languages & analysis" }
-      category: "languages"
-      items: ["Python", "SQL", "Pandas", "NumPy", "Matplotlib", "Jupyter"]
-      priority: 1
-      profiles: ["ds"]
-    - name: { es: "Estadística y experimentación", en: "Statistics & experimentation" }
-      category: "stats"
-      items: ["A/B testing & control groups", "Clustering validation (Silhouette, Davies-Bouldin, ARI)", "PCA", "Attribution modeling", "Churn modeling", "Time Series"]
-      priority: 2
-      profiles: ["ds"]
-    - name: { es: "Machine Learning e IA", en: "Machine Learning & AI" }
-      category: "ml"
-      items: ["scikit-learn", "PyTorch", "TensorFlow", "KMeans", "Feature engineering", "GANs", "CNNs", "LLM agents (Claude Code, MCP)"]
-      priority: 3
-      profiles: ["ds"]
-    - name: { es: "Databricks y datos", en: "Databricks & data" }
-      category: "databricks"
-      items: ["Apache Spark / PySpark", "Delta Lake", "MLflow", "Unity Catalog", "Databricks Genie", "BigQuery"]
-      priority: 4
-      profiles: ["ds"]
-    - name: { es: "Herramientas", en: "Tools" }
-      category: "dev"
-      items: ["Git", "Docker", "CI/CD", "PostgreSQL", "Linux"]
-      priority: 5
-      profiles: ["ds"]
     # ===================== SOLO WEB =====================
     - name: { es: "Desarrollo Web", en: "Web Development" }
       category: "web"
@@ -989,7 +877,7 @@ publications:
     description:
       es: "Investigación sobre el uso de modelos generativos profundos (GANs) para generar datos sintéticos y mejorar tareas predictivas en estrategias de trading de commodities."
       en: "Research on leveraging deep generative models (GANs) to generate synthetic data and enhance predictive tasks in commodities trading strategies."
-    profiles: ["ml", "ds"]
+    profiles: ["ml"]
 
 # -----------------------------------------------------------------------------
 # VOLUNTARIADO
@@ -1026,12 +914,9 @@ volunteer:
 capabilities:
   - name: { es: "MLOps", en: "MLOps" }
     detail: { es: "MLflow · Asset Bundles", en: "MLflow · Asset Bundles" }
-    profiles: ["ml", "ds"]
+    profiles: ["ml"]
   - name: { es: "Lakehouse", en: "Lakehouse" }
     detail: { es: "Databricks · Delta · Spark", en: "Databricks · Delta · Spark" }
-  - name: { es: "Segmentación", en: "Segmentation" }
-    detail: { es: "Clustering · churn · ARI", en: "Clustering · churn · ARI" }
-    profiles: ["ds"]
   - name: { es: "Audiencias", en: "Audiences" }
     detail: { es: "Rasgos · SCD2 · Amplitude", en: "Traits · SCD2 · Amplitude" }
     profiles: ["ml", "de"]
@@ -1043,16 +928,13 @@ capabilities:
     profiles: ["ml"]
   - name: { es: "Deep learning", en: "Deep learning" }
     detail: { es: "TensorFlow · PyTorch · GANs", en: "TensorFlow · PyTorch · GANs" }
-    profiles: ["ml", "ds"]
+    profiles: ["ml"]
   - name: { es: "Nube", en: "Cloud" }
     detail: { es: "GCP · BigQuery · AWS", en: "GCP · BigQuery · AWS" }
     profiles: ["de"]
   - name: { es: "Calidad de datos", en: "Data quality" }
     detail: { es: "Contratos · controles · alertas", en: "Contracts · checks · alerts" }
     profiles: ["de"]
-  - name: { es: "Experimentos", en: "Experiments" }
-    detail: { es: "A/B · grupos de control · atribución", en: "A/B · control groups · attribution" }
-    profiles: ["ds"]
   - name: { es: "Agentes de IA", en: "AI agents" }
     detail: { es: "Claude Code · MCP · Genie", en: "Claude Code · MCP · Genie" }
 
@@ -1080,4 +962,4 @@ projects:
         - "Security by design: unprivileged user, private network over Tailscale, inbound firewall closed, secrets out of git, spend cap and prompt-injection defenses"
         - "Watchdog and an operations runbook to recover it when it stops responding"
     tech: ["Claude (Anthropic API)", "Hermes Agent", "Telegram", "GitHub Actions", "systemd", "Tailscale", "Linux"]
-    profiles: ["ml", "de", "ds"]
+    profiles: ["ml", "de"]

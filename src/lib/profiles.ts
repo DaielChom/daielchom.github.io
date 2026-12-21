@@ -1,21 +1,19 @@
-// The three CV profiles, shared by the website and scripts/generate-pdf.ts.
+// The two CV profiles, shared by the website and scripts/generate-pdf.ts.
 
 import type { Language, LocalizedString, Profile } from '../types/resume';
 
-export const PROFILES: Profile[] = ['ml', 'de', 'ds'];
+export const PROFILES: Profile[] = ['ml', 'de'];
 
 /** Part of the PDF file name for each profile. */
 export const PROFILE_FILE_NAMES: Record<Profile, string> = {
   ml: 'MLEngineer',
   de: 'DataEngineer',
-  ds: 'DataScientist',
 };
 
 /** Short name shown on the profile switcher. */
 export const PROFILE_LABELS: Record<Profile, LocalizedString> = {
   ml: { es: 'ML Engineer', en: 'ML Engineer' },
   de: { es: 'Data Engineer', en: 'Data Engineer' },
-  ds: { es: 'Data Scientist', en: 'Data Scientist' },
 };
 
 export function cvFileName(profile: Profile, lang: Language): string {

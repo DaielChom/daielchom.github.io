@@ -5,21 +5,18 @@ import type { Language, Profile } from '@/types/resume';
  * step that writes a page per route, and the PDFs (each links to its page).
  *
  *   ML Engineer      /                   /en/
- *   Data Scientist   /data-scientist/    /en/data-scientist/
  *   Data Engineer    /data-engineer/     /en/data-engineer/
  */
 export const SITE_URL = 'https://daielchom.github.io';
 
 const SLUGS: Record<Profile, Record<Language, string>> = {
   ml: { es: '', en: '' },
-  ds: { es: 'data-scientist', en: 'data-scientist' },
   de: { es: 'data-engineer', en: 'data-engineer' },
 };
 
 /** The page title after the name, per profile. */
 export const PAGE_ROLES: Record<Profile, Record<Language, string>> = {
   ml: { es: 'Machine Learning Engineer', en: 'Machine Learning Engineer' },
-  ds: { es: 'Data Scientist', en: 'Data Scientist' },
   de: { es: 'Data Engineer', en: 'Data Engineer' },
 };
 
@@ -29,11 +26,11 @@ export interface Route {
 }
 
 /** Every page the build writes. */
-export const ROUTES: Route[] = (['ml', 'ds', 'de'] as Profile[]).flatMap((profile) =>
+export const ROUTES: Route[] = (['ml', 'de'] as Profile[]).flatMap((profile) =>
   (['es', 'en'] as Language[]).map((lang) => ({ profile, lang }))
 );
 
-/** The path of a page, always with a trailing slash: "/", "/en/data-scientist/". */
+/** The path of a page, always with a trailing slash: "/", "/en/data-engineer/". */
 export function pathFor(profile: Profile, lang: Language): string {
   const parts = [lang === 'en' ? 'en' : '', SLUGS[profile][lang]].filter(Boolean);
   return parts.length ? `/${parts.join('/')}/` : '/';
@@ -47,7 +44,7 @@ export function pageTitle(profile: Profile, lang: Language): string {
   return `Daniel Carvajal Patiño | ${PAGE_ROLES[profile][lang]}`;
 }
 
-/** Reads the page from a path. Unknown paths fall back to the ML page. */
+/** Reads the page from a path. Unknown paths (also the retired /data-scientist/) fall back to the ML page. */
 export function routeFromPath(pathname: string): Route {
   const segments = pathname.split('/').filter(Boolean);
   const lang: Language = segments[0] === 'en' ? 'en' : 'es';
@@ -62,7 +59,7 @@ export function legacyRedirect(search: string, current: Route): string | null {
   const perfil = params.get('perfil');
   const lang = params.get('lang');
   if (!perfil && !lang) return null;
-  const profile = (['ml', 'ds', 'de'] as Profile[]).includes(perfil as Profile) ? (perfil as Profile) : current.profile;
+  const profile = (['ml', 'de'] as Profile[]).includes(perfil as Profile) ? (perfil as Profile) : current.profile;
   const language: Language = lang === 'en' || lang === 'es' ? lang : current.lang;
   return pathFor(profile, language);
 }

@@ -2,15 +2,15 @@
 
 [![Deploy to GitHub Pages](https://github.com/DaielChom/daielchom.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/DaielChom/daielchom.github.io/actions/workflows/deploy.yml)
 
-Sitio personal bilingüe (español / inglés) con el CV en tres perfiles y sus PDFs para ATS, generados desde los mismos datos.
+Sitio personal bilingüe (español / inglés) con el CV en dos perfiles y sus PDFs para ATS, generados desde los mismos datos.
 
 **En vivo:** https://daielchom.github.io
 
 ## Qué hace
 
-- **Tres perfiles de CV:** ML Engineer (por defecto), Data Engineer y Data Scientist. Cuentan la misma historia con distinto énfasis: cambian el titular, la frase de portada, el resumen, los logros de cada trabajo, las capacidades, las habilidades, las certificaciones y el PDF que se descarga. Los hechos y los cargos son los mismos en todos.
-- **Seis páginas estáticas** (3 perfiles × 2 idiomas), cada una con su propia URL, título y metadatos para buscadores y redes.
-- **Seis PDFs** (3 perfiles × 2 idiomas), generados con `@react-pdf/renderer` en Helvetica y con texto seleccionable. Cada PDF enlaza a su página.
+- **Dos perfiles de CV:** ML Engineer (por defecto) y Data Engineer. Cuentan la misma historia con distinto énfasis: cambian el titular, la frase de portada, el resumen, los logros de cada trabajo, las capacidades, las habilidades, las certificaciones y el PDF que se descarga. Los hechos y los cargos son los mismos en todos.
+- **Cuatro páginas estáticas** (2 perfiles × 2 idiomas), cada una con su propia URL, título y metadatos para buscadores y redes.
+- **Cuatro PDFs** (2 perfiles × 2 idiomas), generados con `@react-pdf/renderer` en Helvetica y con texto seleccionable. Cada PDF enlaza a su página.
 - **Una sola fuente de datos:** `public/data/` alimenta la web (se importa al compilar) y el script de PDFs.
 
 ## Páginas
@@ -19,18 +19,17 @@ Sitio personal bilingüe (español / inglés) con el CV en tres perfiles y sus P
 |---|---|---|---|
 | ML Engineer (por defecto) | `/` | `/en/` | `CV_Daniel_Carvajal_MLEngineer_{ES,EN}.pdf` |
 | Data Engineer | `/data-engineer/` | `/en/data-engineer/` | `CV_Daniel_Carvajal_DataEngineer_{ES,EN}.pdf` |
-| Data Scientist | `/data-scientist/` | `/en/data-scientist/` | `CV_Daniel_Carvajal_DataScientist_{ES,EN}.pdf` |
 
-Las rutas se definen en `src/lib/routes.ts`. Después de compilar, `scripts/build-routes.ts` copia el `index.html` a cada carpeta y le pone su título, descripción, URL canónica y enlaces `hreflang`. El botón de idioma lleva a la página equivalente del otro idioma. Los enlaces viejos con `?perfil=de&lang=en` se redirigen a la página nueva.
+Las rutas se definen en `src/lib/routes.ts`. Después de compilar, `scripts/build-routes.ts` copia el `index.html` a cada carpeta y le pone su título, descripción, URL canónica y enlaces `hreflang`. El botón de idioma lleva a la página equivalente del otro idioma. Los enlaces viejos con `?perfil=de&lang=en` se redirigen a la página nueva. El perfil Data Scientist se retiró: `/data-scientist/` cae en `404.html` y la app muestra el perfil ML.
 
 ## Dónde cambian los textos
 
 | Qué | Archivo | Clave |
 |---|---|---|
 | Titular y frase de portada por perfil | `public/data/titles.json` | `titles`, `taglines` |
-| Resumen corto (portada y PDF) por perfil | `public/data/resume.yaml` | `summary.short.{ml,de,ds}` |
+| Resumen corto (portada y PDF) por perfil | `public/data/resume.yaml` | `summary.short.{ml,de}` |
 | Texto largo de "Sobre mí" (igual en todos) | `public/data/resume.yaml` | `summary.full` |
-| Logros de cada trabajo por perfil | `public/data/resume.yaml` | `experience[].highlights.{ml,de,ds}` |
+| Logros de cada trabajo por perfil | `public/data/resume.yaml` | `experience[].highlights.{ml,de}` |
 | Cargo de cada trabajo (igual en todos) | `public/data/resume.yaml` | `experience[].title` |
 | "Lo que hago", habilidades, certificaciones, proyectos | `public/data/resume.yaml` | `capabilities`, `skills`, `certifications`, `projects` (campo `profiles`) |
 | Textos de la interfaz (menús, botones, intro, contacto) | `public/data/labels.yaml` | por sección |
@@ -53,7 +52,7 @@ public/
   cv/                 # PDFs generados (no se versionan; el CI los genera)
   og-image.png        # Imagen para redes sociales
 scripts/
-  generate-pdf.ts     # Genera los 6 PDFs
+  generate-pdf.ts     # Genera los 4 PDFs
   check-pdfs.ts       # Comprueba que estén los 6 y ninguno pase de 2 páginas
   build-routes.ts     # Escribe una página por perfil e idioma después del build
 src/
@@ -77,14 +76,14 @@ src/
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run pdf:all    # genera los 6 PDFs en public/cv/
+npm run pdf:all    # genera los 4 PDFs en public/cv/
 npm run build      # build de producción en dist/
 npm run lint
 ```
 
 ## Editar el CV
 
-Todo está en `public/data/resume.yaml`. Los campos que varían por perfil tienen claves `ml`, `de` y `ds`, cada una con `es` y `en`:
+Todo está en `public/data/resume.yaml`. Los campos que varían por perfil tienen claves `ml` y `de`, cada una con `es` y `en`:
 
 ```yaml
 experience:
@@ -92,7 +91,7 @@ experience:
     location: "Bogotá, Colombia"   # la ciudad elige la foto en la web
     title:
       ml: { es: "Cargo", en: "Title" }
-      # de, ds
+      # de
     startDate: "2023-04"            # AAAA-MM
     endDate: null                   # null = actual
     highlights:
@@ -108,7 +107,7 @@ experience:
 | `profiles: [ml, de]` | El ítem solo sale en esos perfiles (sin `profiles`, en todos) |
 | `hidden: true` | Formación o certificación que queda como registro y no sale en ningún lado |
 | `kind` | En certificaciones: `certification` (examen del fabricante), `program` (varios cursos calificados) o `course` |
-| `pdf: [ml, ds]` | En certificaciones: los PDFs donde sale, máximo 4 por perfil |
+| `pdf: [ml, de]` | En certificaciones: los PDFs donde sale, máximo 4 por perfil |
 
 El estándar completo de certificaciones está al inicio de esa sección en `resume.yaml`. Cada PDF cabe en dos páginas; si una sección se recorta (más de 5 categorías de habilidades o más de 4 certificaciones), `npm run pdf:all` lo avisa en consola.
 
@@ -116,7 +115,7 @@ El estándar completo de certificaciones está al inicio de esa sección en `res
 
 1. Todo cambio se hace en una rama (`feat/…`, `fix/…`, `content/…`, `chore/…`), nunca directo en `main`.
 2. Se abre un pull request a `main`. La plantilla (`.github/pull_request_template.md`) trae la lista de revisión: mismos hechos en todos los perfiles, nada interno de un empleador, nada personal nuevo.
-3. El CI (`.github/workflows/ci.yml`, job `verificar`) corre lint, genera los 6 PDFs, comprueba que haya 6 y que ninguno pase de 2 páginas, y compila la web con sus 6 páginas.
+3. El CI (`.github/workflows/ci.yml`, job `verificar`) corre lint, genera los 4 PDFs, comprueba que estén todos y que ninguno pase de 2 páginas, y compila la web con sus 4 páginas.
 4. Se hace merge solo con el CI en verde y los comentarios resueltos. Al llegar a `main`, el despliegue publica el sitio.
 
 La regla de `main` está en `.github/rulesets/main.json`: exige pull request y el CI en verde, y bloquea pushes directos, force push y borrar la rama. No tiene excepciones, ni siquiera para el dueño. Para aplicarla o actualizarla, con una sesión de `gh` en la cuenta dueña del repositorio:

@@ -39,7 +39,7 @@ jobs:
       - name: Generate PDFs
         run: npm run pdf:all
 
-      - name: Check PDFs (6 files, 2 pages at most)
+      - name: Check PDFs (4 files, 2 pages at most)
         run: npm run pdf:check
 
       - name: Build (types, site and one page per route)
