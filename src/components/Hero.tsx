@@ -14,7 +14,6 @@ const HERO_ROLES: Record<Profile, Record<Language, string>> = {
   ml: { es: 'Machine Learning Engineer', en: 'Machine Learning Engineer' },
   de: { es: 'Data Engineer', en: 'Data Engineer' },
   ds: { es: 'Data Scientist', en: 'Data Scientist' },
-  edu: { es: 'Instructor de datos e IA', en: 'Data and AI instructor' },
 };
 
 /** The two networks' own marks, filled, as the proposal shows them. */
@@ -70,13 +69,18 @@ export function Hero({ data, labels, lang }: HeroProps) {
   ];
 
   // The proof: an icon, a short bold line and a muted line under it.
+  // A profile that lists no publication drops that line rather than showing "0 papers".
   const proof: { icon: IconName; value: string; label: string }[] = [
     { icon: 'briefcase', value: es ? `${years}+ años` : `${years}+ years`, label: es ? 'en datos e IA' : 'in data and AI' },
-    {
-      icon: 'paper',
-      value: es ? `${publications} ${publications === 1 ? 'artículo' : 'artículos'}` : `${publications} ${publications === 1 ? 'paper' : 'papers'}`,
-      label: es ? (publications === 1 ? 'publicado' : 'publicados') : 'published',
-    },
+    ...(publications > 0
+      ? [
+          {
+            icon: 'paper' as IconName,
+            value: es ? `${publications} ${publications === 1 ? 'artículo' : 'artículos'}` : `${publications} ${publications === 1 ? 'paper' : 'papers'}`,
+            label: es ? (publications === 1 ? 'publicado' : 'publicados') : 'published',
+          },
+        ]
+      : []),
     { icon: 'building', value: es ? 'He trabajado en' : 'I have worked at', label: companies.join(' · ') },
   ];
 
@@ -86,7 +90,7 @@ export function Hero({ data, labels, lang }: HeroProps) {
         <div className="hero__text">
           <p className="hero__status">
             <span className="hero__dot" aria-hidden="true" />
-            {data.personal.name} · {profile === 'edu' ? '' : 'Senior · '}
+            {data.personal.name} · Senior ·{' '}
             {es ? 'disponible en remoto' : 'open to remote work'}
           </p>
           <h1 className="hero__title">
@@ -114,8 +118,8 @@ export function Hero({ data, labels, lang }: HeroProps) {
             className="hero__portrait"
             src="/images/daniel-hero.webp"
             alt={data.personal.name}
-            width={893}
-            height={1100}
+            width={760}
+            height={999}
             // React 18 only passes the lowercase attribute through to the DOM.
             {...{ fetchpriority: 'high' }}
           />

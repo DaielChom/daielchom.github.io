@@ -67,3 +67,8 @@ export function yearsOfExperience(jobs: { startDate: string; showInPdf?: boolean
     .sort()[0];
   return first ? Math.floor(monthsBetween(first, null) / 12) : 0;
 }
+
+/** "Ultracom (Cliente: Bancolombia)" is stored in Spanish; English reads "(client: Bancolombia)". */
+export function companyName(company: string, lang: Language): string {
+  return lang === 'en' ? company.replace('(Cliente: ', '(client: ') : company;
+}

@@ -12,10 +12,10 @@ interface NavbarProps {
   links: Personal['links'];
 }
 
+/** The same two profiles as the hero; the other channels live in the contact section. */
 const SOCIAL: { key: keyof Personal['links']; name: string }[] = [
   { key: 'linkedin', name: 'LinkedIn' },
   { key: 'github', name: 'GitHub' },
-  { key: 'telegram', name: 'Telegram' },
 ];
 
 /** Sections in page order; the bar marks the one being read. */

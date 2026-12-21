@@ -5,27 +5,25 @@ import { webCertifications } from '../lib/certifications';
 // =============================================================================
 
 export type Language = 'es' | 'en';
-/** ml/de/ds = CV técnico; edu = CV corto para talleres / formación (PDF) */
-export type Profile = 'ml' | 'de' | 'ds' | 'edu';
+/** The three CV profiles: ML Engineer (default), Data Engineer, Data Scientist. */
+export type Profile = 'ml' | 'de' | 'ds';
 
 export interface LocalizedString {
   es: string;
   en: string;
 }
 
-// Estructura para datos que varían por perfil (edu opcional en experiencia)
+// Estructura para datos que varían por perfil
 export interface ProfiledLocalizedString {
   ml: LocalizedString;
   de: LocalizedString;
   ds: LocalizedString;
-  edu?: LocalizedString;
 }
 
 export interface ProfiledHighlights {
   ml: { es: string[]; en: string[] };
   de: { es: string[]; en: string[] };
   ds: { es: string[]; en: string[] };
-  edu?: { es: string[]; en: string[] };
 }
 
 export interface Meta {
@@ -163,20 +161,19 @@ export interface Project {
 /** One line of the "what I do" poster list on the website. */
 export interface Capability {
   name: LocalizedString;
-  detail: string;
+  detail: LocalizedString;
   profiles?: Profile[];
 }
 
-// Titles data from titles.json (incluye edu para PDF instructivo)
+// Titles data from titles.json
 export interface TitlesData {
-  titles: ProfiledLocalizedString & { edu: LocalizedString };
+  titles: ProfiledLocalizedString;
   /** One sentence under the name on the website, per profile. */
   taglines: Record<Profile, LocalizedString>;
   descriptions: {
     ml: string;
     de: string;
     ds: string;
-    edu: string;
   };
 }
 
@@ -236,8 +233,6 @@ function pickTitleForProfile(
   exp: Experience,
   profile: Profile
 ): LocalizedString {
-  if (profile === 'edu' && exp.title?.edu) return exp.title.edu;
-  if (profile === 'edu') return exp.title.ml;
   return exp.title?.[profile] ?? exp.title.ml;
 }
 
@@ -245,8 +240,6 @@ function pickHighlightsForProfile(
   exp: Experience,
   profile: Profile
 ): { es: string[]; en: string[] } {
-  if (profile === 'edu' && exp.highlights?.edu) return exp.highlights.edu;
-  if (profile === 'edu') return exp.highlights.ml;
   return exp.highlights?.[profile] ?? exp.highlights.ml;
 }
 
@@ -256,10 +249,7 @@ export function normalizeResumeData(
   profile: Profile = 'ml'
 ): ResumeData {
   const shortByProfile = raw.summary?.short;
-  const shortSummary =
-    profile === 'edu'
-      ? shortByProfile?.edu ?? shortByProfile?.ml ?? { es: '', en: '' }
-      : shortByProfile?.[profile] ?? shortByProfile?.ml ?? { es: '', en: '' };
+  const shortSummary = shortByProfile?.[profile] ?? shortByProfile?.ml ?? { es: '', en: '' };
 
   return {
     profile,
@@ -312,7 +302,7 @@ export interface Labels {
   nav: Copy<'experience' | 'capabilities' | 'about' | 'contact' | 'skip'>;
   hero: Copy<'viewAs' | 'download' | 'switchLanguage' | 'switchLanguageName'>;
   intro: Copy<'title' | 'statement' | 'photoAlt' | 'more'>;
-  experience: Copy<'title' | 'heading' | 'details' | 'more' | 'less' | 'tools'>;
+  experience: Copy<'title' | 'heading' | 'details' | 'more' | 'moreOne' | 'less' | 'tools'>;
   capabilities: Copy<'title' | 'note'>;
   projects: Copy<'title' | 'note' | 'code'>;
   shift: Copy<'title' | 'beforeTab' | 'afterTab' | 'beforeBody' | 'afterBody' | 'beforeAlt' | 'afterAlt'>;

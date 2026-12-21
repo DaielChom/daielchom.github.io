@@ -30,6 +30,7 @@ experience:
   heading: { es: "Dónde he trabajado", en: "Where I have worked" }
   details: { es: "Ver detalle de", en: "Show details for" }
   more: { es: "Ver {n} logros más", en: "See {n} more achievements" }
+  moreOne: { es: "Ver 1 logro más", en: "See 1 more achievement" }
   less: { es: "Ver menos", en: "Show less" }
   tools: { es: "Ver herramientas", en: "See tools" }
 
@@ -50,8 +51,8 @@ shift:
     es: "Entrenaba modelos que predicen y movía los datos que los alimentan: precios de commodities, series sintéticas con GANs (publicadas en RIBAF) y el data warehouse de un banco."
     en: "I trained models that predict and moved the data that feeds them: commodity prices, synthetic series with GANs (published in RIBAF) and a bank's data warehouse."
   afterBody:
-    es: "Hoy mis modelos viven dentro de productos que usan millones de clientes: segmentación, churn y audiencias. Los agentes de IA aceleran al equipo, pero su código pasa por los mismos tests, CI y revisión que el de cualquiera; esas reglas las escribo yo."
-    en: "Today my models live inside products millions of customers use: segmentation, churn and audiences. AI agents speed the team up, but their code goes through the same tests, CI and review as anyone's; I write those rules."
+    es: "Hoy lo que construyo vive dentro de productos que usan millones de clientes: segmentación, churn y audiencias. Los agentes de IA aceleran al equipo, pero su código pasa por los mismos tests, CI y revisión que el de cualquier persona."
+    en: "Today what I build lives inside products millions of customers use: segmentation, churn and audiences. AI agents speed the team up, but their code goes through the same tests, CI and review as anyone's."
   beforeAlt: { es: "Medellín, donde hice la maestría y trabajé en trading", en: "Medellín, where I did my master's and worked in trading" }
   afterAlt: { es: "Bogotá, donde trabajo hoy", en: "Bogotá, where I work today" }
 

@@ -7,7 +7,6 @@ import type { Language, Profile } from '@/types/resume';
  *   ML Engineer      /                   /en/
  *   Data Scientist   /data-scientist/    /en/data-scientist/
  *   Data Engineer    /data-engineer/     /en/data-engineer/
- *   Training         /formacion/         /en/training/      (not linked anywhere)
  */
 export const SITE_URL = 'https://daielchom.github.io';
 
@@ -15,7 +14,6 @@ const SLUGS: Record<Profile, Record<Language, string>> = {
   ml: { es: '', en: '' },
   ds: { es: 'data-scientist', en: 'data-scientist' },
   de: { es: 'data-engineer', en: 'data-engineer' },
-  edu: { es: 'formacion', en: 'training' },
 };
 
 /** The page title after the name, per profile. */
@@ -23,7 +21,6 @@ export const PAGE_ROLES: Record<Profile, Record<Language, string>> = {
   ml: { es: 'Machine Learning Engineer', en: 'Machine Learning Engineer' },
   ds: { es: 'Data Scientist', en: 'Data Scientist' },
   de: { es: 'Data Engineer', en: 'Data Engineer' },
-  edu: { es: 'Formación en datos e IA', en: 'Data and AI training' },
 };
 
 export interface Route {
@@ -32,7 +29,7 @@ export interface Route {
 }
 
 /** Every page the build writes. */
-export const ROUTES: Route[] = (['ml', 'ds', 'de', 'edu'] as Profile[]).flatMap((profile) =>
+export const ROUTES: Route[] = (['ml', 'ds', 'de'] as Profile[]).flatMap((profile) =>
   (['es', 'en'] as Language[]).map((lang) => ({ profile, lang }))
 );
 
@@ -65,7 +62,7 @@ export function legacyRedirect(search: string, current: Route): string | null {
   const perfil = params.get('perfil');
   const lang = params.get('lang');
   if (!perfil && !lang) return null;
-  const profile = (['ml', 'ds', 'de', 'edu'] as Profile[]).includes(perfil as Profile) ? (perfil as Profile) : current.profile;
+  const profile = (['ml', 'ds', 'de'] as Profile[]).includes(perfil as Profile) ? (perfil as Profile) : current.profile;
   const language: Language = lang === 'en' || lang === 'es' ? lang : current.lang;
   return pathFor(profile, language);
 }

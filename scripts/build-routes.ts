@@ -46,8 +46,6 @@ function render({ profile, lang }: Route): string {
     `<link rel="alternate" hreflang="${other}" href="${urlFor(profile, other)}" />`,
     `<link rel="alternate" hreflang="x-default" href="${urlFor(profile, 'es')}" />`,
   ];
-  // The training pages are shared by hand, never found by search.
-  if (profile === 'edu') alternates.push('<meta name="robots" content="noindex" />');
   return html.replace('</head>', `    ${alternates.join('\n    ')}\n  </head>`);
 }
 

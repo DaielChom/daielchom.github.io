@@ -13,8 +13,8 @@ export function Intro({ data, labels, lang }: IntroProps) {
   const es = lang === 'es';
   const years = yearsOfExperience(data.experience);
   const facts = [
-    { value: `${years}+`, label: es ? 'años llevando modelos a producción' : 'years shipping models to production' },
-    { value: '2', label: es ? 'países donde corren mis modelos' : 'countries running my models' },
+    { value: `${years}+`, label: es ? 'años en datos e IA' : 'years in data and AI' },
+    { value: '2', label: es ? 'países donde corre lo que construyo' : 'countries running what I build' },
   ];
 
   return (
@@ -22,7 +22,7 @@ export function Intro({ data, labels, lang }: IntroProps) {
       <div className="intro__panel">
         <figure className="intro__figure" data-reveal>
           <div className="intro__shape" aria-hidden="true" />
-          <img src={`/images/${data.personal.photo}`} alt={t(labels.intro.photoAlt, lang)} width={1000} height={1333} loading="lazy" />
+          <img src="/images/daniel-studio.jpg" alt={t(labels.intro.photoAlt, lang)} width={819} height={1024} loading="lazy" />
           <span className="bubble bubble--a" aria-hidden="true">
             <Icon name="agent" />
           </span>

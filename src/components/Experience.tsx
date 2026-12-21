@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { useMediaQuery } from '@/lib/hooks';
 import type { Labels, Language, NormalizedExperience } from '@/types/resume';
-import { formatDuration, formatRange, t, yearRange } from '@/lib/format';
+import { companyName, formatDuration, formatRange, t, yearRange } from '@/lib/format';
 import { Chip, Icon, Title } from './ui';
 
 interface ExperienceProps {
@@ -9,24 +10,27 @@ interface ExperienceProps {
   lang: Language;
 }
 
-/** Highlights shown on every job without a click, so the list can be scanned. */
+/** Highlights shown on every job without a click, so the list can be scanned (one on a phone). */
 const VISIBLE = 2;
+const PHONE = '(max-width: 599px)';
 
 function slug(job: NormalizedExperience): string {
   return `${job.company}-${job.startDate}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 }
 
 function Job({ job, labels, lang, startOpen }: { job: NormalizedExperience; labels: Labels; lang: Language; startOpen: boolean }) {
-  const [open, setOpen] = useState(startOpen);
+  const phone = useMediaQuery(PHONE);
+  const [open, setOpen] = useState(startOpen && !phone);
   const id = slug(job);
   const items = job.highlights[lang] ?? job.highlights.es;
-  const rest = items.length - VISIBLE;
+  const visible = phone ? 1 : VISIBLE;
+  const rest = items.length - visible;
 
   return (
     <article id={id} className={open ? 'job is-open' : 'job'} data-reveal>
       <header className="job__head">
         <div className="job__name">
-          <h3 className="job__company">{job.company}</h3>
+          <h3 className="job__company">{companyName(job.company, lang)}</h3>
           <p className="job__role">{t(job.title, lang)}</p>
         </div>
         <Chip>
@@ -40,7 +44,7 @@ function Job({ job, labels, lang, startOpen }: { job: NormalizedExperience; labe
             {formatRange(job.startDate, job.endDate, lang)} · {formatDuration(job.startDate, job.endDate, lang)}
           </p>
           <ul className="job__list" id={`${id}-list`}>
-            {(open ? items : items.slice(0, VISIBLE)).map((item) => (
+            {(open ? items : items.slice(0, visible)).map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
@@ -65,7 +69,7 @@ function Job({ job, labels, lang, startOpen }: { job: NormalizedExperience; labe
               {open
                 ? t(labels.experience.less, lang)
                 : rest > 0
-                  ? t(labels.experience.more, lang).replace('{n}', String(rest))
+                  ? t(rest === 1 ? labels.experience.moreOne : labels.experience.more, lang).replace('{n}', String(rest))
                   : t(labels.experience.tools, lang)}
             </button>
           )}

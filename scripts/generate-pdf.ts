@@ -1,6 +1,6 @@
 /**
  * Script to generate PDF CVs from YAML data
- * Generates 8 versions: 4 profiles (ml, de, ds, edu) x 2 languages (es, en)
+ * Generates 6 versions: 3 profiles (ml, de, ds) x 2 languages (es, en)
  * Usage: npm run pdf:all
  */
 
@@ -28,7 +28,7 @@ const __dirname = path.dirname(__filename);
 // =============================================================================
 
 import type { Language, LocalizedString, Profile, ResumeDataRaw, TitlesData } from '../src/types/resume';
-import { formatDate, t } from '../src/lib/format';
+import { companyName, formatDate, t } from '../src/lib/format';
 import { MAX_PDF_CERTIFICATIONS, pdfCertifications } from '../src/lib/certifications';
 import { PROFILES, PROFILE_FILE_NAMES, cvFileName } from '../src/lib/profiles';
 import { urlFor } from '../src/lib/routes';
@@ -42,7 +42,6 @@ function summaryShortForProfile(
   short: ResumeDataRaw['summary']['short'],
   profile: Profile
 ): LocalizedString {
-  if (profile === 'edu') return short.edu ?? short.ml;
   return short[profile];
 }
 
@@ -51,7 +50,6 @@ function jobHighlightsForProfile(
   profile: Profile,
   lang: Language
 ): string[] {
-  if (profile === 'edu') return (highlights.edu ?? highlights.ml)[lang];
   return highlights[profile][lang];
 }
 
@@ -290,24 +288,24 @@ function createPdfDocument(
           View,
           { style: styles.contactRow },
           React.createElement(Text, { style: styles.contactItem }, personal.email),
-          React.createElement(Text, { style: styles.contactItem }, ' | '),
+          React.createElement(Text, { style: styles.contactItem }, '\u00A0|\u00A0'),
           React.createElement(Text, { style: styles.contactItem }, personal.phone),
-          React.createElement(Text, { style: styles.contactItem }, ' | '),
+          React.createElement(Text, { style: styles.contactItem }, '\u00A0|\u00A0'),
           React.createElement(Text, { style: styles.contactItem }, `${personal.location.city}, ${personal.location.country}`),
-          personal.links.linkedin && React.createElement(Text, { style: styles.contactItem }, ' | '),
+          personal.links.linkedin && React.createElement(Text, { style: styles.contactItem }, '\u00A0|\u00A0'),
           personal.links.linkedin && React.createElement(
             Link,
             { src: personal.links.linkedin, style: styles.link },
             'LinkedIn'
           ),
-          personal.links.github && React.createElement(Text, { style: styles.contactItem }, ' | '),
+          personal.links.github && React.createElement(Text, { style: styles.contactItem }, '\u00A0|\u00A0'),
           personal.links.github && React.createElement(
             Link,
             { src: personal.links.github, style: styles.link },
             'GitHub'
           ),
           // The web page for this same profile and language
-          React.createElement(Text, { style: styles.contactItem }, ' | '),
+          React.createElement(Text, { style: styles.contactItem }, '\u00A0|\u00A0'),
           React.createElement(
             Link,
             { src: urlFor(profile, lang), style: styles.link },
@@ -344,16 +342,9 @@ function createPdfDocument(
                 React.createElement(
                   Text,
                   { style: styles.itemTitle },
-                  t(
-                    profile === 'edu' && job.title.edu
-                      ? job.title.edu
-                      : profile === 'edu'
-                        ? job.title.ml
-                        : job.title[profile],
-                    lang
-                  )
+                  t(job.title[profile], lang)
                 ),
-                React.createElement(Text, { style: styles.itemSubtitle }, job.company)
+                React.createElement(Text, { style: styles.itemSubtitle }, companyName(job.company, lang))
               ),
               React.createElement(
                 View,
@@ -389,7 +380,7 @@ function createPdfDocument(
         ...pdfEducation.map((edu, index) =>
           React.createElement(
             View,
-            { key: index, style: styles.itemContainer },
+            { key: index, style: styles.itemContainer, wrap: false },
             React.createElement(
               View,
               { style: styles.itemHeader },

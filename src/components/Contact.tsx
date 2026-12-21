@@ -61,7 +61,7 @@ export function Contact({ personal, labels, lang }: ContactProps) {
             <span />
             <span />
           </span>
-          <img src="/images/daniel-cutout.webp" alt="" width={893} height={1100} loading="lazy" />
+          <img src="/images/daniel-cutout.webp" alt="" width={760} height={999} loading="lazy" />
         </figure>
       </div>
     </section>
