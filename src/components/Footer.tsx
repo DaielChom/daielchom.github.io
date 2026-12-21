@@ -1,79 +1,92 @@
-import { Heart, Github, Linkedin, Mail, Send, Twitter, Instagram } from 'lucide-react';
-import type { Personal, Labels, Language } from '@/types/resume';
+import type { Labels, Language, ResumeData } from '@/types/resume';
+import { t } from '@/lib/format';
+import { PROFILE_LABELS, cvFileName } from '@/lib/profiles';
 
 interface FooterProps {
-  data: Personal;
+  data: ResumeData;
   labels: Labels;
   lang: Language;
 }
 
-function t(obj: { es: string; en: string } | undefined, lang: Language): string {
-  if (!obj) return '';
-  return obj[lang] || obj.es || '';
+const SOCIAL: { key: keyof ResumeData['personal']['links']; name: string }[] = [
+  { key: 'linkedin', name: 'LinkedIn' },
+  { key: 'github', name: 'GitHub' },
+  { key: 'twitter', name: 'X / Twitter' },
+  { key: 'telegram', name: 'Telegram' },
+  { key: 'instagram', name: 'Instagram' },
+];
+
+function formatDay(value: string, lang: Language): string {
+  const [y, m, d] = value.split('-').map(Number);
+  return new Date(y, m - 1, d || 1).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
 }
 
-const socialIcons: Record<string, React.ReactNode> = {
-  github: <Github className="w-5 h-5" />,
-  linkedin: <Linkedin className="w-5 h-5" />,
-  twitter: <Twitter className="w-5 h-5" />,
-  telegram: <Send className="w-5 h-5" />,
-  instagram: <Instagram className="w-5 h-5" />,
-};
-
+/** The dark close, as the reference's header: menu, links and CVs, then the name at full width. */
 export function Footer({ data, labels, lang }: FooterProps) {
-  const currentYear = new Date().getFullYear();
-
-  const socialLinks = Object.entries(data.links)
-    .filter(([key, value]) => value && socialIcons[key])
-    .map(([key, url]) => ({
-      name: key,
-      url: url as string,
-      icon: socialIcons[key],
-    }));
+  const f = labels.footer;
+  const nav = [
+    { href: '#lo-que-hago', label: labels.nav.capabilities },
+    { href: '#experiencia', label: labels.nav.experience },
+    { href: '#proyectos', label: labels.projects.title },
+    { href: '#sobre-mi', label: labels.nav.about },
+    { href: '#inicio', label: f.top },
+  ];
 
   return (
-    <footer className="py-8 sm:py-12 border-t border-surface-200 bg-surface-50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col items-center gap-4 sm:gap-6">
-          {/* Social Links */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            {socialLinks.map((social) => (
-              <a
-                key={social.name}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 sm:p-2.5 rounded-full bg-white border border-surface-200 shadow-sm
-                         text-surface-500 hover:text-primary-600 hover:border-primary-300
-                         transition-all duration-200 hover:scale-110 hover:shadow-md"
-                aria-label={social.name}
-              >
-                {social.icon}
-              </a>
+    <footer className="footer">
+      <div className="footer__cols">
+        <nav aria-label={t(f.navigation, lang)}>
+          <h2>{t(f.navigation, lang)}</h2>
+          <ul>
+            {nav.map((item) => (
+              <li key={item.href}>
+                <a href={item.href}>{t(item.label, lang)}</a>
+              </li>
             ))}
-            <a
-              href={`mailto:${data.email}`}
-              className="p-2 sm:p-2.5 rounded-full bg-white border border-surface-200 shadow-sm
-                       text-surface-500 hover:text-primary-600 hover:border-primary-300
-                       transition-all duration-200 hover:scale-110 hover:shadow-md"
-              aria-label="Email"
-            >
-              <Mail className="w-5 h-5" />
-            </a>
-          </div>
-
-          {/* Made with */}
-          <p className="text-surface-500 text-xs sm:text-sm flex flex-wrap items-center justify-center gap-1.5 text-center px-4">
-            {t(labels.footer.madeWith, lang)}{' '}
-            <Heart className="w-4 h-4 text-red-500 fill-red-500" />{' '}
-            {t(labels.footer.and, lang)} React + TypeScript + Tailwind
-          </p>
-
-          {/* Copyright */}
-          <p className="text-surface-400 text-xs sm:text-sm text-center">
-            © {currentYear} {data.name}. All rights reserved.
-          </p>
+          </ul>
+        </nav>
+        <div>
+          <h2>{t(f.social, lang)}</h2>
+          <ul>
+            {SOCIAL.filter((s) => data.personal.links[s.key]).map((s) => (
+              <li key={s.key}>
+                <a href={data.personal.links[s.key]} target="_blank" rel="noopener noreferrer">
+                  {s.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+        <div>
+          <h2>{t(f.cv, lang)}</h2>
+          <ul>
+            {[data.profile].map((profile) => (
+              <li key={profile} className="footer__cv">
+                <span>{t(PROFILE_LABELS[profile], lang)}</span>
+                <a href={`/cv/${cvFileName(profile, 'es')}`} download aria-label={`${t(PROFILE_LABELS[profile], lang)}, español`}>
+                  ES
+                </a>
+                <a href={`/cv/${cvFileName(profile, 'en')}`} download aria-label={`${t(PROFILE_LABELS[profile], lang)}, English`}>
+                  EN
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <p className="footer__mark" aria-hidden="true">
+        Daniel C. Patiño<span className="accent">.</span>
+      </p>
+
+      <div className="footer__legal">
+        <p>
+          © {new Date().getFullYear()} Daniel C. Patiño. {t(f.updated, lang)} {formatDay(data.meta.lastUpdated, lang)}.
+        </p>
       </div>
     </footer>
   );

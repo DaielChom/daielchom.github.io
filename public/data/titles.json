@@ -14,11 +14,29 @@
     },
     "edu": {
       "es": "Formación técnica — datos e inteligencia artificial",
-      "en": "Technical training — data & machine learning"
+      "en": "Technical training — data & AI"
+    }
+  },
+  "taglines": {
+    "ml": {
+      "es": "Construyo productos de datos e IA sobre Databricks que usan millones de clientes.",
+      "en": "I build data and AI products on Databricks used by millions of customers."
+    },
+    "de": {
+      "es": "Construyo el lakehouse y los pipelines que alimentan modelos, audiencias y productos de datos.",
+      "en": "I build the lakehouse and the pipelines that feed models, audiences and data products."
+    },
+    "ds": {
+      "es": "Convierto preguntas de negocio en modelos y en respuestas claras.",
+      "en": "I turn business questions into models and clear answers."
+    },
+    "edu": {
+      "es": "Talleres prácticos de datos e IA, contados desde lo que uso en producción.",
+      "en": "Hands-on data and AI workshops, taught from what I use in production."
     }
   },
   "descriptions": {
-    "ml": "Perfil ML Engineer (web y PDF por defecto): MLOps en Databricks, modelos en producción, lakehouse.",
+    "ml": "Perfil ML Engineer (web y PDF por defecto): productos de datos e IA en Databricks, desarrollo con agentes (Claude Code, MCP).",
     "de": "Perfil Data Engineering: Databricks (Delta, jobs, IaC), ETL, GCP y BigQuery.",
     "ds": "Perfil Data Science: ML profundo, GANs, investigación publicada y análisis avanzado.",
     "edu": "PDF para propuestas de formación breve: trayectoria en datos e IA, redacción orientada a talleres modulares prácticos."

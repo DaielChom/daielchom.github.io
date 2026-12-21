@@ -1,5 +1,7 @@
-import { ChevronDown, Github, Linkedin, Mail, Send } from 'lucide-react';
-import type { ResumeData, Labels, Language } from '@/types/resume';
+import type { Labels, Language, Profile, ResumeData } from '@/types/resume';
+import { t, yearsOfExperience } from '@/lib/format';
+import { PROFILE_LABELS, cvFileName } from '@/lib/profiles';
+import { Icon, type IconName } from './ui';
 
 interface HeroProps {
   data: ResumeData;
@@ -7,120 +9,147 @@ interface HeroProps {
   lang: Language;
 }
 
-function t(obj: { es: string; en: string } | undefined, lang: Language): string {
-  if (!obj) return '';
-  return obj[lang] || obj.es || '';
+/** A short role for the headline, in two lines at most; the seniority goes in the status line above it. */
+const HERO_ROLES: Record<Profile, Record<Language, string>> = {
+  ml: { es: 'Machine Learning Engineer', en: 'Machine Learning Engineer' },
+  de: { es: 'Data Engineer', en: 'Data Engineer' },
+  ds: { es: 'Data Scientist', en: 'Data Scientist' },
+  edu: { es: 'Instructor de datos e IA', en: 'Data and AI instructor' },
+};
+
+/** The two networks' own marks, filled, as the proposal shows them. */
+const MARKS = {
+  linkedin: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+      <circle cx="5" cy="4.6" r="2.4" />
+      <path d="M3 8.6h4V21H3zM9.6 8.6h3.8v1.8c.6-1.1 2-2.1 4.1-2.1 4 0 4.7 2.6 4.7 6V21h-4v-5.8c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21h-4.3z" />
+    </svg>
+  ),
+  github: (
+    <svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
+    </svg>
+  ),
+};
+
+const SOCIAL: { key: keyof typeof MARKS; name: string }[] = [
+  { key: 'linkedin', name: 'LinkedIn' },
+  { key: 'github', name: 'GitHub' },
+];
+
+/** The role with its last word in the accent colour. */
+function RoleTitle({ text }: { text: string }) {
+  const words = text.split(' ');
+  const last = words.pop();
+  return (
+    <>
+      {words.join(' ')} <span className="accent">{last}.</span>
+    </>
+  );
 }
 
+/**
+ * The home, after the brand guide: one line of status, the role, one sentence, one action
+ * and a text link; the portrait standing on the same ground; the proof in a strip at the foot.
+ */
 export function Hero({ data, labels, lang }: HeroProps) {
-  const { personal, title, summary } = data;
+  const profile = data.profile;
+  const es = lang === 'es';
+  const years = yearsOfExperience(data.experience);
+  const publications = data.publications.length;
+  // Companies by name: recruiters recognise names faster than a count. Academia stays in Experience.
+  const companies = [
+    ...new Set(
+      data.experience
+        .filter((j) => j.showInPdf !== false && !j.company.startsWith('Universidad'))
+        .map((j) => {
+          const client = j.company.match(/^(.+?) \(Cliente: (.+)\)$/);
+          return client ? `${client[2]} (${es ? 'vía' : 'via'} ${client[1]})` : j.company;
+        })
+    ),
+  ];
 
-  const socialIcons: Record<string, React.ReactNode> = {
-    github: <Github className="w-5 h-5" />,
-    linkedin: <Linkedin className="w-5 h-5" />,
-    telegram: <Send className="w-5 h-5" />,
-  };
-
-  const mainSocials = ['github', 'linkedin', 'telegram'].filter(
-    (key) => personal.links[key as keyof typeof personal.links]
-  );
+  // The proof: an icon, a short bold line and a muted line under it.
+  const proof: { icon: IconName; value: string; label: string }[] = [
+    { icon: 'briefcase', value: es ? `${years}+ años` : `${years}+ years`, label: es ? 'en datos e IA' : 'in data and AI' },
+    {
+      icon: 'paper',
+      value: es ? `${publications} ${publications === 1 ? 'artículo' : 'artículos'}` : `${publications} ${publications === 1 ? 'paper' : 'papers'}`,
+      label: es ? (publications === 1 ? 'publicado' : 'publicados') : 'published',
+    },
+    { icon: 'building', value: es ? 'He trabajado en' : 'I have worked at', label: companies.join(' · ') },
+  ];
 
   return (
-    <section
-      id="home"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden"
-    >
-      {/* Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Gradient orbs */}
-        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary-200/40 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-accent-200/30 rounded-full blur-3xl animate-float" style={{ animationDelay: '-3s' }} />
-        
-        {/* Grid pattern */}
-        <div 
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `linear-gradient(rgba(13,148,136,0.5) 1px, transparent 1px),
-                             linear-gradient(90deg, rgba(13,148,136,0.5) 1px, transparent 1px)`,
-            backgroundSize: '50px 50px'
-          }}
-        />
-      </div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 text-center relative z-10">
-        {/* Profile Image */}
-        <div className="mb-5 sm:mb-6 animate-fade-in">
-          <div className="relative inline-block">
-            <div className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full overflow-hidden ring-4 ring-primary-200 ring-offset-4 ring-offset-white shadow-xl">
-              <img
-                src={`/images/${personal.photo}`}
-                alt={personal.name}
-                className="w-full h-full object-cover scale-125"
-              />
-            </div>
-            {/* Status indicator */}
-            <div className="absolute bottom-2 right-2 w-6 h-6 bg-green-500 rounded-full border-4 border-white animate-pulse shadow-lg" title="Disponible" />
+    <header className="hero" id="inicio">
+      <div className="hero__grid">
+        <div className="hero__text">
+          <p className="hero__status">
+            <span className="hero__dot" aria-hidden="true" />
+            {data.personal.name} · {profile === 'edu' ? '' : 'Senior · '}
+            {es ? 'disponible en remoto' : 'open to remote work'}
+          </p>
+          <h1 className="hero__title">
+            <RoleTitle text={HERO_ROLES[profile][lang]} />
+          </h1>
+          <p className="hero__tagline">
+            {t(data.tagline, lang)}
+          </p>
+          <div className="hero__actions">
+            <a className="button" href={`/cv/${cvFileName(profile, lang)}`} download>
+              <Icon name="down" size={18} />
+              {t(labels.hero.download, lang)} · {t(PROFILE_LABELS[profile], lang)}
+            </a>
+            <a className="text-link" href="#contacto">
+              {t(labels.contact.write, lang)}
+              <Icon name="arrow" size={18} />
+            </a>
           </div>
         </div>
 
-        {/* Name & Title */}
-        <div className="mb-3 sm:mb-4 animate-slide-up" style={{ animationDelay: '0.1s' }}>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold mb-2 sm:mb-3">
-            <span className="text-surface-700">{t(labels.header.greeting, lang)} </span>
-            <span className="gradient-text">{personal.name}</span>
-          </h1>
-          <p className="text-xl sm:text-2xl text-primary-600 font-medium">
-            {t(title, lang)}
-          </p>
-        </div>
+        {/* Two flat arcs, slate and clay, frame the portrait (drawn in CSS). */}
+        <figure className="hero__figure">
+          <span className="hero__disc" aria-hidden="true" />
+          <img
+            className="hero__portrait"
+            src="/images/daniel-hero.webp"
+            alt={data.personal.name}
+            width={893}
+            height={1100}
+            // React 18 only passes the lowercase attribute through to the DOM.
+            {...{ fetchpriority: 'high' }}
+          />
+        </figure>
+      </div>
 
-        {/* Location */}
-        <p className="text-sm sm:text-base text-surface-500 mb-4 animate-slide-up" style={{ animationDelay: '0.2s' }}>
-          📍 {t(labels.header.basedIn, lang)} {personal.location.city}, {personal.location.country}
-        </p>
-
-        {/* Summary */}
-        <p className="text-base sm:text-lg text-surface-600 max-w-2xl mx-auto mb-5 sm:mb-6 px-2 animate-slide-up" style={{ animationDelay: '0.3s' }}>
-          {t(summary.short, lang)}
-        </p>
-
-        {/* Social Links */}
-        <div className="flex items-center justify-center gap-2 sm:gap-3 animate-slide-up" style={{ animationDelay: '0.4s' }}>
-          {mainSocials.map((key) => {
-            const url = personal.links[key as keyof typeof personal.links];
-            return (
-              <a
-                key={key}
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 sm:p-3 rounded-full bg-white border border-surface-200 shadow-sm
-                         hover:border-primary-400 hover:bg-primary-50 hover:text-primary-600
-                         transition-all duration-300 hover:scale-110 hover:shadow-md"
-                aria-label={key}
-              >
-                {socialIcons[key]}
+      {/* The proof, in one strip at the foot (the reels' trust bar). */}
+      <div className="proof">
+        <ul className="proof__items">
+          {proof.map((p) => (
+            <li key={p.icon}>
+              <Icon name={p.icon} size={32} />
+              <p>
+                <strong>{p.value}</strong>
+                <span>{p.label}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <ul className="proof__links" aria-label={es ? 'Perfiles' : 'Profiles'}>
+          {SOCIAL.filter((x) => data.personal.links[x.key]).map((x) => (
+            <li key={x.key}>
+              <a href={data.personal.links[x.key]} target="_blank" rel="noopener noreferrer" aria-label={x.name}>
+                {MARKS[x.key]}
               </a>
-            );
-          })}
-          <a
-            href={`mailto:${personal.email}`}
-            className="p-2.5 sm:p-3 rounded-full bg-white border border-surface-200 shadow-sm
-                     hover:border-primary-400 hover:bg-primary-50 hover:text-primary-600
-                     transition-all duration-300 hover:scale-110 hover:shadow-md"
-            aria-label="Email"
-          >
-            <Mail className="w-5 h-5" />
-          </a>
-        </div>
+            </li>
+          ))}
+          <li>
+            <a href={`mailto:${data.personal.email}`} aria-label={es ? 'Correo' : 'Email'}>
+              <Icon name="mail" size={32} />
+            </a>
+          </li>
+        </ul>
       </div>
-
-      {/* Scroll indicator - positioned relative to section, not content */}
-      <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 animate-bounce z-10">
-        <a href="#about" className="text-surface-400 hover:text-primary-500 transition-colors">
-          <ChevronDown className="w-7 h-7 sm:w-8 sm:h-8" />
-        </a>
-      </div>
-    </section>
+    </header>
   );
 }

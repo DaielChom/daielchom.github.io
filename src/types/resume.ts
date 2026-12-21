@@ -1,3 +1,5 @@
+import { webCertifications } from '../lib/certifications';
+
 // =============================================================================
 // Types for Resume Data
 // =============================================================================
@@ -87,19 +89,26 @@ export interface Education {
     en: string[];
   };
   certificate: string | null;
-  showInPdf?: boolean;
+  /** Kept as a record only: shown nowhere. */
+  hidden?: boolean;
 }
+
+/** certification = vendor exam; program = several graded courses; course = a single course. */
+export type CertificationKind = 'certification' | 'program' | 'course';
 
 export interface Certification {
   name: string;
   issuer: string;
   date: string;
+  kind: CertificationKind;
   certificate: string | null;
   description?: LocalizedString;
-  category?: string;
+  /** Web profiles that list it; none = every profile. */
   profiles?: Profile[];
-  showInPdf?: boolean;
-  isCertification?: boolean; // true = certificación real, false/undefined = curso
+  /** PDF profiles that list it (at most four per profile). */
+  pdf?: Profile[];
+  /** Kept as a record only: shown nowhere. */
+  hidden?: boolean;
 }
 
 export interface LanguageSkill {
@@ -131,13 +140,6 @@ export interface Volunteer {
   showInPdf?: boolean;
 }
 
-export interface Reference {
-  name: string;
-  relationship: LocalizedString;
-  email: string;
-  showInPdf?: boolean;
-}
-
 export interface Publication {
   title: string;
   journal: string;
@@ -147,9 +149,29 @@ export interface Publication {
   profiles?: Profile[];
 }
 
+/** A personal project, outside of work. */
+export interface Project {
+  name: LocalizedString;
+  year: number;
+  description: LocalizedString;
+  highlights?: { es: string[]; en: string[] };
+  tech: string[];
+  link?: string;
+  profiles?: Profile[];
+}
+
+/** One line of the "what I do" poster list on the website. */
+export interface Capability {
+  name: LocalizedString;
+  detail: string;
+  profiles?: Profile[];
+}
+
 // Titles data from titles.json (incluye edu para PDF instructivo)
 export interface TitlesData {
   titles: ProfiledLocalizedString & { edu: LocalizedString };
+  /** One sentence under the name on the website, per profile. */
+  taglines: Record<Profile, LocalizedString>;
   descriptions: {
     ml: string;
     de: string;
@@ -169,15 +191,18 @@ export interface ResumeDataRaw {
   languages: LanguageSkill[];
   skills: Skills;
   publications: Publication[];
+  projects?: Project[];
+  capabilities?: Capability[];
   volunteer: Volunteer[];
-  references: Reference[];
 }
 
 // Normalized data for components (using a specific profile)
 export interface ResumeData {
+  profile: Profile;
   meta: Meta;
   personal: Personal;
   title: LocalizedString;
+  tagline: LocalizedString;
   summary: {
     short: LocalizedString;
     full: LocalizedString;
@@ -188,8 +213,9 @@ export interface ResumeData {
   languages: LanguageSkill[];
   skills: Skills;
   publications: Publication[];
+  capabilities: Capability[];
+  projects: Project[];
   volunteer: Volunteer[];
-  references: Reference[];
 }
 
 export interface NormalizedExperience {
@@ -236,9 +262,11 @@ export function normalizeResumeData(
       : shortByProfile?.[profile] ?? shortByProfile?.ml ?? { es: '', en: '' };
 
   return {
+    profile,
     meta: raw.meta,
     personal: raw.personal,
     title: titles.titles[profile],
+    tagline: titles.taglines?.[profile] ?? titles.titles[profile],
     summary: {
       // Short summary comes from resume.yaml (per profile)
       short: shortSummary,
@@ -255,10 +283,9 @@ export function normalizeResumeData(
       keywords: exp.keywords || [],
       showInPdf: exp.showInPdf,
     })),
-    education: raw.education || [],
-    certifications: (raw.certifications || []).filter(
-      (cert) => !cert.profiles || cert.profiles.includes(profile)
-    ),
+    projects: (raw.projects || []).filter((p) => !p.profiles || p.profiles.includes(profile)),
+    education: (raw.education || []).filter((edu) => !edu.hidden),
+    certifications: webCertifications(raw.certifications || [], profile),
     languages: raw.languages || [],
     skills: {
       categories: (raw.skills?.categories || []).filter(
@@ -268,99 +295,39 @@ export function normalizeResumeData(
     publications: (raw.publications || []).filter(
       (pub) => !pub.profiles || pub.profiles.includes(profile)
     ),
+    capabilities: (raw.capabilities || []).filter(
+      (cap) => !cap.profiles || cap.profiles.includes(profile)
+    ),
     volunteer: raw.volunteer || [],
-    references: raw.references || [],
   };
 }
 
 // =============================================================================
-// Types for Labels
+// Interface copy (public/data/labels.yaml)
 // =============================================================================
 
-export interface NavigationLabels {
-  home: LocalizedString;
-  about: LocalizedString;
-  experience: LocalizedString;
-  education: LocalizedString;
-  skills: LocalizedString;
-  publications: LocalizedString;
-  contact: LocalizedString;
-}
-
-export interface HeaderLabels {
-  greeting: LocalizedString;
-  basedIn: LocalizedString;
-  downloadCv: LocalizedString;
-  viewCv: LocalizedString;
-}
-
-export interface AboutLabels {
-  title: LocalizedString;
-  contactDetails: LocalizedString;
-}
-
-export interface ExperienceLabels {
-  title: LocalizedString;
-  present: LocalizedString;
-}
-
-export interface EducationLabels {
-  title: LocalizedString;
-  certifications: LocalizedString;
-  courses: LocalizedString;
-  viewCertificate: LocalizedString;
-}
-
-export interface SkillsLabels {
-  title: LocalizedString;
-}
-
-export interface LanguagesLabels {
-  title: LocalizedString;
-}
-
-export interface VolunteerLabels {
-  title: LocalizedString;
-}
-
-export interface PublicationsLabels {
-  title: LocalizedString;
-  viewPaper: LocalizedString;
-}
-
-export interface ReferencesLabels {
-  title: LocalizedString;
-  available: LocalizedString;
-}
-
-export interface FooterLabels {
-  madeWith: LocalizedString;
-  and: LocalizedString;
-}
-
-export interface PdfLabels {
-  generatedOn: LocalizedString;
-  page: LocalizedString;
-  of: LocalizedString;
-}
-
-export interface LanguageSelectorLabels {
-  es: string;
-  en: string;
-}
+type Copy<K extends string> = Record<K, LocalizedString>;
 
 export interface Labels {
-  navigation: NavigationLabels;
-  header: HeaderLabels;
-  about: AboutLabels;
-  experience: ExperienceLabels;
-  education: EducationLabels;
-  skills: SkillsLabels;
-  languages: LanguagesLabels;
-  publications: PublicationsLabels;
-  volunteer: VolunteerLabels;
-  references: ReferencesLabels;
-  footer: FooterLabels;
-  pdf: PdfLabels;
-  languageSelector: LanguageSelectorLabels;
+  nav: Copy<'experience' | 'capabilities' | 'about' | 'contact' | 'skip'>;
+  hero: Copy<'viewAs' | 'download' | 'switchLanguage' | 'switchLanguageName'>;
+  intro: Copy<'title' | 'statement' | 'photoAlt' | 'more'>;
+  experience: Copy<'title' | 'heading' | 'details' | 'more' | 'less' | 'tools'>;
+  capabilities: Copy<'title' | 'note'>;
+  projects: Copy<'title' | 'note' | 'code'>;
+  shift: Copy<'title' | 'beforeTab' | 'afterTab' | 'beforeBody' | 'afterBody' | 'beforeAlt' | 'afterAlt'>;
+  about: Copy<
+    | 'title'
+    | 'base'
+    | 'years'
+    | 'languages'
+    | 'education'
+    | 'certifications'
+    | 'publication'
+    | 'viewCertificate'
+    | 'records'
+    | 'remote'
+  >;
+  contact: Copy<'title' | 'sentence' | 'question' | 'write' | 'badge'>;
+  footer: Copy<'navigation' | 'social' | 'cv' | 'photos' | 'updated' | 'top'>;
 }

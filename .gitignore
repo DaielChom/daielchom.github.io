@@ -31,3 +31,9 @@ npm-debug.log*
 
 # TypeScript cache
 *.tsbuildinfo
+
+# Design tooling output
+.taste-skill/
+
+# Inventario completo de logros (local, nunca se publica)
+private/

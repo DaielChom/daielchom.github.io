@@ -43,22 +43,6 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Copy data files to dist
-        run: |
-          mkdir -p dist/data
-          cp public/data/*.yaml dist/data/
-          cp public/data/*.json dist/data/
-
-      - name: Copy images to dist
-        run: |
-          mkdir -p dist/images
-          cp -r public/images/* dist/images/ 2>/dev/null || true
-
-      - name: Copy certificates to dist
-        run: |
-          mkdir -p dist/certificates
-          cp -r public/certificates/* dist/certificates/ 2>/dev/null || true
-
       - name: Setup Pages
         uses: actions/configure-pages@v4
 

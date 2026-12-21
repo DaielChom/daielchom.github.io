@@ -24,131 +24,25 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // =============================================================================
-// Types
+// Shared types and helpers (same code as the website)
 // =============================================================================
 
-type Language = 'es' | 'en';
-type Profile = 'ml' | 'de' | 'ds' | 'edu';
+import type { Language, LocalizedString, Profile, ResumeDataRaw, TitlesData } from '../src/types/resume';
+import { formatDate, t } from '../src/lib/format';
+import { MAX_PDF_CERTIFICATIONS, pdfCertifications } from '../src/lib/certifications';
+import { PROFILES, PROFILE_FILE_NAMES, cvFileName } from '../src/lib/profiles';
+import { urlFor } from '../src/lib/routes';
 
-interface LocalizedString {
-  es: string;
-  en: string;
-}
+type ProfiledHighlights = ResumeDataRaw['experience'][number]['highlights'];
 
-interface ProfiledLocalizedString {
-  ml: LocalizedString;
-  de: LocalizedString;
-  ds: LocalizedString;
-  edu?: LocalizedString;
-}
-
-interface ProfiledHighlights {
-  ml: { es: string[]; en: string[] };
-  de: { es: string[]; en: string[] };
-  ds: { es: string[]; en: string[] };
-  edu?: { es: string[]; en: string[] };
-}
-
-interface ResumeDataRaw {
-  meta: { version: string; lastUpdated: string };
-  personal: {
-    name: string;
-    photo: string;
-    email: string;
-    phone: string;
-    location: { city: string; state: string; country: string };
-    links: Record<string, string>;
-  };
-  summary: {
-    short: ProfiledLocalizedString;
-    full: LocalizedString;
-  };
-  experience: Array<{
-    company: string;
-    location: string;
-    title: ProfiledLocalizedString;
-    startDate: string;
-    endDate: string | null;
-    highlights: ProfiledHighlights;
-    keywords: string[];
-    showInPdf?: boolean;
-  }>;
-  education: Array<{
-    institution: string;
-    location: string;
-    degree: LocalizedString;
-    field: LocalizedString;
-    startDate: string;
-    endDate: string | null;
-    highlights?: { es: string[]; en: string[] };
-    certificate: string | null;
-    showInPdf?: boolean;
-  }>;
-  certifications: Array<{
-    name: string;
-    issuer: string;
-    date: string;
-    certificate: string | null;
-    category?: string;
-    profiles?: Profile[];
-    showInPdf?: boolean;
-    isCertification?: boolean;
-  }>;
-  languages: Array<{
-    name: LocalizedString;
-    level: LocalizedString;
-    certificate?: string;
-    score?: string;
-  }>;
-  skills: {
-    categories: Array<{
-      name: LocalizedString;
-      category?: string;
-      items: string[];
-      priority?: number;
-      profiles?: Profile[];
-      showInPdf?: boolean;
-    }>;
-  };
-  publications?: Array<{
-    title: string;
-    journal: string;
-    year: number;
-    doi: string;
-    description: LocalizedString;
-    profiles?: Profile[];
-  }>;
-}
-
-interface TitlesData {
-  titles: ProfiledLocalizedString & { edu: LocalizedString };
-}
-
-// =============================================================================
-// Helper Functions
-// =============================================================================
-
-function t(obj: LocalizedString | undefined, lang: Language): string {
-  if (!obj) return '';
-  return obj[lang] || obj.es || '';
-}
-
-function formatDate(dateStr: string | null, lang: Language): string {
-  if (!dateStr) {
-    return lang === 'es' ? 'Presente' : 'Present';
-  }
-  if (dateStr.length === 4) return dateStr;
-  const date = new Date(dateStr);
-  const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'short' };
-  return date.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', options);
-}
+/** The PDF keeps to one dense page; these caps decide what fits. */
+const MAX_SKILL_CATEGORIES = 5;
 
 function summaryShortForProfile(
   short: ResumeDataRaw['summary']['short'],
   profile: Profile
 ): LocalizedString {
-  if (profile === 'edu' && short.edu) return short.edu;
-  if (profile === 'edu') return short.ml;
+  if (profile === 'edu') return short.edu ?? short.ml;
   return short[profile];
 }
 
@@ -157,9 +51,14 @@ function jobHighlightsForProfile(
   profile: Profile,
   lang: Language
 ): string[] {
-  if (profile === 'edu' && highlights.edu) return highlights.edu[lang];
-  if (profile === 'edu') return highlights.ml[lang];
+  if (profile === 'edu') return (highlights.edu ?? highlights.ml)[lang];
   return highlights[profile][lang];
+}
+
+function warnIfCut(what: string, total: number, max: number, profile: Profile) {
+  if (total > max) {
+    console.warn(`  ! ${profile}: ${total} ${what}, only the first ${max} fit in the PDF`);
+  }
 }
 
 // =============================================================================
@@ -334,21 +233,17 @@ function createPdfDocument(
   profile: Profile,
   lang: Language
 ) {
-  const { personal, summary, experience, education, skills, languages, certifications, publications } = data;
+  const { personal, summary, experience, education, skills, languages, certifications, publications, projects } = data;
 
   // Get title for this profile
   const headerTitle = titles.titles[profile];
 
   // Filter data by profile and showInPdf
   const pdfExperience = experience.filter(e => e.showInPdf !== false);
-  const pdfEducation = education.filter(e => e.showInPdf !== false);
+  const pdfEducation = education.filter(e => !e.hidden);
   
-  // Filter certifications: must be real certifications (isCertification: true) and match profile
-  const pdfCertifications = certifications.filter(c => 
-    c.isCertification === true && 
-    c.showInPdf !== false &&
-    (!c.profiles || c.profiles.includes(profile))
-  );
+  // Certifications follow the standard in resume.yaml: picked per profile, strongest kind first
+  const pdfCerts = pdfCertifications(certifications, profile);
 
   // Filter skills by profile and showInPdf
   const pdfSkills = skills.categories
@@ -359,9 +254,14 @@ function createPdfDocument(
     .sort((a, b) => (a.priority || 99) - (b.priority || 99));
 
   // Filter publications by profile
+  warnIfCut('skill categories', pdfSkills.length, MAX_SKILL_CATEGORIES, profile);
+  warnIfCut('certifications', pdfCerts.length, MAX_PDF_CERTIFICATIONS, profile);
+
   const pdfPublications = (publications || []).filter(pub =>
     !pub.profiles || pub.profiles.includes(profile)
   );
+
+  const pdfProjects = (projects || []).filter((p) => !p.profiles || p.profiles.includes(profile));
 
   const labels = {
     summary: lang === 'es' ? 'Resumen Profesional' : 'Professional Summary',
@@ -369,8 +269,9 @@ function createPdfDocument(
     education: lang === 'es' ? 'Educación' : 'Education',
     skills: lang === 'es' ? 'Habilidades Técnicas' : 'Technical Skills',
     languages: lang === 'es' ? 'Idiomas' : 'Languages',
-    certifications: lang === 'es' ? 'Certificaciones' : 'Certifications',
+    certifications: lang === 'es' ? 'Certificaciones y cursos' : 'Certifications and courses',
     publications: lang === 'es' ? 'Publicaciones' : 'Publications',
+    projects: lang === 'es' ? 'Proyectos personales' : 'Personal projects',
   };
 
   return React.createElement(
@@ -404,6 +305,13 @@ function createPdfDocument(
             Link,
             { src: personal.links.github, style: styles.link },
             'GitHub'
+          ),
+          // The web page for this same profile and language
+          React.createElement(Text, { style: styles.contactItem }, ' | '),
+          React.createElement(
+            Link,
+            { src: urlFor(profile, lang), style: styles.link },
+            'Web'
           )
         )
       ),
@@ -531,6 +439,20 @@ function createPdfDocument(
           )
         )
       ),
+      // Personal projects (name, year and one line each)
+      pdfProjects.length > 0 && React.createElement(
+        View,
+        { style: styles.section },
+        React.createElement(Text, { style: styles.sectionTitle }, labels.projects),
+        ...pdfProjects.map((project, index) =>
+          React.createElement(
+            View,
+            { key: index, style: styles.publicationItem },
+            React.createElement(Text, { style: styles.publicationTitle }, `${t(project.name, lang)} (${project.year})`),
+            React.createElement(Text, { style: styles.publicationJournal }, `${t(project.description, lang)} ${project.tech.join(' · ')}.`)
+          )
+        )
+      ),
       // Two columns: Skills and Languages/Certifications
       React.createElement(
         View,
@@ -540,7 +462,7 @@ function createPdfDocument(
           View,
           { style: [styles.section, styles.column] },
           React.createElement(Text, { style: styles.sectionTitle }, labels.skills),
-          ...pdfSkills.slice(0, 5).map((category, index) =>
+          ...pdfSkills.slice(0, MAX_SKILL_CATEGORIES).map((category, index) =>
             React.createElement(
               View,
               { key: index, style: styles.skillCategory },
@@ -566,11 +488,11 @@ function createPdfDocument(
               )
             )
           ),
-          pdfCertifications.length > 0 && React.createElement(
+          pdfCerts.length > 0 && React.createElement(
             View,
             { style: { marginTop: 10 } },
             React.createElement(Text, { style: styles.sectionTitle }, labels.certifications),
-            ...pdfCertifications.slice(0, 4).map((cert, index) =>
+            ...pdfCerts.slice(0, MAX_PDF_CERTIFICATIONS).map((cert, index) =>
               React.createElement(
                 View,
                 { key: index, style: { marginBottom: 3 } },
@@ -596,19 +518,9 @@ async function generatePdf(
   lang: Language,
   outputDir: string
 ) {
-  const profileNames: Record<Profile, string> = {
-    ml: 'MLEngineer',
-    de: 'DataEngineer',
-    ds: 'DataScientist',
-    edu: 'TechnicalInstructor',
-  };
+  const outputPath = path.join(outputDir, cvFileName(profile, lang));
 
-  const outputPath = path.join(
-    outputDir,
-    `CV_Daniel_Carvajal_${profileNames[profile]}_${lang.toUpperCase()}.pdf`
-  );
-
-  console.log(`  Generating ${profileNames[profile]} (${lang.toUpperCase()})...`);
+  console.log(`  Generating ${PROFILE_FILE_NAMES[profile]} (${lang.toUpperCase()})...`);
 
   const document = createPdfDocument(data, titles, profile, lang);
   await renderToFile(document, outputPath);
@@ -637,11 +549,10 @@ async function main() {
 
   console.log('\n📄 Generating PDF CVs...\n');
 
-  const profiles: Profile[] = ['ml', 'de', 'ds', 'edu'];
   const languages: Language[] = ['es', 'en'];
 
   try {
-    for (const profile of profiles) {
+    for (const profile of PROFILES) {
       for (const lang of languages) {
         await generatePdf(data, titles, profile, lang, outputDir);
       }

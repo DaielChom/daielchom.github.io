@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && tsx scripts/build-routes.ts",
     "preview": "vite preview",
     "lint": "eslint .",
     "pdf:es": "tsx scripts/generate-pdf.ts es",
@@ -15,7 +15,6 @@
   "dependencies": {
     "@react-pdf/renderer": "^3.4.4",
     "js-yaml": "^4.1.0",
-    "lucide-react": "^0.460.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
@@ -39,4 +38,3 @@
     "vite": "^5.4.10"
   }
 }
-
