@@ -63,67 +63,85 @@ function warnIfCut(what: string, total: number, max: number, profile: Profile) {
 // PDF Styles (ATS-friendly)
 // =============================================================================
 
+/** Brand guide colours (docs/guia-de-marca.md), all AA on white at these sizes. */
+const INK = '#2C3740'; // Tinta
+const TEXT = '#3A4752';
+const MUTED = '#4A5862';
+const ACCENT = '#A8604F'; // Arcilla, accessible on white (4.72)
+const RULE = '#C7D0D1'; // Niebla
+
+/** react-pdf only embeds a bold face when the family names it: fontWeight alone stays regular. */
+const BOLD = 'Helvetica-Bold';
+
 const styles = StyleSheet.create({
   page: {
     fontFamily: 'Helvetica',
-    fontSize: 10,
-    padding: 40,
+    fontSize: 9.5,
+    paddingTop: 36,
+    paddingBottom: 40,
+    paddingHorizontal: 42,
     backgroundColor: '#FFFFFF',
-    color: '#1a1a1a',
+    color: TEXT,
   },
   header: {
-    marginBottom: 20,
+    marginBottom: 16,
     borderBottomWidth: 2,
-    borderBottomColor: '#0d9488',
+    borderBottomColor: ACCENT,
     borderBottomStyle: 'solid',
-    paddingBottom: 15,
+    paddingBottom: 12,
   },
   name: {
+    fontFamily: BOLD,
     fontSize: 24,
-    fontWeight: 'bold',
-    color: '#0f172a',
-    marginBottom: 4,
+    color: INK,
+    letterSpacing: -0.3,
+    marginBottom: 3,
   },
   title: {
-    fontSize: 14,
-    color: '#0d9488',
+    fontSize: 13,
+    color: ACCENT,
     marginBottom: 8,
   },
   contactRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    fontSize: 9,
-    color: '#475569',
+    fontSize: 8.5,
+    color: MUTED,
   },
   contactItem: {
-    marginRight: 10,
+    marginRight: 4,
+  },
+  contactSep: {
+    marginRight: 4,
+    color: RULE,
   },
   link: {
-    color: '#0d9488',
+    color: INK,
     textDecoration: 'none',
+    marginRight: 4,
   },
   section: {
-    marginBottom: 15,
+    marginBottom: 13,
   },
   sectionTitle: {
-    fontSize: 12,
-    fontWeight: 'bold',
-    color: '#0f172a',
-    marginBottom: 8,
+    fontFamily: BOLD,
+    fontSize: 10,
+    color: INK,
+    marginBottom: 7,
     paddingBottom: 3,
     borderBottomWidth: 1,
-    borderBottomColor: '#e2e8f0',
+    borderBottomColor: RULE,
     borderBottomStyle: 'solid',
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 0.8,
   },
   summary: {
-    fontSize: 10,
+    fontSize: 9.5,
     lineHeight: 1.5,
-    color: '#334155',
+    color: TEXT,
   },
   itemContainer: {
-    marginBottom: 12,
+    marginBottom: 10,
   },
   itemHeader: {
     flexDirection: 'row',
@@ -132,66 +150,63 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   itemTitle: {
-    fontSize: 11,
-    fontWeight: 'bold',
-    color: '#0f172a',
+    fontFamily: BOLD,
+    fontSize: 10.5,
+    color: INK,
   },
   itemSubtitle: {
-    fontSize: 10,
-    color: '#0d9488',
+    fontSize: 9.5,
+    color: ACCENT,
+    marginTop: 1,
   },
   itemDate: {
     fontSize: 9,
-    color: '#64748b',
-    textAlign: 'right',
-  },
-  itemLocation: {
-    fontSize: 9,
-    color: '#64748b',
+    color: MUTED,
     textAlign: 'right',
   },
   bulletList: {
-    marginTop: 4,
-    paddingLeft: 10,
+    marginTop: 3,
+    paddingLeft: 2,
   },
   bulletItem: {
     flexDirection: 'row',
-    marginBottom: 2,
+    marginBottom: 2.5,
   },
   bullet: {
-    width: 10,
+    width: 9,
     fontSize: 9,
-    color: '#0d9488',
+    color: ACCENT,
   },
   bulletText: {
     flex: 1,
     fontSize: 9,
     lineHeight: 1.4,
-    color: '#334155',
+    color: TEXT,
   },
   skillCategory: {
-    marginBottom: 6,
+    marginBottom: 5,
   },
   skillCategoryTitle: {
-    fontSize: 10,
-    fontWeight: 'bold',
-    color: '#0f172a',
-    marginBottom: 2,
+    fontFamily: BOLD,
+    fontSize: 9,
+    color: INK,
+    marginBottom: 1,
   },
   skillItem: {
     fontSize: 9,
-    color: '#334155',
+    lineHeight: 1.35,
+    color: TEXT,
   },
   twoColumn: {
     flexDirection: 'row',
   },
   column: {
     flex: 1,
-    paddingRight: 10,
+    paddingRight: 12,
   },
   columnRight: {
     flex: 1,
-    paddingLeft: 10,
+    paddingLeft: 12,
   },
   languageRow: {
     flexDirection: 'row',
@@ -199,27 +214,37 @@ const styles = StyleSheet.create({
     marginBottom: 3,
   },
   languageName: {
-    fontSize: 10,
-    color: '#0f172a',
+    fontSize: 9.5,
+    color: INK,
   },
   languageLevel: {
     fontSize: 9,
-    color: '#64748b',
+    color: MUTED,
   },
   publicationItem: {
     marginBottom: 6,
   },
   publicationTitle: {
-    fontSize: 10,
-    fontWeight: 'bold',
-    color: '#0f172a',
+    fontFamily: BOLD,
+    fontSize: 9.5,
+    color: INK,
   },
   publicationJournal: {
     fontSize: 9,
-    color: '#64748b',
-    fontStyle: 'italic',
+    color: MUTED,
+  },
+  projectText: {
+    fontSize: 9,
+    lineHeight: 1.4,
+    color: TEXT,
+    marginTop: 1,
   },
 });
+
+/** Links are printed as their address, not as "LinkedIn": an ATS or a printed page keeps the URL. */
+function shortUrl(url: string): string {
+  return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+}
 
 // =============================================================================
 // PDF Document Component
@@ -261,11 +286,21 @@ function createPdfDocument(
 
   const pdfProjects = (projects || []).filter((p) => !p.profiles || p.profiles.includes(profile));
 
+  // No city: the CV says how the work happens (remote), not where the person lives.
+  const contactParts: { text: string; href?: string }[] = [
+    { text: personal.email, href: `mailto:${personal.email}` },
+    { text: personal.phone },
+    { text: lang === 'es' ? 'Remoto' : 'Remote' },
+    ...(personal.links.linkedin ? [{ text: shortUrl(personal.links.linkedin), href: personal.links.linkedin }] : []),
+    ...(personal.links.github ? [{ text: shortUrl(personal.links.github), href: personal.links.github }] : []),
+    { text: shortUrl(urlFor(profile, lang)), href: urlFor(profile, lang) },
+  ];
+
   const labels = {
-    summary: lang === 'es' ? 'Resumen Profesional' : 'Professional Summary',
-    experience: lang === 'es' ? 'Experiencia Profesional' : 'Professional Experience',
+    summary: lang === 'es' ? 'Resumen profesional' : 'Professional summary',
+    experience: lang === 'es' ? 'Experiencia profesional' : 'Professional experience',
     education: lang === 'es' ? 'Educación' : 'Education',
-    skills: lang === 'es' ? 'Habilidades Técnicas' : 'Technical Skills',
+    skills: lang === 'es' ? 'Habilidades técnicas' : 'Technical skills',
     languages: lang === 'es' ? 'Idiomas' : 'Languages',
     certifications: lang === 'es' ? 'Certificaciones y cursos' : 'Certifications and courses',
     publications: lang === 'es' ? 'Publicaciones' : 'Publications',
@@ -287,30 +322,12 @@ function createPdfDocument(
         React.createElement(
           View,
           { style: styles.contactRow },
-          React.createElement(Text, { style: styles.contactItem }, personal.email),
-          React.createElement(Text, { style: styles.contactItem }, '\u00A0|\u00A0'),
-          React.createElement(Text, { style: styles.contactItem }, personal.phone),
-          React.createElement(Text, { style: styles.contactItem }, '\u00A0|\u00A0'),
-          React.createElement(Text, { style: styles.contactItem }, `${personal.location.city}, ${personal.location.country}`),
-          personal.links.linkedin && React.createElement(Text, { style: styles.contactItem }, '\u00A0|\u00A0'),
-          personal.links.linkedin && React.createElement(
-            Link,
-            { src: personal.links.linkedin, style: styles.link },
-            'LinkedIn'
-          ),
-          personal.links.github && React.createElement(Text, { style: styles.contactItem }, '\u00A0|\u00A0'),
-          personal.links.github && React.createElement(
-            Link,
-            { src: personal.links.github, style: styles.link },
-            'GitHub'
-          ),
-          // The web page for this same profile and language
-          React.createElement(Text, { style: styles.contactItem }, '\u00A0|\u00A0'),
-          React.createElement(
-            Link,
-            { src: urlFor(profile, lang), style: styles.link },
-            'Web'
-          )
+          ...contactParts.flatMap((part, i) => [
+            i > 0 ? React.createElement(Text, { key: `sep-${i}`, style: styles.contactSep }, '·') : null,
+            part.href
+              ? React.createElement(Link, { key: part.text, src: part.href, style: styles.link }, part.text)
+              : React.createElement(Text, { key: part.text, style: styles.contactItem }, part.text),
+          ])
         )
       ),
       // Summary (short version for this profile)
@@ -335,7 +352,7 @@ function createPdfDocument(
             { key: index, style: styles.itemContainer },
             React.createElement(
               View,
-              { style: styles.itemHeader },
+              { style: styles.itemHeader, minPresenceAhead: 48 },
               React.createElement(
                 View,
                 null,
@@ -352,9 +369,8 @@ function createPdfDocument(
                 React.createElement(
                   Text,
                   { style: styles.itemDate },
-                  `${formatDate(job.startDate, lang)} - ${formatDate(job.endDate, lang)}`
-                ),
-                React.createElement(Text, { style: styles.itemLocation }, job.location)
+                  `${formatDate(job.startDate, lang)} – ${formatDate(job.endDate, lang)}`
+                )
               )
             ),
             React.createElement(
@@ -363,7 +379,7 @@ function createPdfDocument(
               ...jobHighlightsForProfile(job.highlights, profile, lang).map((highlight, i) =>
                 React.createElement(
                   View,
-                  { key: i, style: styles.bulletItem },
+                  { key: i, style: styles.bulletItem, wrap: false },
                   React.createElement(Text, { style: styles.bullet }, '•'),
                   React.createElement(Text, { style: styles.bulletText }, highlight)
                 )
@@ -396,9 +412,8 @@ function createPdfDocument(
                 React.createElement(
                   Text,
                   { style: styles.itemDate },
-                  `${formatDate(edu.startDate, lang)} - ${formatDate(edu.endDate, lang)}`
-                ),
-                React.createElement(Text, { style: styles.itemLocation }, edu.location)
+                  `${formatDate(edu.startDate, lang)} – ${formatDate(edu.endDate, lang)}`
+                )
               )
             ),
             edu.highlights && edu.highlights[lang] && React.createElement(
@@ -407,7 +422,7 @@ function createPdfDocument(
               ...edu.highlights[lang].map((highlight, i) =>
                 React.createElement(
                   View,
-                  { key: i, style: styles.bulletItem },
+                  { key: i, style: styles.bulletItem, wrap: false },
                   React.createElement(Text, { style: styles.bullet }, '•'),
                   React.createElement(Text, { style: styles.bulletText }, highlight)
                 )
@@ -440,7 +455,8 @@ function createPdfDocument(
             View,
             { key: index, style: styles.publicationItem },
             React.createElement(Text, { style: styles.publicationTitle }, `${t(project.name, lang)} (${project.year})`),
-            React.createElement(Text, { style: styles.publicationJournal }, `${t(project.description, lang)} ${project.tech.join(' · ')}.`)
+            React.createElement(Text, { style: styles.projectText }, t(project.description, lang)),
+            React.createElement(Text, { style: styles.publicationJournal }, project.tech.join(' · '))
           )
         )
       ),
@@ -481,7 +497,7 @@ function createPdfDocument(
           ),
           pdfCerts.length > 0 && React.createElement(
             View,
-            { style: { marginTop: 10 } },
+            { style: { marginTop: 12 } },
             React.createElement(Text, { style: styles.sectionTitle }, labels.certifications),
             ...pdfCerts.slice(0, MAX_PDF_CERTIFICATIONS).map((cert, index) =>
               React.createElement(
@@ -540,7 +556,9 @@ async function main() {
 
   console.log('\n📄 Generating PDF CVs...\n');
 
-  const languages: Language[] = ['es', 'en'];
+  // npm run pdf:es | pdf:en | pdf:all
+  const arg = process.argv[2] ?? 'all';
+  const languages: Language[] = arg === 'es' || arg === 'en' ? [arg] : ['es', 'en'];
 
   try {
     for (const profile of PROFILES) {
@@ -549,7 +567,7 @@ async function main() {
       }
     }
 
-    console.log('\n✅ All 8 PDFs generated successfully!\n');
+    console.log(`\n✅ ${PROFILES.length * languages.length} PDFs generated\n`);
     console.log('Files created:');
     const files = fs.readdirSync(outputDir).filter(f => f.endsWith('.pdf'));
     files.forEach(f => console.log(`  - ${f}`));

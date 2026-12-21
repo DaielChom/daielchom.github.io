@@ -49,7 +49,7 @@ public/
     resume.yaml       # El CV: experiencia, educación, certificaciones, capacidades
     titles.json       # Título y frase de portada por perfil
     labels.yaml       # Textos de la interfaz
-  images/             # Foto de perfil y fotos de ciudades (créditos en src/lib/photos.ts)
+  images/             # Fotos de perfil recortadas (home, contacto y «En pocas palabras»)
   cv/                 # PDFs generados (no se versionan; el CI los genera)
   og-image.png        # Imagen para redes sociales
 scripts/

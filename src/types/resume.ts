@@ -319,5 +319,5 @@ export interface Labels {
     | 'remote'
   >;
   contact: Copy<'title' | 'sentence' | 'question' | 'write' | 'badge'>;
-  footer: Copy<'navigation' | 'social' | 'cv' | 'photos' | 'updated' | 'top'>;
+  footer: Copy<'navigation' | 'social' | 'cv' | 'updated' | 'top'>;
 }

@@ -81,6 +81,5 @@ footer:
   navigation: { es: "En esta página", en: "On this page" }
   social: { es: "En otros sitios", en: "Elsewhere" }
   cv: { es: "CV en PDF", en: "CV as PDF" }
-  photos: { es: "Fotografías", en: "Photographs" }
   updated: { es: "Datos actualizados el", en: "Data updated on" }
   top: { es: "Volver arriba", en: "Back to top" }

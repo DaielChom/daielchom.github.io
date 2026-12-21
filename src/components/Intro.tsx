@@ -22,7 +22,7 @@ export function Intro({ data, labels, lang }: IntroProps) {
       <div className="intro__panel">
         <figure className="intro__figure" data-reveal>
           <div className="intro__shape" aria-hidden="true" />
-          <img src="/images/daniel-studio.jpg" alt={t(labels.intro.photoAlt, lang)} width={819} height={1024} loading="lazy" />
+          <img src={`/images/${data.personal.photo}`} alt={t(labels.intro.photoAlt, lang)} width={760} height={999} loading="lazy" />
           <span className="bubble bubble--a" aria-hidden="true">
             <Icon name="agent" />
           </span>
