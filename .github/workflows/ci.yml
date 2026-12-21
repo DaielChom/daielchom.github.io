@@ -1,0 +1,46 @@
+# Checks every pull request to main before it can be merged.
+# The ruleset on main (.github/rulesets/main.json) requires the "verificar" job to pass.
+
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: verificar
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Generate PDFs
+        run: npm run pdf:all
+
+      - name: Check PDFs (6 files, 2 pages at most)
+        run: npm run pdf:check
+
+      - name: Build (types, site and one page per route)
+        run: npm run build

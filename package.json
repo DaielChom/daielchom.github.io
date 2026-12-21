@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "pdf:es": "tsx scripts/generate-pdf.ts es",
     "pdf:en": "tsx scripts/generate-pdf.ts en",
-    "pdf:all": "tsx scripts/generate-pdf.ts all"
+    "pdf:all": "tsx scripts/generate-pdf.ts all",
+    "pdf:check": "tsx scripts/check-pdfs.ts"
   },
   "dependencies": {
     "@react-pdf/renderer": "^3.4.4",

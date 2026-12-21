@@ -1,5 +1,5 @@
 # GitHub Actions workflow to build and deploy to GitHub Pages
-# Triggers on pushes to main branch
+# Triggers on pushes to main branch, which the ruleset only allows through a pull request
 
 name: Deploy to GitHub Pages
 
@@ -26,12 +26,12 @@ jobs:
     
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
@@ -39,6 +39,9 @@ jobs:
 
       - name: Generate PDFs
         run: npm run pdf:all
+
+      - name: Check PDFs
+        run: npm run pdf:check
 
       - name: Build project
         run: npm run build
