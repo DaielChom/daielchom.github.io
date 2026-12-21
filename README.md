@@ -54,6 +54,7 @@ public/
   og-image.png        # Imagen para redes sociales
 scripts/
   generate-pdf.ts     # Genera los 6 PDFs
+  check-pdfs.ts       # Comprueba que estén los 6 y ninguno pase de 2 páginas
   build-routes.ts     # Escribe una página por perfil e idioma después del build
 src/
   components/         # Una sección por archivo: Stage (foto fija), Hero, Intro, Experience,
@@ -111,9 +112,24 @@ experience:
 
 El estándar completo de certificaciones está al inicio de esa sección en `resume.yaml`. Cada PDF cabe en dos páginas; si una sección se recorta (más de 5 categorías de habilidades o más de 4 certificaciones), `npm run pdf:all` lo avisa en consola.
 
+## Flujo de trabajo
+
+1. Todo cambio se hace en una rama (`feat/…`, `fix/…`, `content/…`, `chore/…`), nunca directo en `main`.
+2. Se abre un pull request a `main`. La plantilla (`.github/pull_request_template.md`) trae la lista de revisión: mismos hechos en todos los perfiles, nada interno de un empleador, nada personal nuevo.
+3. El CI (`.github/workflows/ci.yml`, job `verificar`) corre lint, genera los 6 PDFs, comprueba que haya 6 y que ninguno pase de 2 páginas, y compila la web con sus 6 páginas.
+4. Se hace merge solo con el CI en verde y los comentarios resueltos. Al llegar a `main`, el despliegue publica el sitio.
+
+La regla de `main` está en `.github/rulesets/main.json`: exige pull request y el CI en verde, y bloquea pushes directos, force push y borrar la rama. No tiene excepciones, ni siquiera para el dueño. Para aplicarla o actualizarla, con una sesión de `gh` en la cuenta dueña del repositorio:
+
+```bash
+gh api repos/DaielChom/daielchom.github.io/rulesets --method POST --input .github/rulesets/main.json
+```
+
+Para comprobarla en local antes de abrir el PR: `npm run lint && npm run pdf:all && npm run pdf:check && npm run build`.
+
 ## Despliegue
 
-Cada push a `main` instala dependencias, genera los PDFs, compila y publica en GitHub Pages (`.github/workflows/deploy.yml`).
+Cada push a `main` (es decir, cada pull request aprobado) instala dependencias, genera y comprueba los PDFs, compila y publica en GitHub Pages (`.github/workflows/deploy.yml`).
 
 ## Créditos de fotos
 
