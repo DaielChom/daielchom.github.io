@@ -5,7 +5,7 @@
  * here: for https://daniel-cv.goatcounter.com the code is "daniel-cv".
  * While the code is empty, nothing is loaded and nothing is counted.
  */
-export const GOATCOUNTER_CODE = '';
+export const GOATCOUNTER_CODE = 'daielchom';
 
 interface GoatCounter {
   count: (vars: { path: string; title?: string; event?: boolean }) => void;
