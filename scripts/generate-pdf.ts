@@ -17,7 +17,11 @@ import {
   View,
   StyleSheet,
   Link,
+  Font,
 } from '@react-pdf/renderer';
+
+// Never split words with a hyphen: an ATS reading "Compos-er" or "Pro-tocol" misses the keyword.
+Font.registerHyphenationCallback((word) => [word]);
 
 // ESM equivalent of __dirname
 const __filename = fileURLToPath(import.meta.url);

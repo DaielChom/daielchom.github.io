@@ -44,7 +44,7 @@ export function urlFor(profile: Profile, lang: Language): string {
 }
 
 export function pageTitle(profile: Profile, lang: Language): string {
-  return `Daniel C. Patiño | ${PAGE_ROLES[profile][lang]}`;
+  return `Daniel Carvajal Patiño | ${PAGE_ROLES[profile][lang]}`;
 }
 
 /** Reads the page from a path. Unknown paths fall back to the ML page. */

@@ -15,13 +15,15 @@
 # - Los hechos y los cargos son los mismos en todos los perfiles. Solo cambian el
 #   orden, el nivel de detalle y lo que se deja fuera.
 # - El cargo de cada experiencia es el formal y es idéntico en todos los perfiles
-#   y en LinkedIn. El foco del perfil lo dan los logros, nunca el cargo.
+#   y en LinkedIn. Puede llevar entre paréntesis el foco real del trabajo
+#   («Data Scientist (ML & Data Platform)») para que el ATS y el reclutador lo
+#   encuentren; el foco de cada perfil lo dan los logros.
 # - El titular de la web y del PDF (titles.json) sí es el rol al que se postula.
 # =============================================================================
 
 meta:
   version: "4.0"
-  lastUpdated: "2026-12-18"
+  lastUpdated: "2026-12-21"
   profiles:
     - ml  # Para web y PDF por defecto
     - de      # Data Engineer
@@ -31,7 +33,7 @@ meta:
 # INFORMACIÓN PERSONAL
 # -----------------------------------------------------------------------------
 personal:
-  name: "Daniel C. Patiño"
+  name: "Daniel Carvajal Patiño"  # nombre completo en CV y ATS; el wordmark «Daniel C. Patiño» vive en el navbar
   photo: "daniel-cutout.webp"
   email: "danielcarvajalpatino@gmail.com"
   phone: "+57 311 531 5773"
@@ -58,36 +60,42 @@ personal:
 # RESUMEN PROFESIONAL (por perfil)
 # -----------------------------------------------------------------------------
 summary:
-  # Versión corta para PDF y web (3 líneas)
+  # Versión corta para PDF y web (3 líneas). Abre con el rol y los años: es lo
+  # primero que buscan el reclutador y el ATS.
   short:
     ml:
       es: >-
-        Machine Learning Engineer que lleva datos y modelos hasta el cliente, del pipeline a la API. En Farmatodo construí el motor de
-        audiencias de marketing, la segmentación de millones de clientes en dos países y el resumen anual que ven en la app,
-        y definí cómo un equipo de 7 personas trabaja con agentes de IA, con revisión humana. Antes: investigación publicada en modelos generativos (GANs).
+        Machine Learning Engineer con más de 8 años llevando datos y modelos a producción, del pipeline a la API, sobre
+        Databricks y GCP. En Farmatodo construí el motor de audiencias de marketing, la segmentación de millones de clientes
+        en dos países y el resumen anual que ven en la app, y lideré la adopción de agentes LLM en un equipo de 7 personas,
+        con revisión humana. Investigación publicada en modelos generativos (GANs).
       en: >-
-        Machine Learning Engineer who takes data and models all the way to the customer, from pipeline to API. At Farmatodo I built the marketing
-        audience engine, segmentation for millions of customers in two countries, and the year-in-review they see in the
-        app, and set how a 7-person team works with AI agents, with human review. Before that: published research on generative models (GANs).
+        Machine Learning Engineer with 8+ years taking data and models to production, from pipeline to API, on Databricks
+        and GCP. At Farmatodo I built the marketing audience engine, segmentation for millions of customers in two
+        countries, and the in-app year-in-review, and led a 7-person team's adoption of LLM agents with human review.
+        Published research on generative models (GANs).
     de:
       es: >-
-        Data Engineer que construye la plataforma sobre la que trabaja el resto del equipo. En Farmatodo armé el data lake
-        en GCP, colideré su migración a Databricks y hoy diseño la capa de serving a Postgres y Redis, el CI/CD de 7
-        repositorios y el motor de audiencias de marketing, con Terraform. Defino cómo el equipo trabaja con agentes de IA,
-        con revisión humana.
+        Data Engineer con más de 8 años en datos, construyendo plataformas sobre Databricks, GCP y AWS. En Farmatodo armé
+        el data lake en GCP, colideré su migración a Databricks y hoy diseño la capa de serving a Postgres y Redis, el CI/CD
+        de 7 repositorios y el motor de audiencias de marketing, con Terraform. Lideré la adopción de agentes LLM en el
+        equipo, con revisión humana.
       en: >-
-        Data Engineer who builds the platform the rest of the team works on. At Farmatodo I built the GCP data lake, co-led
-        its move to Databricks, and now design the serving layer to Postgres and Redis, the CI/CD for 7 repositories, and
-        the marketing audience engine, with Terraform. I set how the team works with AI agents, with human review.
+        Data Engineer with 8+ years in data, building platforms on Databricks, GCP, and AWS. At Farmatodo I built the GCP
+        data lake, co-led its migration to Databricks, and now design the serving layer to Postgres and Redis, CI/CD for 7
+        repositories, and the marketing audience engine, all with Terraform. I led the team's adoption of LLM agents with
+        human review.
     ds:
       es: >-
-        Data Scientist que convierte el comportamiento de los clientes en decisiones. En Farmatodo segmenté a millones de
-        clientes en dos países, diseñé un churn calibrado al ciclo de compra de cada uno y alertas de stock priorizadas por
-        venta perdida. Antes: investigación publicada en modelos generativos (GANs) aplicada a trading.
+        Data Scientist con más de 8 años convirtiendo el comportamiento de los clientes en decisiones. En Farmatodo segmenté
+        a millones de clientes en dos países, diseñé un churn calibrado al ciclo de compra de cada uno y alertas de stock
+        priorizadas por venta perdida y evaluadas contra un grupo de control. Investigación publicada en modelos generativos
+        (GANs) aplicados a trading.
       en: >-
-        Data Scientist who turns customer behavior into decisions. At Farmatodo I segmented millions of customers in two
-        countries, designed churn calibrated to each customer's purchase cycle, and stock alerts ranked by lost sales.
-        Before that: published research on generative models (GANs) applied to trading.
+        Data Scientist with 8+ years turning customer behavior into decisions. At Farmatodo I segmented millions of
+        customers in two countries, designed churn calibrated to each customer's purchase cycle, and built stock alerts
+        ranked by lost sales and tested against a control group. Published research on generative models (GANs) for
+        trading.
 
   # Versión completa para la sección "Sobre mí" de la web
   full:
@@ -123,73 +131,74 @@ summary:
 experience:
   - company: "Farmatodo"
     location: "Bogotá, Colombia"
-    # Cargo formal, igual en todos los perfiles (ver la regla al inicio).
+    # Cargo formal + foco entre paréntesis, igual en todos los perfiles (ver la regla al inicio).
     title:
-      ml: { es: "Data Scientist", en: "Data Scientist" }
-      de: { es: "Data Scientist", en: "Data Scientist" }
-      ds: { es: "Data Scientist", en: "Data Scientist" }
+      ml: { es: "Data Scientist (ML & Data Platform)", en: "Data Scientist (ML & Data Platform)" }
+      de: { es: "Data Scientist (ML & Data Platform)", en: "Data Scientist (ML & Data Platform)" }
+      ds: { es: "Data Scientist (ML & Data Platform)", en: "Data Scientist (ML & Data Platform)" }
     startDate: "2023-04"
     endDate: null  # null = presente/current
+    # Viñetas de 1 a 2 líneas: verbo + qué + resultado, y la tecnología al final.
     highlights:
       ml:
         es:
-          - "Construí desde cero el motor de audiencias de marketing, para poner orden en cientos de audiencias sin dueño ni propósito claro que se recreaban a mano en Amplitude, Braze y Talon.One. Ahí cada audiencia se define una sola vez, como receta versionada sobre 60 rasgos de cliente, con dueño, se sabe si está publicada o en una campaña, y se recalcula y publica sola en Amplitude; CRM ya arma con él campañas como los recordatorios de recompra de medicamentos (Databricks, Delta SCD2, FastAPI, 366 tests)"
-          - "Llevé a producción la segmentación de millones de clientes en Colombia y Venezuela: 7 segmentos que marketing entiende (de VIP a Cazarecompensas), y cada quincena se ve cuántos clientes suben o bajan de segmento. Un churn calibrado al ciclo de compra de cada cliente convierte a los que se enfrían en audiencias de retención (PCA + KMeans, MLflow, Unity Catalog)"
-          - "Estoy en Rewind, el resumen del año de cada cliente, desde su primera edición: atributos en Braze (2023), catálogos de Braze (2024), montado sobre GCP en vez de Braze (2025) y, en 2026, la app y el correo con insignias y pasaporte de tiendas, servido desde Redis por una API en Cloud Run detrás de WAF (Terraform, Cloud Armor); con reglas que dejaron las ediciones anteriores: mínimo 3 compras por cliente y productos excluidos del resumen"
-          - "Creé y soy el principal desarrollador de la plataforma interna de analítica e IA que usan marketing, operaciones y CRM: 5 dominios y más de 80 vistas, con login corporativo, WAF y despliegue en Cloud Run con Terraform"
-          - "Unifiqué el MLOps del equipo: un CI/CD reutilizable para Databricks Asset Bundles y una librería Python compartida (MLflow, Unity Catalog, Lakebase, Redis), adoptados por 7 repositorios, con controles que impiden subir a producción un job sin alertas de fallo"
-          - "Definí cómo trabaja con agentes de IA un equipo de 7 personas, con controles: los PR de un agente nacen en borrador y solo una persona los aprueba, y las skills validan lo que generan (Spark SQL, por ejemplo). Reglas, 10 skills y conexión MCP a Databricks Genie en 9 repositorios, que hoy usa el resto del equipo"
-          - "Segmentación de tiendas en producción con controles de calidad antes de publicar (silhouette en holdout, estabilidad con ARI) y alertas diarias de productos con stock que dejan de venderse, priorizadas por venta perdida esperada"
-          - "2023–2025: entré como Data Scientist y, como faltaba la plataforma, empecé por ella: estándares y librerías de ETL del equipo, el data lake en GCP, la codirección de su migración a Databricks y las integraciones con Braze y Amplitude, incluida la deduplicación de perfiles de clientes"
+          - "Construí desde cero el motor de audiencias de marketing: reemplazó cientos de audiencias sin dueño, recreadas a mano en cada herramienta, por recetas versionadas sobre 60 rasgos de cliente que se publican solas en Amplitude; CRM ya corre ahí campañas de recompra de medicamentos (Databricks, Delta SCD2, FastAPI)"
+          - "Llevé a producción la segmentación de millones de clientes en dos países (7 segmentos de negocio, migración entre segmentos cada quincena) y un churn por ciclo de compra que alimenta audiencias de retención (PCA, KMeans, MLflow, Unity Catalog)"
+          - "Entregué cada año desde 2023 el resumen anual personalizado para millones de clientes; en 2026, en la app y por correo, servido desde Redis por una API en Cloud Run detrás de un WAF (Terraform, Cloud Armor)"
+          - "Creé y lidero el desarrollo de la plataforma interna de analítica e IA de marketing, operaciones y CRM: 5 dominios, más de 80 vistas, login corporativo, Cloud Run y Terraform"
+          - "Unifiqué el MLOps de 7 repositorios: CI/CD reutilizable para Databricks Asset Bundles y una librería Python compartida (MLflow, Unity Catalog, Lakebase, Redis) que bloquea en producción todo job sin alertas de fallo"
+          - "Lideré la adopción de agentes LLM en un equipo de 7 personas (Claude Code, MCP a Databricks Genie, 10 skills en 9 repositorios) con revisión humana: los PR del agente nacen en borrador y el Spark SQL generado se valida"
+          - "Llevé a producción la segmentación de tiendas con controles antes de publicar (silhouette en holdout, estabilidad con ARI) y alertas diarias de productos con stock que dejan de venderse, priorizadas por venta perdida"
+          - "2023–2025: empecé por la plataforma que faltaba: estándares y librerías de ETL, el data lake en GCP (BigQuery), la codirección de su migración a Databricks y las integraciones con Braze y Amplitude, con deduplicación de perfiles"
         en:
-          - "Built the marketing audience engine from scratch to bring order to hundreds of audiences with no clear owner or purpose, rebuilt by hand in Amplitude, Braze, and Talon.One. In it, each audience is defined once as a versioned recipe over 60 customer traits, has an owner, shows whether it is published or in a campaign, and is recomputed and published to Amplitude automatically; CRM already runs campaigns from it, such as medication refill reminders (Databricks, Delta SCD2, FastAPI, 366 tests)"
-          - "Took customer segmentation for millions of customers in Colombia and Venezuela to production: 7 segments marketing understands (from VIP to Bargain Hunters), with a view every two weeks of how many customers move up or down. Churn calibrated to each customer's purchase cycle turns those cooling off into retention audiences (PCA + KMeans, MLflow, Unity Catalog)"
-          - "I have worked on Rewind, each customer's year-in-review, since its first edition: Braze attributes (2023), Braze catalogs (2024), built on GCP instead of Braze (2025) and, in 2026, the app and email with badges and a store passport, served from Redis by a Cloud Run API behind a WAF (Terraform, Cloud Armor); plus rules learned from earlier editions: a 3-purchase minimum per customer and products excluded from the summary"
-          - "Created, and am the main developer of, the internal analytics and AI platform used by marketing, operations, and CRM: 5 domains and 80+ views, with corporate sign-in, a WAF, and Cloud Run deployment through Terraform"
-          - "Unified the team's MLOps: a reusable CI/CD for Databricks Asset Bundles and a shared Python library (MLflow, Unity Catalog, Lakebase, Redis), adopted by 7 repositories, with checks that block any production job without failure alerts"
-          - "Set how a 7-person team works with AI agents, with controls: an agent's PRs open as drafts and only a person marks them ready, and skills validate what they generate (Spark SQL, for example). Rules, 10 skills, and an MCP connection to Databricks Genie across 9 repositories, now used by the rest of the team"
-          - "Store segmentation in production with quality checks before publishing (holdout silhouette, ARI stability) and daily alerts for in-stock products that stop selling, ranked by expected lost sales"
-          - "2023–2025: joined as a Data Scientist and, with no platform in place, started there: the team's ETL standards and libraries, the GCP data lake, co-leading its migration to Databricks, and the Braze and Amplitude integrations, including customer profile deduplication"
+          - "Built a marketing audience engine from scratch, replacing hundreds of ownerless audiences rebuilt by hand in each tool with versioned recipes over 60 customer traits, auto-published to Amplitude; CRM runs medication refill campaigns on it (Databricks, Delta SCD2, FastAPI)"
+          - "Deployed customer segmentation for millions of customers in two countries (7 business segments, biweekly segment migration) and purchase-cycle churn that feeds retention audiences (PCA, KMeans, MLflow, Unity Catalog)"
+          - "Delivered the personalized year-in-review for millions of customers every year since 2023; in 2026, in-app and by email, served from Redis by a Cloud Run API behind a WAF (Terraform, Cloud Armor)"
+          - "Created and lead development of the internal analytics and AI platform for marketing, operations, and CRM: 5 domains, 80+ views, corporate sign-in, Cloud Run, and Terraform"
+          - "Standardized MLOps across 7 repositories: reusable CI/CD for Databricks Asset Bundles and a shared Python library (MLflow, Unity Catalog, Lakebase, Redis) that blocks production jobs without failure alerts"
+          - "Led a 7-person team's adoption of LLM agents (Claude Code, MCP to Databricks Genie, 10 skills across 9 repositories) with human review: agent PRs open as drafts and generated Spark SQL is validated"
+          - "Shipped store segmentation with pre-publish quality gates (holdout silhouette, ARI stability) and daily alerts for in-stock products that stop selling, ranked by expected lost sales"
+          - "2023–2025: built the missing data platform first: ETL standards and libraries, the GCP data lake (BigQuery), co-leading its migration to Databricks, and Braze and Amplitude integrations with profile deduplication"
       de:
         es:
-          - "Diseñé la capa de serving del equipo, de tablas gold a Postgres (Lakebase) y Redis: un patrón con un bundle por tabla que hoy usan 22 tablas, y cargas de millones de llaves a Redis con verificación por muestreo y freno al 85 % de memoria"
-          - "Unifiqué el despliegue de 7 repositorios con un CI/CD reutilizable y versionado para Databricks Asset Bundles, con controles de gobierno que hacen fallar el despliegue: todo job de producción debe tener alertas de fallo y correr como service principal"
-          - "Creé la librería Python compartida del equipo (MLflow, grants de Unity Catalog, Lakebase, Redis, monitoreo de jobs, conversión de moneda), usada por 7 repositorios y respaldada por 152 tests"
-          - "Arquitectura del motor de audiencias de marketing, una sola fuente gobernada en lugar de audiencias recreadas en cada herramienta: diseño hexagonal en Python, plano de control en Postgres con RLS, membresía SCD2 en Delta, cadencias diaria e intradía con bloqueos que expiran (leases) para sincronizaciones concurrentes, dueño y estado por audiencia (publicada, en campaña de Talon.One) y publicación automática en Amplitude"
-          - "Rewind, en el que trabajo desde su primera edición (2023); en 2026, su infraestructura con Terraform: Cloud Run, balanceador, Cloud Armor (WAF y límites por IP) y Redis para servir el resumen del año a millones de clientes"
-          - "Lideré la adopción de agentes de IA en el equipo, con revisión humana obligatoria: PR en borrador que aprueba una persona, skills que validan Spark SQL y generan el andamiaje de nuevas sincronizaciones, y conexión MCP a Databricks Genie en 9 repositorios"
-          - "2025: colideré la migración de BigQuery a Databricks: jobs definidos en Terraform, capas medallion con Unity Catalog, el dominio canónico de cliente y exportaciones diarias a Braze (catálogos con control de salud diario) y Amplitude"
-          - "2024: armé el data lake del equipo por dominios (ítems, clientes, eventos y ventas) en BigQuery y Cloud SQL, con ingestas desde Oracle (catálogo, ventas en tienda y domicilios), Braze Currents (Cloud Functions y Airflow), Amplitude, Talon.One y Qualtrics"
-          - "2023: entré como Data Scientist y, como faltaba la plataforma, empecé por ella: escribí los estándares de ingeniería del equipo, con librerías Python por fuente (BigQuery, Oracle, Braze, Amplitude, Datastore) por capas y versionadas, una plantilla hexagonal para ETLs y documentación obligatoria por proceso"
+          - "Diseñé la capa de serving de tablas gold a Postgres (Lakebase) y Redis: un patrón de un bundle por tabla que hoy usan 22 tablas, con cargas de millones de llaves, verificación por muestreo y freno al 85 % de memoria"
+          - "Unifiqué el CI/CD de 7 repositorios con un pipeline reutilizable y versionado de Databricks Asset Bundles, cuyos controles de gobierno frenan todo despliegue sin alertas de fallo o sin service principal"
+          - "Creé la librería Python compartida del equipo (MLflow, grants de Unity Catalog, Lakebase, Redis, monitoreo de jobs), usada por 7 repositorios y cubierta por 152 tests"
+          - "Diseñé la arquitectura del motor de audiencias como una sola fuente gobernada: Python hexagonal, plano de control en Postgres con RLS, membresía SCD2 en Delta, sincronizaciones diarias e intradía con leases y publicación automática en Amplitude"
+          - "Construí con Terraform la infraestructura del resumen anual para millones de clientes (Cloud Run, balanceador, Cloud Armor como WAF, Redis); en el proyecto desde 2023"
+          - "Lideré la adopción de agentes LLM con revisión humana obligatoria: skills de Claude Code que validan Spark SQL y generan nuevas sincronizaciones, y conexión MCP a Databricks Genie en 9 repositorios"
+          - "2025: colideré la migración de BigQuery a Databricks: jobs en Terraform, capas medallion en Unity Catalog, el dominio canónico de cliente y exportaciones diarias a Braze y Amplitude"
+          - "2024: armé el data lake por dominios (ítems, clientes, eventos, ventas) en BigQuery y Cloud SQL, con ingestas desde Oracle, Braze Currents (Cloud Functions, Airflow), Amplitude, Talon.One y Qualtrics"
+          - "2023: escribí los estándares de ingeniería del equipo: librerías Python por fuente, por capas y versionadas (BigQuery, Oracle, Braze, Amplitude, Datastore), plantilla hexagonal de ETL y documentación obligatoria"
         en:
-          - "Designed the team's serving layer, from gold tables to Postgres (Lakebase) and Redis: a one-bundle-per-table pattern now used by 22 tables, and multi-million-key Redis loads with sampled verification and an 85% memory guard"
-          - "Unified deployment for 7 repositories with a reusable, versioned CI/CD for Databricks Asset Bundles, with governance checks that fail the deploy: every production job must have failure alerts and run as a service principal"
-          - "Built the team's shared Python library (MLflow, Unity Catalog grants, Lakebase, Redis, job monitoring, currency conversion), used by 7 repositories and backed by 152 tests"
-          - "Marketing audience engine architecture, one governed source instead of audiences rebuilt in every tool: hexagonal Python design, a Postgres control plane with RLS, SCD2 membership in Delta, daily and intraday cadences with leases for concurrent syncs, an owner and status per audience (published, in a Talon.One campaign), and automatic publishing to Amplitude"
-          - "Rewind, which I have worked on since its first edition (2023); in 2026, its infrastructure in Terraform: Cloud Run, load balancer, Cloud Armor (WAF and per-IP limits), and Redis to serve the year-in-review to millions of customers"
-          - "Led AI-agent adoption on the team with mandatory human review: draft PRs that a person approves, skills that validate Spark SQL and scaffold new syncs, and an MCP connection to Databricks Genie across 9 repositories"
-          - "2025: co-led the migration from BigQuery to Databricks: jobs defined in Terraform, medallion layers with Unity Catalog, the canonical customer domain, and daily exports to Braze (catalogs with a daily health check) and Amplitude"
-          - "2024: built the team's data lake by domain (items, customers, events, and sales) on BigQuery and Cloud SQL, with ingestion from Oracle (catalog, in-store and delivery sales), Braze Currents (Cloud Functions and Airflow), Amplitude, Talon.One, and Qualtrics"
-          - "2023: joined as a Data Scientist and, with no platform in place, started there: I wrote the team's engineering standards, with layered, versioned Python libraries per source (BigQuery, Oracle, Braze, Amplitude, Datastore), a hexagonal ETL template, and required documentation for every process"
+          - "Designed the serving layer from gold tables to Postgres (Lakebase) and Redis: a one-bundle-per-table pattern now used by 22 tables, with multi-million-key loads, sampled verification, and an 85% memory guard"
+          - "Unified CI/CD for 7 repositories with a reusable, versioned Databricks Asset Bundles pipeline whose governance checks fail any deploy without failure alerts or a service principal"
+          - "Built the team's shared Python library (MLflow, Unity Catalog grants, Lakebase, Redis, job monitoring), used by 7 repositories and covered by 152 tests"
+          - "Architected the marketing audience engine as one governed source: hexagonal Python, a Postgres control plane with RLS, SCD2 membership in Delta, daily and intraday syncs with leases, and auto-publishing to Amplitude"
+          - "Built the year-in-review infrastructure for millions of customers in Terraform (Cloud Run, load balancer, Cloud Armor WAF, Redis); on the project since 2023"
+          - "Led LLM-agent adoption with mandatory human review: Claude Code skills that validate Spark SQL and scaffold new syncs, plus an MCP connection to Databricks Genie across 9 repositories"
+          - "2025: co-led the BigQuery-to-Databricks migration: Terraform-defined jobs, medallion layers in Unity Catalog, a canonical customer domain, and daily exports to Braze and Amplitude"
+          - "2024: built the domain data lake (items, customers, events, sales) on BigQuery and Cloud SQL, ingesting from Oracle, Braze Currents (Cloud Functions, Airflow), Amplitude, Talon.One, and Qualtrics"
+          - "2023: wrote the team's engineering standards: layered, versioned Python libraries per source (BigQuery, Oracle, Braze, Amplitude, Datastore), a hexagonal ETL template, and required process docs"
       ds:
         es:
-          - "Segmenté a millones de clientes de Colombia y Venezuela por su forma de comprar, en 7 segmentos con nombre de negocio (de VIP a Cazarecompensas): PCA + KMeans, y en Venezuela selección de k con Silhouette, Davies-Bouldin y Calinski-Harabasz y estabilidad medida con ARI"
-          - "Diseñé un churn relativo al ciclo de compra de cada cliente (umbrales p75/p90 propios, con respaldo por segmento) para cerca de 2 millones de clientes con hábito; validado sin circularidad, alimenta audiencias de retención"
-          - "Modelé la probabilidad de días sin venta por tienda e ítem para detectar stock que no se mueve, y prioricé las alertas diarias por venta perdida esperada; las evalué contra un grupo de control"
-          - "Segmentación de tiendas con controles de calidad antes de publicar: silhouette en holdout, caída máxima entre entrenamiento y holdout, 5 particiones y estabilidad con ARI; elegí k priorizando que negocio pudiera interpretar los segmentos"
-          - "Atribución de banners, carruseles y sugeridos a compras en ventanas de 1 a 6 días, con deduplicación de identidad entre plataformas y el análisis posterior de una prueba A/B por segmentos"
-          - "Rasgos de cliente para marketing: recencia por canal, unos 20 need states y día estimado de recompra de medicamentos, que habilitan audiencias de retención y de retail media"
-          - "Análisis de datos con agentes de IA: una skill que consulta KPIs corporativos por el MCP de Databricks Genie y validación automática de Spark SQL"
-          - "2023–2025: análisis de canasta de mercado, atribución de banners y content cards a compras (Braze y Amplitude), afinidad de clientes por categoría en 15 atributos para personalizar campañas y afinidad de promociones para el motor de recomendaciones"
+          - "Segmenté a millones de clientes de dos países en 7 segmentos con nombre de negocio (PCA, KMeans); elegí k con Silhouette, Davies-Bouldin y Calinski-Harabasz y medí la estabilidad con ARI"
+          - "Diseñé un churn por ciclo de compra para cerca de 2 millones de clientes con hábito, con umbrales p75/p90 propios y respaldo por segmento, validado contra una medida independiente; alimenta audiencias de retención"
+          - "Modelé la probabilidad de días sin venta por tienda e ítem, prioricé las alertas diarias de stock por venta perdida esperada y las evalué contra un grupo de control"
+          - "Construí la segmentación de tiendas con controles antes de publicar: silhouette en holdout, caída máxima entre entrenamiento y holdout, 5 particiones y estabilidad con ARI, con k elegido para que negocio la interprete"
+          - "Medí la atribución de banners, carruseles y sugeridos a compras en ventanas de 1 a 6 días, con deduplicación de identidad entre plataformas y la lectura de una prueba A/B por segmentos"
+          - "Creé rasgos de cliente para marketing: recencia por canal, unos 20 need states y día estimado de recompra de medicamentos, que habilitan audiencias de retención y retail media"
+          - "Apliqué agentes LLM al análisis: una skill de Claude Code que consulta KPIs corporativos por el MCP de Databricks Genie, con validación automática de Spark SQL"
+          - "2023–2025: análisis de canasta, atribución de banners y content cards (Braze, Amplitude), afinidad por categoría en 15 atributos para personalizar campañas y afinidad de promociones para el recomendador"
         en:
-          - "Segmented millions of customers in Colombia and Venezuela by how they buy, into 7 business-named segments (from VIP to Bargain Hunters): PCA + KMeans, and in Venezuela k selected with Silhouette, Davies-Bouldin, and Calinski-Harabasz, with stability measured by ARI"
-          - "Designed churn relative to each customer's own purchase cycle, with per-customer thresholds (p75/p90) and a segment fallback, for close to 2 million habitual customers; validated it against an independent measure (no circularity), and it feeds retention audiences"
-          - "Modeled the probability of zero-sales days per store and item to detect stock that does not move, and ranked daily alerts by expected lost sales; evaluated them against a control group"
-          - "Store segmentation with quality checks before publishing: holdout silhouette, a maximum fit-to-holdout drop, 5 splits, and ARI stability; chose k so the business could interpret the segments"
-          - "Attribution of banners, carousels, and suggestions to purchases over 1-to-6-day windows, with cross-platform identity deduplication and a post-test review of a segment-level A/B test"
-          - "Customer traits for marketing: recency by channel, about 20 need states, and estimated medication refill day, enabling retention and retail-media audiences"
-          - "Data analysis with AI agents: a skill that queries corporate KPIs through the Databricks Genie MCP server, and automated Spark SQL validation"
-          - "2023–2025: market basket analysis, attribution of banners and content cards to purchases (Braze and Amplitude), customer category affinity as 15 attributes for campaign personalization, and promotion affinity for the recommendation engine"
+          - "Segmented millions of customers in two countries into 7 business-named segments (PCA, KMeans); selected k with Silhouette, Davies-Bouldin, and Calinski-Harabasz and measured stability with ARI"
+          - "Designed purchase-cycle churn for ~2M habitual customers with per-customer p75/p90 thresholds and a segment fallback, validated against an independent measure; it feeds retention audiences"
+          - "Modeled the probability of zero-sales days per store and item, ranked daily stock alerts by expected lost sales, and evaluated them against a control group"
+          - "Built store segmentation with pre-publish quality gates: holdout silhouette, a maximum train-to-holdout drop, 5 splits, and ARI stability, choosing k for business interpretability"
+          - "Measured attribution of banners, carousels, and recommendations to purchases over 1-to-6-day windows, with cross-platform identity deduplication and a segment-level A/B test readout"
+          - "Engineered customer features for marketing: recency by channel, ~20 need states, and predicted medication refill day, enabling retention and retail-media audiences"
+          - "Applied LLM agents to analysis: a Claude Code skill that queries corporate KPIs through the Databricks Genie MCP server, with automated Spark SQL validation"
+          - "2023–2025: market basket analysis, banner and content-card attribution (Braze, Amplitude), 15-attribute category affinity for personalization, and promotion affinity for the recommender"
     keywords:
       - "Python"
       - "SQL"
@@ -277,12 +286,12 @@ experience:
         es:
           - "Llevé a producción estrategias de trading algorítmico con machine learning en metales, energía y agro, trabajando a diario con el desk de trading"
           - "Construí el simulador de estrategias en tiempo real y el monitoreo de las estrategias en producción"
-          - "Investigué datos sintéticos con GANs para mejorar las predicciones de trading; fue mi tesis de maestría y una publicación indexada (RIBAF, 2022)"
+          - "Investigué datos sintéticos con GANs para mejorar predicciones de trading (tesis de maestría, publicada en RIBAF 2022)"
           - "Modelos predictivos para posicionar cartera en el mercado eléctrico español, y señales territoriales a partir de imágenes satelitales (Robosat)"
         en:
           - "Took machine-learning algorithmic trading strategies to production in metals, energy, and agri, working daily with the trading desk"
           - "Built the real-time strategy simulator and the monitoring of strategies in production"
-          - "Researched synthetic data with GANs to improve trading predictions; it became my master's thesis and an indexed publication (RIBAF, 2022)"
+          - "Researched GAN-based synthetic data to improve trading predictions (master's thesis, published in RIBAF 2022)"
           - "Predictive models for portfolio positioning in the Spanish power market, and territorial signals from satellite imagery (Robosat)"
       de:
         es:
@@ -441,8 +450,8 @@ education:
   - institution: "Universidad de Antioquia"
     location: "Medellín, Colombia"
     degree:
-      es: "Maestría en Ingeniería"
-      en: "Master's Degree in Engineering"
+      es: "Maestría en Ingeniería (M.Eng.), Deep Learning"
+      en: "Master of Engineering (M.Eng.), Deep Learning"
     field:
       es: "Deep Learning"
       en: "Deep Learning"
@@ -450,21 +459,19 @@ education:
     endDate: "2022-12"
     highlights:
       es:
-        - "Investigación en deep learning dirigida por el Prof. Raúl Ramos Pollán, en paralelo a mi trabajo en Frontierx"
-        - "Tesis: datos sintéticos con GANs para mejorar predicciones de trading de commodities, publicada en Research in International Business and Finance (2022)"
+        - "Investigación en deep learning y modelos generativos dirigida por el Prof. Raúl Ramos Pollán, en paralelo a mi trabajo en Frontierx (tesis publicada: ver Publicaciones)"
       en:
-        - "Deep learning research supervised by Prof. Raúl Ramos Pollán, alongside my work at Frontierx"
-        - "Thesis: synthetic data with GANs to improve commodity trading predictions, published in Research in International Business and Finance (2022)"
+        - "Deep learning and generative-model research supervised by Prof. Raúl Ramos Pollán, alongside my work at Frontierx (published thesis: see Publications)"
     certificate: "https://1drv.ms/b/c/9240cee7dbe6363d/IQDBY4e_J0-vRJ8_y6Z6Pn0IAQaq-3MCYxmm3PYcXXaL5Eo?e=uNd6Y9"
 
   - institution: "Universidad Industrial de Santander"
     location: "Bucaramanga, Colombia"
     degree:
-      es: "Ingeniería de Sistemas"
-      en: "Systems Engineering"
+      es: "Pregrado en Ingeniería de Sistemas (Ciencias de la Computación)"
+      en: "B.Sc. in Systems Engineering (Computer Science)"
     field:
-      es: "Ingeniería"
-      en: "Engineering"
+      es: "Ciencias de la Computación"
+      en: "Computer Science"
     startDate: "2013-10"
     endDate: "2018-09"
     highlights:
@@ -531,7 +538,7 @@ certifications:
     kind: program
     certificate: "https://1drv.ms/b/c/9240cee7dbe6363d/IQAbhQ4tIfpxRJbnJ3fISSOgAUtG5Ee_JA8HH6z2Jwlw_S8?e=wgs84i"
     profiles: ["ml", "ds"]
-    pdf: ["ml", "ds"]
+    pdf: ["ds"]  # en ml lo reemplaza un curso de Databricks reciente
 
   # === DATABRICKS Y SPARK ===
   - name: "Get Started with Databricks for Machine Learning"
@@ -548,7 +555,7 @@ certifications:
     kind: course
     certificate: "https://1drv.ms/b/c/9240cee7dbe6363d/ET_AvNg16EBMv-600qIp34cBQ8Z-57aod5hrRZbyAtKxKA?e=3P2jIg"
     profiles: ["ml", "de"]
-    pdf: ["de"]
+    pdf: ["ml", "de"]
 
   - name: "Business Intelligence with Databricks"
     issuer: "Coursera"
@@ -876,194 +883,97 @@ languages:
 # -----------------------------------------------------------------------------
 skills:
   categories:
-    # === LENGUAJES DE PROGRAMACIÓN ===
-    - name:
-        es: "Lenguajes"
-        en: "Languages"
+    # REGLA: el PDF muestra las 5 primeras categorías de cada perfil (por priority),
+    # así que cada perfil tiene exactamente 5 con showInPdf. Solo herramientas usadas
+    # de verdad; los nombres van como aparecen en las ofertas (ATS).
+    # ===================== ML ENGINEER =====================
+    - name: { es: "Lenguajes y bases de datos", en: "Languages & databases" }
       category: "languages"
-      items:
-        - "Python"
-        - "SQL"
-        - "JavaScript/TypeScript"
+      items: ["Python", "SQL", "TypeScript", "PostgreSQL", "Redis"]
       priority: 1
-      profiles: ["ml", "de", "ds"]
-    # === DESARROLLO CON AGENTES DE IA (desde 2026, Farmatodo) ===
-    - name:
-        es: "Desarrollo con agentes de IA"
-        en: "AI-agent development"
-      category: "agents"
-      items:
-        - "Claude Code (skills, hooks, subagents)"
-        - "Model Context Protocol (MCP)"
-        - "Databricks Genie"
-        - "AGENTS.md / CLAUDE.md"
-        - "CodeRabbit"
-      priority: 2
-      profiles: ["ml", "de"]
-
-    # === ESTADÍSTICA Y EXPERIMENTACIÓN (perfil ds) — solo lo que se ha hecho ===
-    - name:
-        es: "Estadística y experimentación"
-        en: "Statistics & experimentation"
-      category: "stats"
-      items:
-        - "A/B testing & control groups"
-        - "Clustering validation (Silhouette, Davies-Bouldin, ARI)"
-        - "PCA"
-        - "Attribution windows"
-        - "Purchase-cycle churn"
-        - "Time Series"
-      priority: 2
-      profiles: ["ds"]
-
-    # === DATABRICKS & SPARK (category: databricks) — primero en la grilla ===
-    - name:
-        es: "Databricks & Lakehouse"
-        en: "Databricks & Lakehouse"
-      category: "databricks"
-      items:
-        - "Databricks (Lakehouse)"
-        - "Apache Spark / PySpark"
-        - "Delta Lake"
-        - "Asset Bundles & Jobs"
-        - "Unity Catalog"
-        - "Lakebase (Postgres)"
-        - "MLflow"
-        - "Terraform (Databricks)"
-      priority: 2
-      profiles: ["ml", "de"]
-
-    # === DATABRICKS para ciencia de datos (perfil ds) ===
-    - name:
-        es: "Databricks"
-        en: "Databricks"
-      category: "databricks"
-      items:
-        - "Apache Spark / PySpark"
-        - "Delta Lake"
-        - "MLflow"
-        - "Unity Catalog"
-        - "Databricks Genie"
-      priority: 4
-      profiles: ["ds"]
-
-    # === MACHINE LEARNING & AI (category: ml) ===
-    - name:
-        es: "Machine Learning & AI"
-        en: "Machine Learning & AI"
+      profiles: ["ml"]
+    - name: { es: "Machine Learning e IA", en: "Machine Learning & AI" }
       category: "ml"
-      items:
-        - "TensorFlow"
-        - "PyTorch"
-        - "scikit-learn"
-        - "GANs"
-        - "CNNs"
-        - "Time Series"
-        - "MLOps / Model governance"
+      items: ["PyTorch", "TensorFlow", "scikit-learn", "LLM agents (Claude Code, MCP)", "Clustering & PCA", "GANs", "CNNs", "Time Series"]
+      priority: 2
+      profiles: ["ml"]
+    - name: { es: "MLOps y serving de modelos", en: "MLOps & model serving" }
+      category: "mlops"
+      items: ["MLflow", "Databricks Asset Bundles", "Unity Catalog", "FastAPI", "CI/CD (GitHub Actions)", "Docker"]
       priority: 3
-      profiles: ["ml", "ds"]
-
-    # === DATA ENGINEERING (category: data-engineering) ===
-    - name:
-        es: "Data Engineering"
-        en: "Data Engineering"
-      category: "data-engineering"
-      items:
-        - "ETL/ELT Pipelines"
-        - "Data Warehousing"
-        - "Data Modeling"
-        - "Data Quality"
+      profiles: ["ml"]
+    - name: { es: "Databricks y datos", en: "Databricks & data" }
+      category: "databricks"
+      items: ["Databricks (Lakehouse)", "Apache Spark / PySpark", "Delta Lake", "Lakebase (Postgres)", "BigQuery", "Airflow"]
       priority: 4
-      profiles: ["ml", "de"]
-
-    # === CLOUD (category: cloud) ===
-    - name:
-        es: "Cloud (GCP & AWS)"
-        en: "Cloud (GCP & AWS)"
+      profiles: ["ml"]
+    - name: { es: "Cloud e IaC", en: "Cloud & IaC" }
       category: "cloud"
-      items:
-        - "BigQuery"
-        - "Cloud Run"
-        - "Cloud Functions"
-        - "Cloud SQL"
-        - "Composer (Airflow)"
-        - "Cloud Armor"
-        - "Compute Engine"
-        - "S3"
-        - "DynamoDB"
-        - "CloudFormation"
-      priority: 4
-      profiles: ["ml", "de"]
-
-    # === SQL & BASES DE DATOS (category: sql) ===
-    - name:
-        es: "SQL & Bases de Datos"
-        en: "SQL & Databases"
-      category: "sql"
-      items:
-        - "PostgreSQL"
-        - "MySQL"
-        - "Oracle"
-        - "SQL Server"
+      items: ["GCP (Cloud Run, Cloud SQL, Cloud Armor)", "AWS (S3, DynamoDB, Glue)", "Terraform", "Git", "Linux"]
       priority: 5
-      profiles: ["ml", "de", "ds"]
-
-    # === ANÁLISIS DE DATOS (category: data-analysis) ===
-    - name:
-        es: "Análisis de Datos"
-        en: "Data Analysis"
-      category: "data-analysis"
-      items:
-        - "Pandas"
-        - "NumPy"
-        - "Matplotlib"
-        - "Jupyter"
-        - "Feature Engineering"
+      profiles: ["ml"]
+    # ===================== DATA ENGINEER =====================
+    - name: { es: "Lenguajes y bases de datos", en: "Languages & databases" }
+      category: "languages"
+      items: ["Python", "SQL", "PostgreSQL", "Oracle", "SQL Server", "Redis"]
+      priority: 1
+      profiles: ["de"]
+    - name: { es: "Databricks y Lakehouse", en: "Databricks & Lakehouse" }
+      category: "databricks"
+      items: ["Databricks (Lakehouse)", "Apache Spark / PySpark", "Delta Lake", "Asset Bundles & Jobs", "Unity Catalog", "Lakebase (Postgres)", "MLflow"]
+      priority: 2
+      profiles: ["de"]
+    - name: { es: "Data Engineering", en: "Data Engineering" }
+      category: "data-engineering"
+      items: ["ETL/ELT pipelines", "Airflow (Composer)", "Data modeling (medallion, dimensional, SCD2)", "Data warehousing", "Data quality & governance"]
       priority: 3
-      profiles: ["ml", "ds"]
-
-    # === DESARROLLO (category: dev) ===
-    - name:
-        es: "Desarrollo"
-        en: "Development"
+      profiles: ["de"]
+    - name: { es: "Cloud e IaC", en: "Cloud & IaC" }
+      category: "cloud"
+      items: ["GCP (BigQuery, Cloud Run, Cloud Functions, Cloud SQL, Cloud Armor)", "AWS (S3, Glue, DynamoDB, CloudFormation)", "Terraform"]
+      priority: 4
+      profiles: ["de"]
+    - name: { es: "DevOps y agentes de IA", en: "DevOps & AI agents" }
       category: "dev"
-      items:
-        - "Git"
-        - "Docker"
-        - "Linux"
-        - "CI/CD"
-        - "Clean Code"
-        - "Design Patterns"
-      priority: 6
-      profiles: ["ml", "de", "ds"]
-
-    # === DESARROLLO WEB (category: web) ===
-    - name:
-        es: "Desarrollo Web"
-        en: "Web Development"
+      items: ["CI/CD (GitHub Actions)", "Docker", "Git", "Linux", "Claude Code", "MCP", "Databricks Genie"]
+      priority: 5
+      profiles: ["de"]
+    # ===================== DATA SCIENTIST =====================
+    - name: { es: "Lenguajes y análisis", en: "Languages & analysis" }
+      category: "languages"
+      items: ["Python", "SQL", "Pandas", "NumPy", "Matplotlib", "Jupyter"]
+      priority: 1
+      profiles: ["ds"]
+    - name: { es: "Estadística y experimentación", en: "Statistics & experimentation" }
+      category: "stats"
+      items: ["A/B testing & control groups", "Clustering validation (Silhouette, Davies-Bouldin, ARI)", "PCA", "Attribution modeling", "Churn modeling", "Time Series"]
+      priority: 2
+      profiles: ["ds"]
+    - name: { es: "Machine Learning e IA", en: "Machine Learning & AI" }
+      category: "ml"
+      items: ["scikit-learn", "PyTorch", "TensorFlow", "KMeans", "Feature engineering", "GANs", "CNNs", "LLM agents (Claude Code, MCP)"]
+      priority: 3
+      profiles: ["ds"]
+    - name: { es: "Databricks y datos", en: "Databricks & data" }
+      category: "databricks"
+      items: ["Apache Spark / PySpark", "Delta Lake", "MLflow", "Unity Catalog", "Databricks Genie", "BigQuery"]
+      priority: 4
+      profiles: ["ds"]
+    - name: { es: "Herramientas", en: "Tools" }
+      category: "dev"
+      items: ["Git", "Docker", "CI/CD", "PostgreSQL", "Linux"]
+      priority: 5
+      profiles: ["ds"]
+    # ===================== SOLO WEB =====================
+    - name: { es: "Desarrollo Web", en: "Web Development" }
       category: "web"
-      items:
-        - "FastAPI"
-        - "Flask"
-        - "Django"
-        - "REST APIs"
-        - "React"
+      items: ["FastAPI", "Flask", "Django", "REST APIs", "React"]
       priority: 7
       profiles: ["ml"]
       showInPdf: false
-
-    # === INTEGRACIONES ===
-    - name:
-        es: "Integraciones"
-        en: "Integrations"
+    - name: { es: "Integraciones", en: "Integrations" }
       category: "integrations"
-      items:
-        - "Braze"
-        - "Amplitude"
-        - "Talon.One"
-        - "Qualtrics"
-        - "Algolia"
-        - "Google APIs"
+      items: ["Braze", "Amplitude", "Talon.One", "Qualtrics", "Algolia", "Google APIs"]
       priority: 8
       profiles: ["ml", "de"]
       showInPdf: false
