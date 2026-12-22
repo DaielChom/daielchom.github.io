@@ -66,12 +66,12 @@ summary:
       es: >-
         Machine Learning Engineer con más de 8 años llevando datos y modelos a producción, del pipeline a la API, sobre
         Databricks y GCP. En Farmatodo construí el motor de audiencias de marketing, la segmentación de clientes
-        en dos países y el resumen anual que reciben en la app y por correo, e impulsé la adopción de agentes LLM en un equipo de 7 personas,
-        con revisión humana. Investigación publicada en modelos generativos (GANs).
+        en dos países y el resumen anual que reciben en la app y por correo, e impulsé la adopción de agentes LLM en un equipo de 7 personas.
+        Investigación publicada en modelos generativos (GANs).
       en: >-
         Machine Learning Engineer with 8+ years taking data and models to production, from pipeline to API, on Databricks
         and GCP. At Farmatodo I built the marketing audience engine, customer segmentation in two
-        countries, and the year-in-review sent in-app and by email, and drove a 7-person team's adoption of LLM agents with human review.
+        countries, and the year-in-review sent in-app and by email, and drove a 7-person team's adoption of LLM agents.
         Published research on generative models (GANs).
     de:
       es: >-
@@ -79,13 +79,13 @@ summary:
         en banca. En Farmatodo construí
         el data lake en GCP, colideré su migración a Databricks y hoy soy responsable de la capa de serving (tablas gold a Postgres
         y Redis), el CI/CD compartido de 7 repositorios y el motor de audiencias, con la infraestructura en Terraform. Impulsé la adopción de
-        agentes LLM en el equipo de 7 personas, con revisión humana obligatoria.
+        agentes LLM en el equipo de 7 personas.
       en: >-
-        Data Engineer with 8+ years of experience: today I build platforms on Databricks on GCP, and before that I worked on
+        Data Engineer with 8+ years of experience: today I build platforms on Databricks (GCP), and before that I worked on
         AWS in banking. At Farmatodo I built the GCP
         data lake, co-led its migration to Databricks, and now own the serving layer (gold tables to Postgres and Redis), the shared
         CI/CD for 7 repositories, and the audience engine, with infrastructure in Terraform. I drove a 7-person team's adoption of
-        LLM agents with mandatory human review.
+        LLM agents.
 
   # Versión completa para la sección "Sobre mí" de la web, una por perfil.
   full:
@@ -156,10 +156,10 @@ experience:
           - "Llevé a producción la segmentación de clientes en dos países (7 segmentos de negocio, con seguimiento quincenal de quién cambia de segmento): modelos registrados en MLflow y Unity Catalog, con alias para promover versiones, e inferencia batch programada (PCA, KMeans)"
           - "Sobre esa segmentación construí las reglas de churn para unos 4,7 millones de clientes con hábito de compra: umbrales estadísticos calibrados con los percentiles de los intervalos de compra de cada cliente y validados contra el atraso real; alimentan audiencias de retención"
           - "Construí la medición de A/B tests de sugeridos y banners y la atribución de impactos digitales a compras, con ventanas configurables y deduplicación de identidad (funnel, conversión e ingreso estimado)"
-          - "Construí la segmentación de tiendas con controles antes de publicar (silhouette en holdout, estabilidad con ARI) y alertas diarias de productos con stock que dejan de venderse, priorizadas por venta perdida esperada: en un piloto de 7 semanas, las alertas detectaron quiebres de stock reales entre 1,4 y 2,2 veces más que un grupo de control aleatorio, según el país"
+          - "Construí la segmentación de tiendas con controles antes de publicar (silhouette en holdout, estabilidad con ARI) y alertas diarias de productos con inventario en sistema que dejan de venderse, priorizadas por venta perdida esperada: en un piloto de 7 semanas, las alertas detectaron problemas de stock reales entre 1,4 y 2,2 veces más a menudo que un grupo de control aleatorio, según el país"
           - "Unifiqué el CI/CD de modelos y jobs en 7 repositorios de Databricks: un CI/CD reutilizable para Asset Bundles que bloquea en producción todo job sin alertas de fallo y una librería Python compartida. Con ese CI/CD y la librería fijé las reglas de producción del equipo, arranqué su wiki técnica (unas 80 páginas) y doy mentoría técnica a ingenieros junior y a una aprendiz"
           - "Construí desde cero el motor de audiencias de marketing: cada audiencia se define una vez sobre 60 rasgos de cliente, con versión y dueño, y se publica sola en Amplitude, en vez de recrearse a mano en Braze. Migré las 48 audiencias activas con conteos idénticos y sumé 44 de retail media: hoy mantiene unos 30 millones de membresías de 6 millones de clientes, listas cada día antes de las 9 a. m. (Databricks, Delta SCD2, FastAPI)"
-          - "Creé la plataforma interna de analítica e IA de marketing, operaciones y CRM (5 dominios, más de 80 páginas) y sigo siendo su principal desarrollador; sobre la misma base entregué cada año desde 2023 el resumen anual personalizado de compras de cada cliente (al estilo Spotify Wrapped), que en 2026 llegó a más de 5 millones de clientes en la app y por correo desde Redis y una API en Cloud Run detrás de un WAF (Docker, Terraform, Cloud Armor)"
+          - "Creé la plataforma interna de analítica e IA de marketing, operaciones y CRM (5 dominios) y sigo siendo su principal desarrollador; sobre la misma base entregué cada año desde 2023 el resumen anual personalizado de compras de cada cliente (al estilo Spotify Wrapped), que en 2026 llegó a más de 5 millones de clientes en la app y por correo desde Redis y una API en Cloud Run detrás de un WAF (Docker, Terraform, Cloud Armor)"
           - "Impulsé la adopción de agentes LLM en un equipo de 7 personas (Claude Code, MCP a Databricks Genie, 10 skills de Claude Code compartidas) con revisión humana: los PR del agente se abren como borrador y el Spark SQL generado pasa por validación automática"
           - "Entre 2023 y 2025 construí la plataforma de datos que faltaba: estándares y librerías de ETL, el data lake en GCP (BigQuery), la migración a Databricks, que colideré, las integraciones con Braze y Amplitude, y la identidad unificada de clientes por coincidencia determinista de correo, teléfono y documento normalizados"
         en:
@@ -169,7 +169,7 @@ experience:
           - "Built store segmentation with pre-publish quality gates (holdout silhouette, ARI stability) and daily alerts for in-stock products that stop selling, ranked by expected lost sales; in a 7-week pilot, alerts flagged real stock problems 1.4–2.2× more often than a random control group, depending on the country"
           - "Unified CI/CD for models and jobs across 7 Databricks repositories: reusable CI/CD for Asset Bundles that blocks any production job without failure alerts, plus a shared Python library. With that CI/CD and library I set the team's production rules, started its technical wiki (~80 pages), and mentor junior engineers and an apprentice"
           - "Built a marketing audience engine from scratch: each audience is defined once over 60 customer traits, versioned and owned, and auto-published to Amplitude instead of being rebuilt by hand in Braze. Migrated all 48 live audiences with identical counts and added 44 retail-media audiences; it now holds ~30M memberships for 6M customers, ready daily before 9 a.m. (Databricks, Delta SCD2, FastAPI)"
-          - "Created the internal analytics and AI platform for marketing, operations, and CRM (5 domains, 80+ pages) and remain its main developer; on the same stack I delivered the personalized year-in-review every year since 2023 (a Spotify Wrapped-style recap of each customer's purchases), which in 2026 reached 5M+ customers in-app and by email from Redis and a Cloud Run API behind a WAF (Docker, Terraform, Cloud Armor)"
+          - "Created the internal analytics and AI platform for marketing, operations, and CRM (5 domains) and remain its main developer; on the same stack I delivered the personalized year-in-review every year since 2023 (a Spotify Wrapped-style recap of each customer's purchases), which in 2026 reached 5M+ customers in-app and by email from Redis and a Cloud Run API behind a WAF (Docker, Terraform, Cloud Armor)"
           - "Drove a 7-person team's adoption of LLM agents (Claude Code, MCP to Databricks Genie, 10 shared Claude Code skills) with human review: agent PRs open as drafts and generated Spark SQL goes through automated validation"
           - "From 2023 to 2025, built the data platform the team was missing: ETL standards and libraries, the GCP data lake (BigQuery), the Databricks migration I co-led, Braze and Amplitude integrations, and unified customer identity via deterministic matching on normalized email, phone, and national ID"
       de:
@@ -186,7 +186,7 @@ experience:
           - "Construí en 2024 el data lake por dominios (ítems, clientes, eventos, ventas) en BigQuery y Cloud SQL, con ingestas desde Oracle, Braze Currents (Cloud Functions, Airflow), Amplitude, Talon.One y Qualtrics, y cargas hacia Algolia"
           - "Escribí en 2023 los estándares de ingeniería del equipo (librerías Python versionadas por fuente, plantilla de ETL por capas, documentación por ETL) y arranqué su wiki técnica (unas 80 páginas); doy mentoría técnica a ingenieros junior y a una aprendiz"
         en:
-          - "Co-led the 2025 BigQuery-to-Databricks (on GCP) migration: Terraform-defined jobs, medallion layers in Unity Catalog, a canonical customer domain, daily exports to Braze and Amplitude, and tutorials so the team could adopt the new workflow"
+          - "Co-led the 2025 migration from BigQuery to Databricks on GCP: Terraform-defined jobs, medallion layers in Unity Catalog, a canonical customer domain, daily exports to Braze and Amplitude, and tutorials so the team could adopt the new workflow"
           - "Implemented customer identity resolution across app, e-commerce, and stores with deterministic matching on normalized contact identifiers (email, E.164 phone, national ID)"
           - "Unified CI/CD for 7 Databricks repositories (~70 Asset Bundles) with a reusable, versioned pipeline whose governance checks fail any deploy without failure alerts or a service principal"
           - "Designed the serving layer from gold tables to Postgres (Lakebase) and Redis: a one-bundle-per-table pattern now used by 20+ tables and ~50 sync jobs, with atomic loads and sampled count checks"
@@ -271,22 +271,20 @@ experience:
     highlights:
       ml:
         es:
-          - "Llevé a producción estrategias de trading algorítmico con machine learning en metales, energía y agro, trabajando a diario con la mesa de trading (Python, TensorFlow, PyTorch)"
+          - "Diseñé y validé en simulación estrategias de trading con machine learning en metales, energía y agro; 2 pasaron al mercado real con la mesa de trading (Python, TensorFlow, PyTorch)"
           - "Construí el simulador de estrategias en tiempo real: recibía precios de mercado cada segundo por socket y Apache ActiveMQ, y cada tick disparaba la predicción de los modelos, el cálculo de métricas y la orden simulada de compra o venta (Python)"
-          - "Investigué datos sintéticos con GANs para mejorar predicciones de trading, la base de mi tesis de maestría"
           - "Desarrollé modelos predictivos de series de tiempo para posicionar cartera en el mercado eléctrico español"
         en:
-          - "Took ML-driven algorithmic trading strategies to production in metals, energy, and agri commodities, working daily with the trading desk (Python, TensorFlow, PyTorch)"
+          - "Designed and validated ML-driven algorithmic trading strategies in simulation for metals, energy, and agri commodities; 2 went live in the real market with the trading desk (Python, TensorFlow, PyTorch)"
           - "Built the real-time strategy simulator: it received market prices every second over a socket and Apache ActiveMQ, and each tick triggered model predictions, metric updates, and a simulated buy or sell order (Python)"
-          - "Researched GAN-based synthetic data to improve trading predictions, the basis of my master's thesis"
           - "Developed time-series predictive models for portfolio positioning in the Spanish power market"
       de:
         es:
           - "Construí los pipelines de datos de mercado que alimentaban los modelos de metales, energía y agro: ETLs batch y un flujo en streaming de precios cada segundo (socket y Apache ActiveMQ) que disparaba predicciones y órdenes en el simulador en tiempo real"
-          - "Llevé a producción estrategias de trading con machine learning junto a la mesa de trading (Python, TensorFlow, PyTorch)"
+          - "Con la mesa de trading llevé 2 estrategias de machine learning de la simulación al mercado real (Python, TensorFlow, PyTorch)"
         en:
           - "Built the market-data pipelines that fed the metals, energy, and agri models: batch ETLs plus a per-second price stream (socket and Apache ActiveMQ) that triggered predictions and orders in the real-time simulator"
-          - "Took ML trading strategies to production alongside the trading desk (Python, TensorFlow, PyTorch)"
+          - "With the trading desk, took 2 ML trading strategies from simulation to the real market (Python, TensorFlow, PyTorch)"
     keywords:
       - "Python"
       - "Apache ActiveMQ"
@@ -856,8 +854,8 @@ skills:
       profiles: ["ml"]
     - name: { es: "MLOps y serving de modelos", en: "MLOps & model serving" }
       category: "mlops"
-      items: ["MLflow", "Databricks Asset Bundles", "Unity Catalog", "FastAPI", "CI/CD (GitHub Actions)", "Docker", "Claude Code + MCP (with human review)"]
-      itemsEs: ["MLflow", "Databricks Asset Bundles", "Unity Catalog", "FastAPI", "CI/CD (GitHub Actions)", "Docker", "Claude Code + MCP (con revisión humana)"]
+      items: ["MLflow", "Databricks Asset Bundles", "Unity Catalog", "FastAPI", "CI/CD (GitHub Actions)", "Docker"]
+      itemsEs: ["MLflow", "Databricks Asset Bundles", "Unity Catalog", "FastAPI", "CI/CD (GitHub Actions)", "Docker"]
       priority: 3
       profiles: ["ml"]
     - name: { es: "Databricks y datos", en: "Databricks & data" }
@@ -884,8 +882,8 @@ skills:
       profiles: ["de"]
     - name: { es: "Ingeniería de datos", en: "Data Engineering" }
       category: "data-engineering"
-      items: ["ETL/ELT pipelines", "Streaming (ActiveMQ, 2018–2022)", "Airflow (Composer)", "Data modeling (medallion, dimensional, SCD2)", "Data warehousing", "Data quality & governance", "Customer data (Braze, Amplitude, identity resolution)"]
-      itemsEs: ["Pipelines ETL/ELT", "Streaming (ActiveMQ, 2018–2022)", "Airflow (Composer)", "Modelado de datos (medallion, dimensional, SCD2)", "Data warehousing", "Calidad y gobierno de datos", "Datos de cliente (Braze, Amplitude, resolución de identidad)"]
+      items: ["ETL/ELT pipelines", "Streaming (Pub/Sub, ActiveMQ)", "Airflow (Composer)", "Data modeling (medallion, dimensional, SCD2)", "Data warehousing", "Data quality & governance", "Customer data (Braze, Amplitude, identity resolution)"]
+      itemsEs: ["Pipelines ETL/ELT", "Streaming (Pub/Sub, ActiveMQ)", "Airflow (Composer)", "Modelado de datos (medallion, dimensional, SCD2)", "Data warehousing", "Calidad y gobierno de datos", "Datos de cliente (Braze, Amplitude, resolución de identidad)"]
       priority: 3
       profiles: ["de"]
     - name: { es: "Cloud e IaC", en: "Cloud & IaC" }
