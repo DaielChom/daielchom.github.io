@@ -290,11 +290,14 @@ function createPdfDocument(
 
   const pdfProjects = (projects || []).filter((p) => !p.profiles || p.profiles.includes(profile));
 
-  // No city: the CV says how the work happens (remote), not where the person lives.
-  const contactParts: { text: string; href?: string }[] = [
+  // No city: the country and time zone are what remote filters ask for.
+  // Two rows (contact, then links) so a separator never ends a line on its own.
+  const contactRow: { text: string; href?: string }[] = [
     { text: personal.email, href: `mailto:${personal.email}` },
     { text: personal.phone },
-    { text: lang === 'es' ? 'Remoto' : 'Remote' },
+    { text: lang === 'es' ? 'Remoto desde Colombia (UTC-5)' : 'Remote from Colombia (UTC-5)' },
+  ];
+  const linkRow: { text: string; href?: string }[] = [
     ...(personal.links.linkedin ? [{ text: shortUrl(personal.links.linkedin), href: personal.links.linkedin }] : []),
     ...(personal.links.github ? [{ text: shortUrl(personal.links.github), href: personal.links.github }] : []),
     { text: shortUrl(urlFor(profile, lang)), href: urlFor(profile, lang) },
@@ -306,7 +309,10 @@ function createPdfDocument(
     education: lang === 'es' ? 'Educación' : 'Education',
     skills: lang === 'es' ? 'Habilidades técnicas' : 'Technical skills',
     languages: lang === 'es' ? 'Idiomas' : 'Languages',
-    certifications: lang === 'es' ? 'Certificaciones y cursos' : 'Certifications and courses',
+    // "Certifications" only once there is a proctored vendor certification; until then they are courses.
+    certifications: pdfCerts.some((c) => c.kind === 'certification')
+      ? (lang === 'es' ? 'Certificaciones y cursos' : 'Certifications and courses')
+      : (lang === 'es' ? 'Cursos' : 'Courses'),
     publications: lang === 'es' ? 'Publicaciones' : 'Publications',
     projects: lang === 'es' ? 'Proyectos personales' : 'Personal projects',
   };
@@ -323,15 +329,17 @@ function createPdfDocument(
         { style: styles.header },
         React.createElement(Text, { style: styles.name }, personal.name),
         React.createElement(Text, { style: styles.title }, t(headerTitle, lang)),
-        React.createElement(
-          View,
-          { style: styles.contactRow },
-          ...contactParts.flatMap((part, i) => [
-            i > 0 ? React.createElement(Text, { key: `sep-${i}`, style: styles.contactSep }, '·') : null,
-            part.href
-              ? React.createElement(Link, { key: part.text, src: part.href, style: styles.link }, part.text)
-              : React.createElement(Text, { key: part.text, style: styles.contactItem }, part.text),
-          ])
+        ...[contactRow, linkRow].map((row, r) =>
+          React.createElement(
+            View,
+            { key: `row-${r}`, style: styles.contactRow },
+            ...row.flatMap((part, i) => [
+              i > 0 ? React.createElement(Text, { key: `sep-${i}`, style: styles.contactSep }, '·') : null,
+              part.href
+                ? React.createElement(Link, { key: part.text, src: part.href, style: styles.link }, part.text)
+                : React.createElement(Text, { key: part.text, style: styles.contactItem }, part.text),
+            ])
+          )
         )
       ),
       // Summary (short version for this profile)
@@ -365,7 +373,11 @@ function createPdfDocument(
                   { style: styles.itemTitle },
                   t(job.title[profile], lang)
                 ),
-                React.createElement(Text, { style: styles.itemSubtitle }, companyName(job.company, lang))
+                React.createElement(
+                  Text,
+                  { style: styles.itemSubtitle },
+                  job.sector ? `${companyName(job.company, lang)} · ${t(job.sector, lang)}` : companyName(job.company, lang)
+                )
               ),
               React.createElement(
                 View,
@@ -396,11 +408,12 @@ function createPdfDocument(
       React.createElement(
         View,
         { style: styles.section },
-        React.createElement(Text, { style: styles.sectionTitle }, labels.education),
         ...pdfEducation.map((edu, index) =>
           React.createElement(
             View,
             { key: index, style: styles.itemContainer, wrap: false },
+            // The heading travels with the first degree, so it never sits alone at the foot of a page.
+            index === 0 ? React.createElement(Text, { style: styles.sectionTitle }, labels.education) : null,
             React.createElement(
               View,
               { style: styles.itemHeader },

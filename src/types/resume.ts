@@ -55,15 +55,17 @@ export interface Personal {
   links: PersonalLinks;
 }
 
-// Summary with short (per profile) and full (shared)
+// Summary with short and full, both per profile
 export interface SummaryRaw {
   short: ProfiledLocalizedString;
-  full: LocalizedString;
+  full: ProfiledLocalizedString;
 }
 
 // Experience con perfiles
 export interface Experience {
   company: string;
+  /** One line of context for readers who don't know the company (PDF only). */
+  sector?: LocalizedString;
   location: string;
   title: ProfiledLocalizedString;
   startDate: string;
@@ -257,8 +259,8 @@ export function normalizeResumeData(
     summary: {
       // Short summary comes from resume.yaml (per profile)
       short: shortSummary,
-      // Full summary comes from resume.yaml (same for all profiles)
-      full: raw.summary?.full || { es: '', en: '' },
+      // Full summary comes from resume.yaml (per profile)
+      full: raw.summary?.full?.[profile] ?? raw.summary?.full?.ml ?? { es: '', en: '' },
     },
     experience: (raw.experience || []).map((exp) => ({
       company: exp.company,
@@ -302,7 +304,7 @@ export interface Labels {
   experience: Copy<'title' | 'heading' | 'details' | 'more' | 'moreOne' | 'less' | 'tools'>;
   capabilities: Copy<'title' | 'note'>;
   projects: Copy<'title' | 'note' | 'code'>;
-  shift: Copy<'title' | 'beforeTab' | 'afterTab' | 'beforeBody' | 'afterBody' | 'beforeAlt' | 'afterAlt'>;
+  shift: Copy<'title' | 'titleDe' | 'beforeTab' | 'afterTab' | 'beforeBody' | 'afterBody' | 'beforeBodyDe' | 'afterBodyDe' | 'beforeAlt' | 'afterAlt'>;
   about: Copy<
     | 'title'
     | 'base'

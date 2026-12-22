@@ -14,7 +14,7 @@ export function Intro({ data, labels, lang }: IntroProps) {
   const years = yearsOfExperience(data.experience);
   const facts = [
     { value: `${years}+`, label: es ? 'años en datos e IA' : 'years in data and AI' },
-    { value: '2', label: es ? 'países donde corre lo que construyo' : 'countries running what I build' },
+    { value: '2', label: es ? 'países donde corre lo que construyo' : 'countries where my work runs' },
   ];
 
   return (

@@ -1,38 +1,43 @@
-import type { Labels, Language } from '@/types/resume';
+import type { Labels, Language, Profile } from '@/types/resume';
 import { t } from '@/lib/format';
 import { Icon, Title } from './ui';
 
 interface ShiftProps {
   labels: Labels;
   lang: Language;
+  profile: Profile;
 }
 
-/** "From model to product": two eras joined by an arrow, each a panel with the tools of its time. */
-export function Shift({ labels, lang }: ShiftProps) {
+/**
+ * "From model to product": two eras joined by an arrow, each a panel with the tools of its time.
+ * The Data Engineer page tells the same two eras from the platform side.
+ */
+export function Shift({ labels, lang, profile }: ShiftProps) {
   const s = labels.shift;
   const es = lang === 'es';
+  const de = profile === 'de';
   const steps = [
     {
       key: 'before',
       era: t(s.beforeTab, lang),
-      title: es ? 'Modelos que predicen' : 'Models that predict',
-      body: t(s.beforeBody, lang),
-      tools: ['TensorFlow', 'PyTorch', 'GANs', 'BigQuery', 'AWS'],
+      title: de ? (es ? 'Datos que alimentan modelos' : 'Data that feeds models') : es ? 'Modelos que predicen' : 'Models that predict',
+      body: t(de ? s.beforeBodyDe : s.beforeBody, lang),
+      tools: de ? ['Python', 'SQL', 'AWS', 'Cloudera', 'BigQuery'] : ['TensorFlow', 'PyTorch', 'GANs', 'BigQuery', 'AWS'],
       icon: 'model' as const,
     },
     {
       key: 'after',
       era: t(s.afterTab, lang),
-      title: es ? 'Modelos en producción' : 'Models in production',
-      body: t(s.afterBody, lang),
-      tools: ['Databricks', 'MLflow', 'PySpark', 'Terraform', 'Claude Code'],
+      title: de ? (es ? 'La plataforma del equipo' : 'The team\'s data platform') : es ? 'Modelos en producción' : 'Models in production',
+      body: t(de ? s.afterBodyDe : s.afterBody, lang),
+      tools: de ? ['Databricks', 'Delta Lake', 'Terraform', 'Redis', 'GitHub Actions'] : ['Databricks', 'MLflow', 'PySpark', 'Terraform', 'Claude Code'],
       icon: 'agent' as const,
     },
   ];
 
   return (
     <section className="process" aria-labelledby="shift-title">
-      <Title text={t(s.title, lang)} id="shift-title" className="title title--center" />
+      <Title text={t(de ? s.titleDe : s.title, lang)} id="shift-title" className="title title--center" />
       <ol className="process__steps">
         {steps.map((step) => (
           <li key={step.key} className={`step step--${step.key}`} data-reveal>

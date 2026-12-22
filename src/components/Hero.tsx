@@ -61,8 +61,8 @@ export function Hero({ data, labels, lang }: HeroProps) {
       data.experience
         .filter((j) => j.showInPdf !== false && !j.company.startsWith('Universidad'))
         .map((j) => {
-          const client = j.company.match(/^(.+?) \(Cliente: (.+)\)$/);
-          return client ? `${client[2]} (${es ? 'vía' : 'via'} ${client[1]})` : j.company;
+          const client = j.company.match(/^(.+?) \(cliente: (.+)\)$/);
+          return client ? `${client[1]} (${es ? 'cliente' : 'client'}: ${client[2]})` : j.company;
         })
     ),
   ];
