@@ -149,7 +149,7 @@ export function Navbar({ labels, lang, profile, links }: NavbarProps) {
           <path d="M37.4 5.6a9 9 0 1 0 0 12.8" fill="none" stroke="var(--logo-c)" strokeWidth="6" />
           <path d="M44 0h10a8 8 0 0 1 0 16h-4v8h-6zM50 5v6h4a3 3 0 0 0 0-6z" fill="currentColor" fillRule="evenodd" />
         </svg>
-        <span className="navbar__name">Daniel C. Patiño</span>
+        <span className="navbar__name">Daniel Carvajal Patiño</span>
       </a>
 
       <ul className="navbar__links">

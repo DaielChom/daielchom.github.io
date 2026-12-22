@@ -80,12 +80,12 @@ export function Footer({ data, labels, lang }: FooterProps) {
       </div>
 
       <p className="footer__mark" aria-hidden="true">
-        Daniel C. Patiño<span className="accent">.</span>
+        Daniel Carvajal Patiño<span className="accent">.</span>
       </p>
 
       <div className="footer__legal">
         <p>
-          © {new Date().getFullYear()} Daniel C. Patiño. {t(f.updated, lang)} {formatDay(data.meta.lastUpdated, lang)}.
+          © {new Date().getFullYear()} Daniel Carvajal Patiño. {t(f.updated, lang)} {formatDay(data.meta.lastUpdated, lang)}.
         </p>
       </div>
     </footer>
