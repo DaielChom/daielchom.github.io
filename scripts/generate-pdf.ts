@@ -491,7 +491,7 @@ function createPdfDocument(
               View,
               { key: index, style: styles.skillCategory },
               React.createElement(Text, { style: styles.skillCategoryTitle }, `${t(category.name, lang)}:`),
-              React.createElement(Text, { style: styles.skillItem }, category.items.join(', '))
+              React.createElement(Text, { style: styles.skillItem }, (lang === 'es' && category.itemsEs ? category.itemsEs : category.items).join(', '))
             )
           )
         ),

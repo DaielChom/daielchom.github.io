@@ -41,7 +41,7 @@ export function About({ data, labels, lang }: AboutProps) {
         <aside className="facts" data-reveal>
           {/* A handwritten signature (reference 2). */}
           <p className="facts__signature" aria-hidden="true">
-            Daniel C.
+            Daniel
           </p>
           <p className="facts__sign">{data.personal.name}</p>
           <p className="facts__role">{t(data.title, lang)}</p>

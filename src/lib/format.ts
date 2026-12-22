@@ -49,7 +49,8 @@ export function monthsBetween(start: string, end: string | null, today = new Dat
 }
 
 export function formatDuration(start: string, end: string | null, lang: Language): string {
-  const months = Math.max(1, monthsBetween(start, end));
+  // Cuenta el mes de inicio y el de fin, igual que LinkedIn (may 2022 – abr 2023 = 1 año).
+  const months = Math.max(1, monthsBetween(start, end) + 1);
   const years = Math.floor(months / 12);
   const rest = months % 12;
   const y = lang === 'es' ? (years === 1 ? 'año' : 'años') : years === 1 ? 'yr' : 'yrs';

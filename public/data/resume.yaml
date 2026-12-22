@@ -14,10 +14,10 @@
 # REGLA DE LOS PERFILES: una sola historia con distinto énfasis.
 # - Los hechos y los cargos son los mismos en todos los perfiles. Solo cambian el
 #   orden, el nivel de detalle y lo que se deja fuera.
-# - El cargo de cada experiencia es el formal y es idéntico en todos los perfiles
-#   y en LinkedIn. Puede llevar entre paréntesis el foco real del trabajo
-#   («Data Scientist (ML & Data Platform)») para que el ATS y el reclutador lo
-#   encuentren; el foco de cada perfil lo dan los logros.
+# - El cargo de cada experiencia se orienta al perfil (el rol que de verdad se
+#   ejerció, visto desde ese perfil) y, si difiere del formal de LinkedIn, lo
+#   declara: «ML Engineer (cargo oficial: Data Scientist)». Nunca un cargo sin
+#   respaldo en los logros ni un nivel (Senior, Lead) que no fue oficial.
 # - El titular de la web y del PDF (titles.json) sí es el rol al que se postula.
 # =============================================================================
 
@@ -95,7 +95,7 @@ summary:
         centraliza y gobierna las audiencias de marketing, la segmentación de millones de clientes en Colombia y Venezuela,
         reglas de churn según el ciclo de compra de cada cliente y el resumen anual personalizado de los clientes, en el
         que trabajo desde su primera edición en 2023. También creé la plataforma interna de analítica, el CI/CD y la
-        librería que usa todo el equipo. Desde 2026 también lidero la adopción de agentes de IA en el equipo: el agente propone
+        librería que usa todo el equipo. Desde 2026 también impulso la adopción de agentes de IA en el equipo: el agente propone
         código, una persona lo revisa y lo aprueba, y yo escribo las reglas y los controles que lo sostienen. En el camino
         acompaño a perfiles junior. Antes estuve en banca y en trading, donde investigué datos sintéticos con GANs y
         publiqué el resultado en RIBAF (2022).
@@ -106,7 +106,7 @@ summary:
         centralizes and governs marketing audiences, segmentation for millions of customers in Colombia and Venezuela,
         churn rules based on each customer's purchase cycle, and the personalized customer year-in-review I have worked on
         since its first edition in 2023. I also created the internal analytics platform, the CI/CD, and the library the
-        whole team uses. Since 2026 I have also led the team's adoption of AI agents: the agent proposes code, a person
+        whole team uses. Since 2026 I have also driven the team's adoption of AI agents: the agent proposes code, a person
         reviews and approves it, and I write the rules and checks behind it. Along the way I mentor junior engineers.
         Before that I worked in banking and trading, where I researched synthetic data with GANs and published the result
         in RIBAF (2022).
@@ -118,7 +118,7 @@ summary:
         y después colideré su migración a Databricks con Unity Catalog y Terraform. Hoy diseño la capa de serving que lleva
         las tablas gold a Postgres y Redis, el CI/CD reutilizable con el que despliegan siete repositorios y la librería
         Python que los acompaña, con controles de gobierno que impiden que un job llegue a producción sin alertas. También
-        diseñé la arquitectura del motor de audiencias de marketing. Desde 2026 también lidero la adopción de
+        diseñé la arquitectura del motor de audiencias de marketing. Desde 2026 también impulso la adopción de
         agentes de IA en el equipo, siempre con revisión humana, y acompaño a perfiles junior. Antes mantuve el data warehouse corporativo de
         Bancolombia y construí los pipelines de datos de mercado de una mesa de trading.
       en: >-
@@ -128,7 +128,7 @@ summary:
         Databricks with Unity Catalog and Terraform. Today I design the serving layer that takes gold tables to Postgres and
         Redis, the reusable CI/CD that seven repositories deploy with, and the shared Python library behind them, with
         governance checks that keep any job without alerts out of production. I also designed the architecture of the
-        marketing audience engine. Since 2026 I have also led the team's adoption of AI agents, always with human review, and I
+        marketing audience engine. Since 2026 I have also driven the team's adoption of AI agents, always with human review, and I
         mentor junior engineers. Before that I maintained Bancolombia's enterprise data warehouse and built the market-data
         pipelines for a trading desk.
 
@@ -143,10 +143,10 @@ experience:
   - company: "Farmatodo"
     sector: { es: "cadena de farmacias y retail, más de 370 tiendas en Colombia y Venezuela", en: "pharmacy and retail chain, 370+ stores in Colombia & Venezuela" }
     location: "Bogotá, Colombia"
-    # Cargo formal + foco entre paréntesis, igual en todos los perfiles (ver la regla al inicio).
+    # Cargo orientado al perfil + cargo oficial declarado (ver la regla al inicio).
     title:
-      ml: { es: "Data Scientist (ML & Data Platform)", en: "Data Scientist (ML & Data Platform)" }
-      de: { es: "Data Scientist (ML & Data Platform)", en: "Data Scientist (ML & Data Platform)" }
+      ml: { es: "Machine Learning Engineer (cargo oficial: Data Scientist)", en: "Machine Learning Engineer (official title: Data Scientist)" }
+      de: { es: "Data Platform Engineer (cargo oficial: Data Scientist)", en: "Data Platform Engineer (official title: Data Scientist)" }
     startDate: "2023-04"
     endDate: null  # null = presente/current
     # Viñetas de 1 a 2 líneas: verbo + qué + resultado, y la tecnología al final.
@@ -191,7 +191,7 @@ experience:
           - "Unified CI/CD for 7 Databricks repositories (~70 Asset Bundles) with a reusable, versioned pipeline whose governance checks fail any deploy without failure alerts or a service principal"
           - "Built the team's shared Python library (MLflow, Unity Catalog grants, Lakebase, Redis, job monitoring), used by those 7 repositories and covered by 150+ tests"
           - "Architected the marketing audience engine as one governed source, migrating 48 audiences with identical counts: a Postgres control plane with row-level security, SCD2 membership history in Delta, daily and intraday syncs that never overlap, and auto-publishing to Amplitude"
-          - "Since 2023, built and ran the year-in-review infrastructure in Terraform, reaching 7M+ customers in 2026 (Cloud Run, load balancer, Cloud Armor WAF, Redis)"
+          - "Built and have run the year-in-review infrastructure in Terraform since 2023; the 2026 edition reached 7M+ customers (Cloud Run, load balancer, Cloud Armor WAF, Redis)"
           - "Drove LLM-agent adoption with mandatory human review: Claude Code skills that validate Spark SQL and scaffold new syncs, plus an MCP connection to Databricks Genie across the team's 9 repositories"
           - "Mentored junior engineers; currently mentoring a technical-school (SENA) apprentice through code review, standards, and first production projects"
           - "2025: co-led the BigQuery-to-Databricks migration: Terraform-defined jobs, medallion layers in Unity Catalog, a canonical customer domain, and daily exports to Braze and Amplitude"
@@ -264,8 +264,8 @@ experience:
     sector: { es: "trading de commodities", en: "commodities trading" }
     location: "Medellín, Colombia"
     title:
-      ml: { es: "Data Scientist", en: "Data Scientist" }
-      de: { es: "Data Scientist", en: "Data Scientist" }
+      ml: { es: "Data Scientist (ML para trading)", en: "Data Scientist (ML for trading)" }
+      de: { es: "Data Scientist (pipelines de datos de mercado)", en: "Data Scientist (market-data pipelines)" }
     startDate: "2018-08"
     endDate: "2022-04"
     highlights:
@@ -621,6 +621,7 @@ certifications:
     kind: course
     certificate: null
     profiles: ["de"]
+    hidden: true  # curso básico: restaba seniority
 
   - name: "Data Analytics Fundamentals"
     issuer: "AWS Skill Builder"
@@ -628,6 +629,7 @@ certifications:
     kind: course
     certificate: null
     profiles: ["de"]
+    hidden: true  # curso básico: restaba seniority
 
   - name: "Getting Started with AWS Storage"
     issuer: "AWS Skill Builder"
@@ -851,6 +853,7 @@ skills:
     - name: { es: "Machine Learning e IA", en: "Machine Learning & AI" }
       category: "ml"
       items: ["PyTorch", "TensorFlow", "scikit-learn", "LLM agents (Claude Code, MCP)", "Clustering & PCA", "GANs", "CNNs", "Time Series"]
+      itemsEs: ["PyTorch", "TensorFlow", "scikit-learn", "Agentes LLM (Claude Code, MCP)", "Clustering y PCA", "GANs", "CNNs", "Series de tiempo"]
       priority: 2
       profiles: ["ml"]
     - name: { es: "MLOps y serving de modelos", en: "MLOps & model serving" }
@@ -877,11 +880,13 @@ skills:
     - name: { es: "Databricks y Lakehouse", en: "Databricks & Lakehouse" }
       category: "databricks"
       items: ["Databricks (Lakehouse)", "Apache Spark / PySpark", "Delta Lake", "Asset Bundles & Jobs", "Unity Catalog", "Lakebase (Postgres)", "MLflow"]
+      itemsEs: ["Databricks (Lakehouse)", "Apache Spark / PySpark", "Delta Lake", "Asset Bundles y Jobs", "Unity Catalog", "Lakebase (Postgres)", "MLflow"]
       priority: 2
       profiles: ["de"]
-    - name: { es: "Data Engineering", en: "Data Engineering" }
+    - name: { es: "Ingeniería de datos", en: "Data Engineering" }
       category: "data-engineering"
       items: ["ETL/ELT pipelines", "Airflow (Composer)", "Data modeling (medallion, dimensional, SCD2)", "Data warehousing", "Data quality & governance"]
+      itemsEs: ["Pipelines ETL/ELT", "Airflow (Composer)", "Modelado de datos (medallion, dimensional, SCD2)", "Data warehousing", "Calidad y gobierno de datos"]
       priority: 3
       profiles: ["de"]
     - name: { es: "Cloud e IaC", en: "Cloud & IaC" }

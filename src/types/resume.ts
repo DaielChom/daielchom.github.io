@@ -121,6 +121,8 @@ export interface LanguageSkill {
 export interface SkillCategory {
   name: LocalizedString;
   items: string[];
+  /** Versión en español de los ítems; si falta, se usan los de items. */
+  itemsEs?: string[];
   priority?: number;
   profiles?: Profile[];
   showInPdf?: boolean;
