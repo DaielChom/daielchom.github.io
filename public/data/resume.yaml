@@ -153,7 +153,7 @@ experience:
     highlights:
       ml:
         es:
-          - "Construí desde cero el motor de audiencias de marketing: reemplazó cientos de audiencias sin dueño, recreadas a mano en cada herramienta, por definiciones versionadas sobre 60 rasgos de cliente que se publican automáticamente en Amplitude; CRM ya corre ahí campañas de recompra de medicamentos (Databricks, Delta SCD2, FastAPI)"
+          - "Construí desde cero el motor de audiencias de marketing: en lugar de audiencias dispersas en Braze y recreadas a mano en cada herramienta, cada una se define una vez sobre 60 rasgos de cliente, con versión y dueño, y se publica automáticamente en Amplitude; CRM ya pilotea ahí recordatorios de recompra de medicamentos (Databricks, Delta SCD2, FastAPI)"
           - "Llevé a producción la segmentación de millones de clientes en dos países (7 segmentos de negocio, con seguimiento quincenal de quién cambia de segmento) y reglas de churn según el ciclo de compra de cada cliente que alimentan audiencias de retención (PCA, KMeans, MLflow, Unity Catalog)"
           - "Entregué cada año desde 2023 el resumen anual personalizado para millones de clientes; en 2026, en la app y por correo, servido desde Redis por una API en Cloud Run detrás de un WAF (Terraform, Cloud Armor)"
           - "Creé la plataforma interna de analítica e IA de marketing, operaciones y CRM, y sigo siendo su principal desarrollador: 5 dominios, más de 80 vistas, login corporativo, contenedores Docker en Cloud Run y Terraform"
@@ -163,7 +163,7 @@ experience:
           - "Mentoría a ingenieros junior y hoy a una aprendiz del SENA (formación técnica): revisión de código, estándares y primeros proyectos en producción"
           - "2023–2025: empecé por la plataforma que faltaba: estándares y librerías de ETL, el data lake en GCP (BigQuery), la codirección de su migración a Databricks y las integraciones con Braze, Amplitude y Algolia, con deduplicación de perfiles"
         en:
-          - "Built a marketing audience engine from scratch: versioned definitions over 60 customer traits, auto-published to Amplitude, replaced hundreds of ownerless audiences rebuilt by hand in each tool; CRM runs medication refill campaigns on it (Databricks, Delta SCD2, FastAPI)"
+          - "Built a marketing audience engine from scratch: instead of audiences scattered across Braze and rebuilt by hand in each tool, each one is defined once over 60 customer traits, versioned and owned, and auto-published to Amplitude; CRM is piloting medication refill reminders on it (Databricks, Delta SCD2, FastAPI)"
           - "Deployed customer segmentation for millions of customers in two countries (7 business segments, with segment moves tracked every two weeks) and rule-based churn on each customer's purchase cycle that feeds retention audiences (PCA, KMeans, MLflow, Unity Catalog)"
           - "Delivered the personalized year-in-review for millions of customers every year since 2023; in 2026, in-app and by email, served from Redis by a Cloud Run API behind a WAF (Terraform, Cloud Armor)"
           - "Created the internal analytics and AI platform for marketing, operations, and CRM and remain its main developer: 5 domains, 80+ views, corporate sign-in, Docker containers on Cloud Run, and Terraform"
