@@ -97,9 +97,9 @@ summary:
         centraliza y gobierna las audiencias de marketing, la segmentación de millones de clientes en Colombia y Venezuela,
         reglas de churn según el ciclo de compra de cada cliente y el resumen anual personalizado de los clientes, en el
         que trabajo desde su primera edición en 2023. También creé la plataforma interna de analítica, el CI/CD y la
-        librería que usa todo el equipo. Desde inicios de 2026 también impulso la adopción de agentes de IA en el equipo: el agente propone
-        código, una persona lo revisa y lo aprueba, y yo escribo las reglas y los controles que lo sostienen.  Antes estuve en trading, donde investigué datos sintéticos con GANs y publiqué el
-        resultado en RIBAF (2022), y después en banca, como data engineer.
+        librería que usa todo el equipo. Desde inicios de 2026 impulso la adopción de agentes de IA en el equipo: el agente propone
+        código, una persona lo revisa y lo aprueba, y yo escribo las reglas y los controles que lo sostienen. Antes estuve en trading, donde llevé 2 estrategias de machine learning de la simulación al mercado real e investigué datos sintéticos con GANs (investigación publicada
+        en RIBAF, 2022), y después en banca, como data engineer.
       en: >-
         I have spent more than eight years working with data and machine learning, and what I enjoy most is seeing a model
         leave the notebook and reach people. I joined Farmatodo as a data scientist and, since there was no data platform
@@ -107,10 +107,10 @@ summary:
         centralizes and governs marketing audiences, segmentation for millions of customers in Colombia and Venezuela,
         churn rules based on each customer's purchase cycle, and the personalized customer year-in-review I have worked on
         since its first edition in 2023. I also created the internal analytics platform, the CI/CD, and the library the
-        whole team uses. Since early 2026 I have also driven the team's adoption of AI agents: the agent proposes code, a person
-        reviews and approves it, and I write the rules and checks behind it. 
-        Before that I worked in trading, where I researched synthetic data with GANs and published the result in RIBAF
-        (2022), and then in banking as a data engineer.
+        whole team uses. Since early 2026 I have driven the team's adoption of AI agents: the agent proposes code, a person
+        reviews and approves it, and I write the rules and checks behind it.
+        Before that I worked in trading, where I took 2 ML strategies from simulation to the real market and researched synthetic data with GANs (published in RIBAF,
+        2022), and then in banking as a data engineer.
     de:
       es: >-
         Llevo más de ocho años trabajando con datos, y desde 2023 me dedico a construir y operar las plataformas sobre las
@@ -119,7 +119,7 @@ summary:
         y después colideré su migración a Databricks con Unity Catalog y Terraform. Hoy diseño la capa de serving que lleva
         las tablas gold a Postgres y Redis, el CI/CD reutilizable con el que despliegan siete repositorios y la librería
         Python que los acompaña, con controles de gobierno que impiden que un job llegue a producción sin alertas. También
-        diseñé la arquitectura del motor de audiencias de marketing. Desde inicios de 2026 también impulso la adopción de
+        diseñé la arquitectura del motor de audiencias de marketing. Desde inicios de 2026 impulso la adopción de
         agentes de IA en el equipo, siempre con revisión humana. Antes extendí el data warehouse corporativo de
         Bancolombia y construí los pipelines de datos de mercado de una mesa de trading.
       en: >-
@@ -129,7 +129,7 @@ summary:
         Databricks with Unity Catalog and Terraform. Today I design the serving layer that takes gold tables to Postgres and
         Redis, the reusable CI/CD used by seven repositories, and the shared Python library behind them, with
         governance checks that keep any job without alerts out of production. I also designed the architecture of the
-        marketing audience engine. Since early 2026 I have also driven the team's adoption of AI agents, always with human review. Before that I extended Bancolombia's enterprise data warehouse and built the market-data
+        marketing audience engine. Since early 2026 I have driven the team's adoption of AI agents, always with human review. Before that I extended Bancolombia's enterprise data warehouse and built the market-data
         pipelines for a trading desk.
 
 # -----------------------------------------------------------------------------
@@ -154,9 +154,9 @@ experience:
       ml:
         es:
           - "Llevé a producción la segmentación de clientes en dos países (7 segmentos de negocio, con seguimiento quincenal de quién cambia de segmento): modelos registrados en MLflow y Unity Catalog, con alias para promover versiones, e inferencia batch programada (PCA, KMeans)"
-          - "Sobre esa segmentación construí las reglas de churn para unos 4,7 millones de clientes con hábito de compra: umbrales estadísticos calibrados con los percentiles de los intervalos de compra de cada cliente y validados contra el atraso real; alimentan audiencias de retención"
-          - "Construí la medición de A/B tests de sugeridos y banners y la atribución de impactos digitales a compras, con ventanas configurables y deduplicación de identidad (funnel, conversión e ingreso estimado)"
-          - "Construí la segmentación de tiendas con controles antes de publicar (silhouette en holdout, estabilidad con ARI) y alertas diarias de productos con inventario en sistema que dejan de venderse, priorizadas por venta perdida esperada: en un piloto de 7 semanas, las alertas detectaron problemas de stock reales entre 1,4 y 2,2 veces más a menudo que un grupo de control aleatorio, según el país"
+          - "Sobre esa segmentación diseñé las reglas de churn para unos 4,7 millones de clientes con hábito de compra: umbrales estadísticos calibrados con los percentiles de los intervalos de compra de cada cliente y validados contra el atraso real; alimentan audiencias de retención"
+          - "Implementé la medición de A/B tests de sugeridos y banners y la atribución de impactos digitales a compras, con ventanas configurables y deduplicación de identidad (funnel, conversión e ingreso estimado)"
+          - "Desarrollé la segmentación de tiendas con controles antes de publicar (silhouette en holdout, estabilidad con ARI) y alertas diarias de productos con inventario en sistema que dejan de venderse, priorizadas por venta perdida esperada: en un piloto de 7 semanas, las alertas detectaron problemas de stock reales entre 1,4 y 2,2 veces más a menudo que un grupo de control aleatorio, según el país"
           - "Unifiqué el CI/CD de modelos y jobs en 7 repositorios de Databricks: un CI/CD reutilizable para Asset Bundles que bloquea en producción todo job sin alertas de fallo y una librería Python compartida. Con ese CI/CD y la librería fijé las reglas de producción del equipo, arranqué su wiki técnica (unas 80 páginas) y doy mentoría técnica a ingenieros junior y a una aprendiz"
           - "Construí desde cero el motor de audiencias de marketing: cada audiencia se define una vez sobre 60 rasgos de cliente, con versión y dueño, y se publica sola en Amplitude, en vez de recrearse a mano en Braze. Migré las 48 audiencias activas con conteos idénticos y sumé 44 de retail media: hoy mantiene unos 30 millones de membresías de 6 millones de clientes, listas cada día antes de las 9 a. m. (Databricks, Delta SCD2, FastAPI)"
           - "Creé la plataforma interna de analítica e IA de marketing, operaciones y CRM (5 dominios) y sigo siendo su principal desarrollador; sobre la misma base entregué cada año desde 2023 el resumen anual personalizado de compras de cada cliente (al estilo Spotify Wrapped), que en 2026 llegó a más de 5 millones de clientes en la app y por correo desde Redis y una API en Cloud Run detrás de un WAF (Docker, Terraform, Cloud Armor)"
@@ -164,9 +164,9 @@ experience:
           - "Entre 2023 y 2025 construí la plataforma de datos que faltaba: estándares y librerías de ETL, el data lake en GCP (BigQuery), la migración a Databricks, que colideré, las integraciones con Braze y Amplitude, y la identidad unificada de clientes por coincidencia determinista de correo, teléfono y documento normalizados"
         en:
           - "Deployed customer segmentation in two countries (7 business segments, with segment moves tracked every two weeks): models registered in MLflow and Unity Catalog, with aliases for version promotion, and scheduled batch inference (PCA, KMeans)"
-          - "Built churn rules on top of the segmentation for ~4.7M habitual buyers: statistical thresholds calibrated on the percentiles of each customer's purchase intervals and validated against actual lapses; they feed retention audiences"
-          - "Built A/B test measurement for product suggestions and banners and the attribution of digital impressions to purchases, with configurable windows and identity deduplication (funnel, conversion, estimated revenue)"
-          - "Built store segmentation with pre-publish quality gates (holdout silhouette, ARI stability) and daily alerts for in-stock products that stop selling, ranked by expected lost sales; in a 7-week pilot, alerts flagged real stock problems 1.4–2.2× more often than a random control group, depending on the country"
+          - "Designed churn rules on top of the segmentation for ~4.7M habitual buyers: statistical thresholds calibrated on the percentiles of each customer's purchase intervals and validated against actual lapses; they feed retention audiences"
+          - "Implemented A/B test measurement for product suggestions and banners and the attribution of digital impressions to purchases, with configurable windows and identity deduplication (funnel, conversion, estimated revenue)"
+          - "Developed store segmentation with pre-publish quality gates (holdout silhouette, ARI stability) and daily alerts for in-stock products that stop selling, ranked by expected lost sales; in a 7-week pilot, alerts flagged real stock problems 1.4–2.2× more often than a random control group, depending on the country"
           - "Unified CI/CD for models and jobs across 7 Databricks repositories: reusable CI/CD for Asset Bundles that blocks any production job without failure alerts, plus a shared Python library. With that CI/CD and library I set the team's production rules, started its technical wiki (~80 pages), and mentor junior engineers and an apprentice"
           - "Built a marketing audience engine from scratch: each audience is defined once over 60 customer traits, versioned and owned, and auto-published to Amplitude instead of being rebuilt by hand in Braze. Migrated all 48 live audiences with identical counts and added 44 retail-media audiences; it now holds ~30M memberships for 6M customers, ready daily before 9 a.m. (Databricks, Delta SCD2, FastAPI)"
           - "Created the internal analytics and AI platform for marketing, operations, and CRM (5 domains) and remain its main developer; on the same stack I delivered the personalized year-in-review every year since 2023 (a Spotify Wrapped-style recap of each customer's purchases), which in 2026 reached 5M+ customers in-app and by email from Redis and a Cloud Run API behind a WAF (Docker, Terraform, Cloud Armor)"
@@ -181,22 +181,22 @@ experience:
           - "Creé la librería Python compartida del equipo (MLflow, grants de Unity Catalog, Lakebase, Redis, monitoreo de jobs), usada por esos 7 repositorios y cubierta por más de 150 tests"
           - "Construí el motor de audiencias como fuente única y gobernada: 60 rasgos de cliente versionados, unos 30 millones de membresías de 6 millones de clientes listas cada día antes de las 9 a. m., 48 audiencias migradas con conteos idénticos y 44 nuevas de retail media"
           - "Diseñé la arquitectura del motor: plano de control en Postgres con permisos por fila, historial de membresía (SCD2) en Delta, una API en FastAPI, sincronizaciones diarias e intradía protegidas contra ejecuciones simultáneas y publicación automática en Amplitude"
-          - "Construí en Terraform la infraestructura del resumen anual 2026, que llegó a más de 5 millones de clientes (Cloud Run, balanceador, Cloud Armor como WAF, Redis), y la de la plataforma interna de analítica"
+          - "Escribí en Terraform la infraestructura del resumen anual 2026, que llegó a más de 5 millones de clientes (Cloud Run, balanceador, Cloud Armor como WAF, Redis), y la de la plataforma interna de analítica"
           - "Impulsé la adopción de agentes LLM con revisión humana obligatoria: skills de Claude Code que validan Spark SQL y generan nuevas sincronizaciones, y MCP a Databricks Genie para todo el equipo"
           - "Construí en 2024 el data lake por dominios (ítems, clientes, eventos, ventas) en BigQuery y Cloud SQL, con ingestas desde Oracle, Braze Currents (Cloud Functions, Airflow), Amplitude, Talon.One y Qualtrics, y cargas hacia Algolia"
-          - "Escribí en 2023 los estándares de ingeniería del equipo (librerías Python versionadas por fuente, plantilla de ETL por capas, documentación por ETL) y arranqué su wiki técnica (unas 80 páginas); doy mentoría técnica a ingenieros junior y a una aprendiz"
+          - "Escribí en 2023 los estándares de ingeniería del equipo (librerías Python versionadas por fuente, plantilla de ETL por capas, documentación por ETL), arranqué su wiki técnica (unas 80 páginas) y doy mentoría técnica a ingenieros junior y a una aprendiz"
         en:
           - "Co-led the 2025 migration from BigQuery to Databricks on GCP: Terraform-defined jobs, medallion layers in Unity Catalog, a canonical customer domain, daily exports to Braze and Amplitude, and tutorials so the team could adopt the new workflow"
           - "Implemented customer identity resolution across app, e-commerce, and stores with deterministic matching on normalized contact identifiers (email, E.164 phone, national ID)"
           - "Unified CI/CD for 7 Databricks repositories (~70 Asset Bundles) with a reusable, versioned pipeline whose governance checks fail any deploy without failure alerts or a service principal"
           - "Designed the serving layer from gold tables to Postgres (Lakebase) and Redis: a one-bundle-per-table pattern now used by 20+ tables and ~50 sync jobs, with atomic loads and sampled count checks"
-          - "Built the team's shared Python library (MLflow, Unity Catalog grants, Lakebase, Redis, job monitoring), used by those 7 repositories and covered by 150+ tests"
+          - "Created the team's shared Python library (MLflow, Unity Catalog grants, Lakebase, Redis, job monitoring), used by those 7 repositories and covered by 150+ tests"
           - "Built the marketing audience engine as one governed source: 60 versioned customer traits, ~30M memberships for 6M customers ready daily before 9 a.m., 48 audiences migrated with identical counts, and 44 new retail-media audiences"
           - "Designed the engine's architecture: a Postgres control plane with row-level security, SCD2 membership history in Delta, a FastAPI service, daily and intraday syncs guarded against concurrent runs, and auto-publishing to Amplitude"
-          - "Built the Terraform infrastructure for the 2026 year-in-review, which reached 5M+ customers (Cloud Run, load balancer, Cloud Armor WAF, Redis), and for the internal analytics platform"
+          - "Wrote the Terraform infrastructure for the 2026 year-in-review, which reached 5M+ customers (Cloud Run, load balancer, Cloud Armor WAF, Redis), and for the internal analytics platform"
           - "Drove LLM-agent adoption with mandatory human review: Claude Code skills that validate Spark SQL and scaffold new syncs, plus an MCP connection to Databricks Genie for the whole team"
           - "Built the domain data lake in 2024 (items, customers, events, sales) on BigQuery and Cloud SQL, ingesting from Oracle, Braze Currents (Cloud Functions, Airflow), Amplitude, Talon.One, and Qualtrics, and loading into Algolia"
-          - "Wrote the team's engineering standards in 2023 (versioned Python libraries per source, a layered ETL template, per-ETL docs) and started its technical wiki (~80 pages); I mentor junior engineers and an apprentice"
+          - "Wrote the team's engineering standards in 2023 (versioned Python libraries per source, a layered ETL template, per-ETL docs), started its technical wiki (~80 pages), and mentor junior engineers and an apprentice"
     keywords:
       - "Python"
       - "SQL"
@@ -239,13 +239,13 @@ experience:
           - "Migrated Python data pipelines to Cloudera CDP Public Cloud, reworking their dependencies and deployment"
       de:
         es:
+          - "Construí y desplegué APIs en Django sobre AWS (Glue, S3, DynamoDB, CloudFormation) que dieron a otros equipos del banco acceso a datos y operaciones del data lake"
           - "Extendí el data warehouse corporativo de Bancolombia con ingestas nuevas pedidas por negocio y cambios al modelo dimensional, en jobs batch de SQL y Python"
           - "Migré pipelines de datos en Python a Cloudera CDP Public Cloud, rehaciendo sus dependencias y su despliegue"
-          - "Construí y desplegué APIs en Django sobre AWS (Glue, S3, DynamoDB, CloudFormation) que dieron a otros equipos del banco acceso a datos y operaciones del data lake"
         en:
+          - "Built and deployed Django APIs on AWS (Glue, S3, DynamoDB, CloudFormation) that gave other bank teams access to data-lake data and operations"
           - "Extended Bancolombia's enterprise data warehouse with new business-requested ingestion and dimensional-model changes, built as SQL and Python batch jobs"
           - "Migrated Python data pipelines to Cloudera CDP Public Cloud, reworking their dependencies and deployment"
-          - "Built and deployed Django APIs on AWS (Glue, S3, DynamoDB, CloudFormation) that gave other bank teams access to data-lake data and operations"
     keywords:
       - "Python"
       - "AWS"
