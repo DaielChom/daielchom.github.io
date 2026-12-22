@@ -250,7 +250,7 @@ function createPdfDocument(
   const pdfEducation = education.filter(e => !e.hidden);
   
   // Certifications follow the standard in resume.yaml: picked per profile, strongest kind first
-  const pdfCerts = pdfCertifications(certifications, profile);
+  const pdfCerts = [...pdfCertifications(certifications, profile)].sort((x, y) => (y.date || '').localeCompare(x.date || ''));
 
   // Filter skills by profile and showInPdf
   const pdfSkills = skills.categories
