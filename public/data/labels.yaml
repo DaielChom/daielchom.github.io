@@ -20,8 +20,8 @@ hero:
 intro:
   title: { es: "En pocas palabras", en: "In short" }
   statement:
-    es: "Ocho años convirtiendo datos en productos. Hoy, en Farmatodo, construyo los que usan marketing y millones de clientes, e impulso el uso de agentes de IA en el equipo, siempre bajo revisión humana."
-    en: "Eight years turning data into products. Today, at Farmatodo, I build the ones marketing and millions of customers use, and I drive the team's use of AI agents, always under human review."
+    es: "Ocho años convirtiendo datos en productos. Hoy, en Farmatodo, construyo los que usan marketing y más de 5 millones de clientes, e impulso el uso de agentes de IA en el equipo, siempre bajo revisión humana."
+    en: "Eight years turning data into products. Today, at Farmatodo, I build the ones marketing and 5M+ customers use, and I drive the team's use of AI agents, always under human review."
   photoAlt: { es: "Daniel Carvajal Patiño", en: "Daniel Carvajal Patiño" }
   more: { es: "Ver lo que hago", en: "See what I do" }
 
@@ -58,8 +58,8 @@ shift:
     es: "Hoy construyo la plataforma sobre la que trabaja el equipo: el lakehouse en Databricks, el serving a Postgres y Redis y el CI/CD de siete repositorios, con la infraestructura en Terraform y controles que frenan lo que no está listo para producción."
     en: "Today I build the platform the team works on: the Databricks lakehouse, serving to Postgres and Redis, and CI/CD for seven repositories, with infrastructure in Terraform and checks that stop what isn't ready for production."
   afterBody:
-    es: "Hoy lo que construyo llega a millones de clientes: segmentación, reglas de churn y las audiencias detrás de las campañas. Los agentes de IA aceleran al equipo, pero su código pasa por los mismos tests, CI y revisión que el de cualquier persona."
-    en: "Today what I build reaches millions of customers: segmentation, churn rules and the audiences behind campaigns. AI agents speed the team up, but their code goes through the same tests, CI and review as anyone's."
+    es: "Hoy lo que construyo llega a más de 5 millones de clientes: segmentación, reglas de churn y las audiencias detrás de las campañas. Los agentes de IA aceleran al equipo, pero su código pasa por los mismos tests, CI y revisión que el de cualquier persona."
+    en: "Today what I build reaches 5M+ customers: segmentation, churn rules and the audiences behind campaigns. AI agents speed the team up, but their code goes through the same tests, CI and review as anyone's."
   beforeAlt: { es: "Medellín, donde hice la maestría y trabajé en trading", en: "Medellín, where I did my master's and worked in trading" }
   afterAlt: { es: "Bogotá, donde trabajo hoy", en: "Bogotá, where I work today" }
 
