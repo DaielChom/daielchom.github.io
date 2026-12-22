@@ -162,7 +162,8 @@ experience:
           - "Impulsé la adopción de agentes LLM en un equipo de 7 personas (Claude Code, MCP a Databricks Genie, 10 skills compartidas por todo el equipo) con revisión humana: los PR del agente se abren como borrador y skills validan el Spark SQL generado"
           - "Creé la plataforma interna de analítica e IA de marketing, operaciones y CRM, y sigo siendo su principal desarrollador: 5 dominios, más de 80 vistas, login corporativo, contenedores Docker en Cloud Run y Terraform"
           - "Acompañé a ingenieros junior y hoy guío a una aprendiz del SENA: revisión de código, estándares y primeros proyectos en producción"
-          - "Antes de los modelos construí la plataforma de datos que faltaba (2023–2025): estándares y librerías de ETL, el data lake en GCP (BigQuery), la migración a Databricks, que colideré, y las integraciones con Braze, Amplitude y Algolia, con deduplicación de perfiles"
+          - "Antes de los modelos construí la plataforma de datos que faltaba (2023–2025): estándares y librerías de ETL, el data lake en GCP (BigQuery), la migración a Databricks, que colideré, y las integraciones con Braze, Amplitude y Algolia"
+          - "Unifiqué la identidad de clientes entre app, e-commerce y tiendas con coincidencia determinista sobre identificadores de contacto normalizados (correo, teléfono en formato internacional, documento)"
         en:
           - "Deployed segmentation for millions of customers in two countries (7 business segments, with segment moves tracked every two weeks) and churn rules based on each customer's purchase cycle for ~4.7M habitual buyers, feeding retention audiences (PCA, KMeans, MLflow, Unity Catalog)"
           - "Shipped store segmentation with pre-publish quality gates (holdout silhouette, ARI stability) and daily alerts for in-stock products that stop selling, ranked by expected lost sales"
@@ -173,10 +174,12 @@ experience:
           - "Drove a 7-person team's adoption of LLM agents (Claude Code, MCP to Databricks Genie, 10 skills shared across the team) with human review: agent PRs open as drafts and skills validate the generated Spark SQL"
           - "Created the internal analytics and AI platform for marketing, operations, and CRM and remain its main developer: 5 domains, 80+ views, corporate sign-in, Docker containers on Cloud Run, and Terraform"
           - "Mentored junior engineers; currently mentoring a technical-school (SENA) apprentice through code review, standards, and first production projects"
-          - "Built the missing data platform first (2023–2025): ETL standards and libraries, the GCP data lake (BigQuery), the Databricks migration I co-led, and Braze, Amplitude, and Algolia integrations with profile deduplication"
+          - "Built the missing data platform first (2023–2025): ETL standards and libraries, the GCP data lake (BigQuery), the Databricks migration I co-led, and Braze, Amplitude, and Algolia integrations"
+          - "Unified customer identity across app, e-commerce, and stores with deterministic matching on normalized contact identifiers (email, E.164 phone, national ID)"
       de:
         es:
           - "Colideré en 2025 la migración de BigQuery a Databricks: jobs en Terraform, capas medallion en Unity Catalog, el dominio canónico de cliente y exportaciones diarias a Braze y Amplitude"
+          - "Unifiqué la identidad de clientes entre app, e-commerce y tiendas con coincidencia determinista sobre identificadores de contacto normalizados (correo, teléfono en formato internacional, documento)"
           - "Unifiqué el CI/CD de 7 repositorios de Databricks (unos 70 Asset Bundles) con un pipeline reutilizable y versionado que frena todo despliegue sin alertas de fallo o sin service principal"
           - "Diseñé la capa de serving de tablas gold a Postgres (Lakebase) y Redis: un patrón de un bundle por tabla que hoy usan más de 20 tablas y unos 50 jobs de sincronización, con verificación por muestreo"
           - "Creé la librería Python compartida del equipo (MLflow, grants de Unity Catalog, Lakebase, Redis, monitoreo de jobs), usada por esos 7 repositorios y cubierta por más de 150 tests"
@@ -188,6 +191,7 @@ experience:
           - "Acompañé a ingenieros junior y hoy guío a una aprendiz del SENA en revisión de código, estándares y primeros proyectos"
         en:
           - "Co-led the 2025 BigQuery-to-Databricks migration: Terraform-defined jobs, medallion layers in Unity Catalog, a canonical customer domain, and daily exports to Braze and Amplitude"
+          - "Unified customer identity across app, e-commerce, and stores with deterministic matching on normalized contact identifiers (email, E.164 phone, national ID)"
           - "Unified CI/CD for 7 Databricks repositories (~70 Asset Bundles) with a reusable, versioned pipeline whose governance checks fail any deploy without failure alerts or a service principal"
           - "Designed the serving layer from gold tables to Postgres (Lakebase) and Redis: a one-bundle-per-table pattern now used by 20+ tables and ~50 sync jobs, with sampled verification"
           - "Built the team's shared Python library (MLflow, Unity Catalog grants, Lakebase, Redis, job monitoring), used by those 7 repositories and covered by 150+ tests"
