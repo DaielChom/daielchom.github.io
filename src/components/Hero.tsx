@@ -13,7 +13,6 @@ interface HeroProps {
 const HERO_ROLES: Record<Profile, Record<Language, string>> = {
   ml: { es: 'Machine Learning Engineer', en: 'Machine Learning Engineer' },
   de: { es: 'Data Engineer', en: 'Data Engineer' },
-  ds: { es: 'Data Scientist', en: 'Data Scientist' },
 };
 
 /** The two networks' own marks, filled, as the proposal shows them. */

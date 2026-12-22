@@ -5,8 +5,8 @@ import { webCertifications } from '../lib/certifications';
 // =============================================================================
 
 export type Language = 'es' | 'en';
-/** The three CV profiles: ML Engineer (default), Data Engineer, Data Scientist. */
-export type Profile = 'ml' | 'de' | 'ds';
+/** The two CV profiles: ML Engineer (default) and Data Engineer. */
+export type Profile = 'ml' | 'de';
 
 export interface LocalizedString {
   es: string;
@@ -17,13 +17,11 @@ export interface LocalizedString {
 export interface ProfiledLocalizedString {
   ml: LocalizedString;
   de: LocalizedString;
-  ds: LocalizedString;
 }
 
 export interface ProfiledHighlights {
   ml: { es: string[]; en: string[] };
   de: { es: string[]; en: string[] };
-  ds: { es: string[]; en: string[] };
 }
 
 export interface Meta {
@@ -173,7 +171,6 @@ export interface TitlesData {
   descriptions: {
     ml: string;
     de: string;
-    ds: string;
   };
 }
 

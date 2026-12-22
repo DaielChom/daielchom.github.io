@@ -1,6 +1,6 @@
 /**
  * Script to generate PDF CVs from YAML data
- * Generates 6 versions: 3 profiles (ml, de, ds) x 2 languages (es, en)
+ * Generates 4 versions: 2 profiles (ml, de) x 2 languages (es, en)
  * Usage: npm run pdf:all
  */
 
@@ -17,7 +17,11 @@ import {
   View,
   StyleSheet,
   Link,
+  Font,
 } from '@react-pdf/renderer';
+
+// Never split words with a hyphen: an ATS reading "Compos-er" or "Pro-tocol" misses the keyword.
+Font.registerHyphenationCallback((word) => [word]);
 
 // ESM equivalent of __dirname
 const __filename = fileURLToPath(import.meta.url);
