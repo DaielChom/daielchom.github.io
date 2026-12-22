@@ -366,7 +366,7 @@ function createPdfDocument(
             { key: index, style: styles.itemContainer },
             React.createElement(
               View,
-              { style: styles.itemHeader, minPresenceAhead: 48 },
+              { style: styles.itemHeader, minPresenceAhead: 80, wrap: false },
               React.createElement(
                 View,
                 null,

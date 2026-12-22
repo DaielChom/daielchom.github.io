@@ -20,8 +20,8 @@ hero:
 intro:
   title: { es: "En pocas palabras", en: "In short" }
   statement:
-    es: "Ocho años convirtiendo datos en productos. Hoy, en Farmatodo, construyo los que usan marketing y más de 5 millones de clientes, e impulso el uso de agentes de IA en el equipo, siempre bajo revisión humana."
-    en: "Eight years turning data into products. Today, at Farmatodo, I build the ones marketing and 5M+ customers use, and I drive the team's use of AI agents, always under human review."
+    es: "Ocho años convirtiendo datos en productos. Hoy, en Farmatodo, construyo los datos y modelos con los que marketing llega a más de 5 millones de clientes, e impulso el uso de agentes de IA en el equipo, siempre bajo revisión humana."
+    en: "Eight years turning data into products. Today, at Farmatodo, I build the data and models marketing uses to reach 5M+ customers, and I drive the team's use of AI agents, always under human review."
   photoAlt: { es: "Daniel Carvajal Patiño", en: "Daniel Carvajal Patiño" }
   more: { es: "Ver lo que hago", en: "See what I do" }
 
