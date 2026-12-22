@@ -89,8 +89,8 @@ export function Hero({ data, labels, lang }: HeroProps) {
         <div className="hero__text">
           <p className="hero__status">
             <span className="hero__dot" aria-hidden="true" />
-            {data.personal.name} · Senior ·{' '}
-            {es ? 'remoto o híbrido' : 'remote'}
+            {data.personal.name} ·{' '}
+            {es ? 'remoto o híbrido' : 'remote (Americas)'}
           </p>
           <h1 className="hero__title">
             <RoleTitle text={HERO_ROLES[profile][lang]} />

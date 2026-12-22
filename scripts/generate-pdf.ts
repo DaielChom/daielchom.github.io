@@ -295,7 +295,7 @@ function createPdfDocument(
   const contactRow: { text: string; href?: string }[] = [
     { text: personal.email, href: `mailto:${personal.email}` },
     { text: personal.phone },
-    { text: lang === 'es' ? 'Remoto o híbrido · Colombia (UTC-5)' : 'Remote · Colombia (UTC-5)' },
+    { text: lang === 'es' ? 'Remoto o híbrido · Colombia (UTC-5)' : 'Remote (Americas) · Colombia (UTC-5)' },
   ];
   const linkRow: { text: string; href?: string }[] = [
     ...(personal.links.linkedin ? [{ text: shortUrl(personal.links.linkedin), href: personal.links.linkedin }] : []),
