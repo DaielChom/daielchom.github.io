@@ -92,7 +92,7 @@ summary:
       notebook y llegar a la gente. Entré a Farmatodo como científico de datos y, como faltaba la plataforma, empecé por
       ella: el data lake en GCP y su paso a Databricks. Sobre esa base construí el motor que centraliza y gobierna las
       audiencias de marketing, la segmentación de millones de clientes en Colombia y Venezuela, un churn medido contra el
-      ciclo de compra de cada cliente y Rewind, el resumen del año en el que trabajo desde su primera edición en 2023.
+      ciclo de compra de cada cliente y el resumen anual personalizado de los clientes, en el que trabajo desde su primera edición en 2023.
       También creé la plataforma interna de analítica, el CI/CD y la librería que usa todo el equipo. Desde 2026 defino
       además cómo trabajamos con agentes de IA: el agente propone código, una persona lo revisa y lo aprueba, y yo escribo
       las reglas y los controles que lo sostienen. Antes estuve en banca y en trading, donde investigué datos sintéticos
@@ -102,7 +102,7 @@ summary:
       leave the notebook and reach people. I joined Farmatodo as a data scientist and, with no platform in place, started
       there: the GCP data lake and its move to Databricks. On that base I built the engine that centralizes and governs
       marketing audiences, segmentation for millions of customers in Colombia and Venezuela, churn measured against each
-      customer's purchase cycle, and Rewind, the year-in-review I have worked on since its first edition in 2023. I also
+      customer's purchase cycle, and the personalized customer year-in-review I have worked on since its first edition in 2023. I also
       created the internal analytics platform, the CI/CD, and the library the whole team uses. Since 2026 I also set how
       we work with AI agents: the agent proposes code, a person reviews and approves it, and I write the rules and checks
       behind it. Before that I worked in banking and trading, where I researched synthetic data with GANs and published
@@ -198,24 +198,24 @@ experience:
     highlights:
       ml:
         es:
-          - "Desplegué APIs en Django sobre AWS (DynamoDB, Glue, S3, CloudFormation) que exponían datos y operaciones del data lake a otros equipos del banco"
-          - "Migré pipelines de Python a Cloudera CDP Public Cloud, ajustando dependencias y despliegue para que escalaran con la carga"
-          - "Mantuve y evolucioné el data warehouse corporativo de Bancolombia: jobs batch en SQL y Python, ajustes al modelo dimensional e ingestas nuevas que pedía negocio"
+          - "Construí y desplegué APIs en Django sobre AWS (Glue, S3, DynamoDB, CloudFormation) que dieron a otros equipos del banco acceso a datos y operaciones del data lake"
+          - "Mantuve y extendí el data warehouse corporativo de Bancolombia: jobs batch en SQL y Python, cambios al modelo dimensional e ingestas nuevas pedidas por negocio"
+          - "Migré pipelines de datos en Python a Cloudera CDP Public Cloud, rehaciendo dependencias y despliegue para que escalaran con la carga"
         en:
-          - "Deployed Django APIs on AWS (DynamoDB, Glue, S3, CloudFormation) that exposed data-lake data and operations to other teams in the bank"
-          - "Migrated Python pipelines to Cloudera CDP Public Cloud, adjusting dependencies and deployment so they scaled with load"
-          - "Maintained and evolved Bancolombia's enterprise data warehouse: SQL and Python batch jobs, dimensional model changes, and new ingestion requested by the business"
+          - "Built and deployed Django APIs on AWS (Glue, S3, DynamoDB, CloudFormation) that gave other bank teams access to data-lake data and operations"
+          - "Maintained and extended Bancolombia's enterprise data warehouse: SQL and Python batch jobs, dimensional-model changes, and new business-requested ingestion"
+          - "Migrated Python data pipelines to Cloudera CDP Public Cloud, reworking dependencies and deployment so they scaled with load"
       de:
         es:
-          - "Mantuve y evolucioné el data warehouse corporativo de Bancolombia: jobs batch en SQL y Python, ajustes al modelo dimensional e ingestas nuevas que pedía negocio"
-          - "Migré pipelines de Python a Cloudera CDP Public Cloud, ajustando dependencias y despliegue para que escalaran con la carga"
-          - "Desplegué APIs en Django sobre AWS (DynamoDB, Glue, S3, CloudFormation) que exponían datos y operaciones del data lake a otros equipos del banco"
-          - "Revisé código y apliqué pruebas y controles de calidad antes de cada despliegue a producción"
+          - "Mantuve y extendí el data warehouse corporativo de Bancolombia: jobs batch en SQL y Python, cambios al modelo dimensional e ingestas nuevas pedidas por negocio"
+          - "Migré pipelines de datos en Python a Cloudera CDP Public Cloud, rehaciendo dependencias y despliegue para que escalaran con la carga"
+          - "Construí y desplegué APIs en Django sobre AWS (Glue, S3, DynamoDB, CloudFormation) que dieron a otros equipos del banco acceso a datos y operaciones del data lake"
+          - "Hice revisión de código y apliqué pruebas y controles de calidad antes de cada despliegue a producción"
         en:
-          - "Maintained and evolved Bancolombia's enterprise data warehouse: SQL and Python batch jobs, dimensional model changes, and new ingestion requested by the business"
-          - "Migrated Python pipelines to Cloudera CDP Public Cloud, adjusting dependencies and deployment so they scaled with load"
-          - "Deployed Django APIs on AWS (DynamoDB, Glue, S3, CloudFormation) that exposed data-lake data and operations to other teams in the bank"
-          - "Reviewed code and applied tests and quality checks before every production deployment"
+          - "Maintained and extended Bancolombia's enterprise data warehouse: SQL and Python batch jobs, dimensional-model changes, and new business-requested ingestion"
+          - "Migrated Python data pipelines to Cloudera CDP Public Cloud, reworking dependencies and deployment so they scaled with load"
+          - "Built and deployed Django APIs on AWS (Glue, S3, DynamoDB, CloudFormation) that gave other bank teams access to data-lake data and operations"
+          - "Applied code review, tests, and quality checks before every production deployment"
     keywords:
       - "Python"
       - "AWS"
@@ -240,24 +240,28 @@ experience:
     highlights:
       ml:
         es:
-          - "Llevé a producción estrategias de trading algorítmico con machine learning en metales, energía y agro, trabajando a diario con el desk de trading"
-          - "Construí el simulador de estrategias en tiempo real y el monitoreo de las estrategias en producción"
-          - "Investigué datos sintéticos con GANs para mejorar predicciones de trading (tesis de maestría, publicada en RIBAF 2022)"
-          - "Modelos predictivos para posicionar cartera en el mercado eléctrico español, y señales territoriales a partir de imágenes satelitales (Robosat)"
+          - "Llevé a producción estrategias de trading algorítmico con machine learning en metales, energía y agro, trabajando a diario con el desk de trading (Python, TensorFlow, PyTorch)"
+          - "Construí el simulador de estrategias en tiempo real con el que se probaban las estrategias, y el monitoreo de las que estaban en producción"
+          - "Investigué datos sintéticos con GANs para mejorar predicciones de trading, la base de mi tesis de maestría"
+          - "Desarrollé modelos predictivos de series de tiempo para posicionar cartera en el mercado eléctrico español"
+          - "Extraje señales territoriales de imágenes satelitales de alta resolución con CNNs (RoboSat)"
         en:
-          - "Took machine-learning algorithmic trading strategies to production in metals, energy, and agri, working daily with the trading desk"
-          - "Built the real-time strategy simulator and the monitoring of strategies in production"
-          - "Researched GAN-based synthetic data to improve trading predictions (master's thesis, published in RIBAF 2022)"
-          - "Predictive models for portfolio positioning in the Spanish power market, and territorial signals from satellite imagery (Robosat)"
+          - "Took ML-driven algorithmic trading strategies to production in metals, energy, and agri commodities, working daily with the trading desk (Python, TensorFlow, PyTorch)"
+          - "Built the real-time simulator used to test trading strategies, and the monitoring of strategies in production"
+          - "Researched GAN-based synthetic data to improve trading predictions, the basis of my master's thesis"
+          - "Developed time-series predictive models for portfolio positioning in the Spanish power market"
+          - "Extracted territorial signals from high-resolution satellite imagery with CNNs (RoboSat)"
       de:
         es:
-          - "Construí el simulador de estrategias de trading en tiempo real, los pipelines de datos de mercado que lo alimentaban y el monitoreo de las estrategias en producción"
-          - "ETLs de datos de mercados financieros para los modelos de metales, energía y agro"
-          - "Procesamiento de imágenes satelitales de alta resolución para modelos predictivos"
+          - "Construí los pipelines de datos de mercado y el simulador en tiempo real detrás de las estrategias de trading, con monitoreo de las estrategias en producción"
+          - "Desarrollé las ETLs de datos de mercados financieros que alimentaban los modelos de metales, energía y agro"
+          - "Llevé a producción estrategias de trading con machine learning junto al desk de trading (Python, TensorFlow, PyTorch)"
+          - "Procesé imágenes satelitales de alta resolución para convertirlas en variables de modelos predictivos"
         en:
-          - "Built the real-time trading strategy simulator, the market-data pipelines that fed it, and the monitoring of strategies in production"
-          - "ETLs for financial market data behind the metals, energy, and agri models"
-          - "Processing of high-resolution satellite imagery for predictive models"
+          - "Built the market-data pipelines and real-time simulator behind the trading strategies, with monitoring of strategies in production"
+          - "Developed the financial market-data ETLs that fed the metals, energy, and agri models"
+          - "Took ML trading strategies to production alongside the trading desk (Python, TensorFlow, PyTorch)"
+          - "Processed high-resolution satellite imagery into features for predictive models"
     keywords:
       - "Python"
       - "Deep Learning"
@@ -283,18 +287,18 @@ experience:
     highlights:
       ml:
         es:
-          - "Automaticé la calificación de cursos MOOC con Python (MOOC-Grader), lo que redujo el trabajo manual de los docentes y dejó trazabilidad por estudiante"
-          - "Conecté las evaluaciones a la API de Google Sheets para que la coordinación siguiera notas y métricas del programa"
+          - "Automaticé con Python la calificación de cursos MOOC (MOOC-Grader): menos trabajo manual para los docentes y trazabilidad por estudiante"
+          - "Integré las evaluaciones con la API de Google Sheets para que la coordinación siguiera notas y métricas del programa"
         en:
-          - "Automated MOOC grading in Python (MOOC-Grader), cutting manual work for faculty and keeping a per-student trail"
-          - "Connected assessments to the Google Sheets API so program coordinators could follow grades and metrics"
+          - "Automated MOOC grading in Python (MOOC-Grader), cutting manual work for faculty and keeping a per-student record"
+          - "Integrated assessments with the Google Sheets API so coordinators could track grades and program metrics"
       de:
         es:
-          - "Automaticé la calificación de cursos MOOC con Python (MOOC-Grader), lo que redujo el trabajo manual de los docentes y dejó trazabilidad por estudiante"
-          - "Conecté las evaluaciones a la API de Google Sheets para que la coordinación siguiera notas y métricas del programa"
+          - "Automaticé con Python la calificación de cursos MOOC (MOOC-Grader): menos trabajo manual para los docentes y trazabilidad por estudiante"
+          - "Integré las evaluaciones con la API de Google Sheets para que la coordinación siguiera notas y métricas del programa"
         en:
-          - "Automated MOOC grading in Python (MOOC-Grader), cutting manual work for faculty and keeping a per-student trail"
-          - "Connected assessments to the Google Sheets API so program coordinators could follow grades and metrics"
+          - "Automated MOOC grading in Python (MOOC-Grader), cutting manual work for faculty and keeping a per-student record"
+          - "Integrated assessments with the Google Sheets API so coordinators could track grades and program metrics"
     keywords:
       - "Python"
       - "Jupyter"
@@ -315,18 +319,18 @@ experience:
     highlights:
       ml:
         es:
-          - "Construí en Flask el backend de un chatbot de eventos culturales, que tomaba los eventos de la API de Facebook Graph"
+          - "Construí en Flask el backend de un chatbot de eventos culturales que consumía la API de Facebook Graph"
           - "Normalicé y validé los datos de cada evento para que el bot respondiera con información consistente"
         en:
-          - "Built the Flask backend of a cultural-events chatbot that pulled events from the Facebook Graph API"
-          - "Normalized and validated each event's data so the bot answered with consistent information"
+          - "Built the Flask backend of a cultural-events chatbot that consumed the Facebook Graph API"
+          - "Normalized and validated event data so the bot always answered with consistent information"
       de:
         es:
-          - "Construí en Flask el backend de un chatbot de eventos culturales, que tomaba los eventos de la API de Facebook Graph"
+          - "Construí en Flask el backend de un chatbot de eventos culturales que consumía la API de Facebook Graph"
           - "Normalicé y validé los datos de cada evento para que el bot respondiera con información consistente"
         en:
-          - "Built the Flask backend of a cultural-events chatbot that pulled events from the Facebook Graph API"
-          - "Normalized and validated each event's data so the bot answered with consistent information"
+          - "Built the Flask backend of a cultural-events chatbot that consumed the Facebook Graph API"
+          - "Normalized and validated event data so the bot always answered with consistent information"
     keywords:
       - "Python"
       - "Flask"
@@ -348,14 +352,14 @@ experience:
     highlights:
       ml:
         es:
-          - "Mantuve operativas las salas de cómputo de la Escuela de Matemáticas y di soporte a docentes y estudiantes"
+          - "Administré las salas de cómputo de la Escuela de Matemáticas y di soporte técnico a docentes y estudiantes"
         en:
-          - "Kept the School of Mathematics computer rooms running and supported faculty and students"
+          - "Ran the School of Mathematics computer rooms and provided technical support to faculty and students"
       de:
         es:
-          - "Mantuve operativas las salas de cómputo de la Escuela de Matemáticas y di soporte a docentes y estudiantes"
+          - "Administré las salas de cómputo de la Escuela de Matemáticas y di soporte técnico a docentes y estudiantes"
         en:
-          - "Kept the School of Mathematics computer rooms running and supported faculty and students"
+          - "Ran the School of Mathematics computer rooms and provided technical support to faculty and students"
     keywords:
       - "IT Support"
     showInPdf: false
@@ -367,7 +371,7 @@ education:
   - institution: "Universidad de Antioquia"
     location: "Medellín, Colombia"
     degree:
-      es: "Maestría en Ingeniería (M.Eng.), Deep Learning"
+      es: "Magíster en Ingeniería (M.Eng.), Deep Learning"
       en: "Master of Engineering (M.Eng.), Deep Learning"
     field:
       es: "Deep Learning"
@@ -376,15 +380,17 @@ education:
     endDate: "2022-12"
     highlights:
       es:
-        - "Investigación en deep learning y modelos generativos dirigida por el Prof. Raúl Ramos Pollán, en paralelo a mi trabajo en Frontierx (tesis publicada: ver Publicaciones)"
+        - "Investigación en deep learning, modelos generativos (GANs) y series de tiempo financieras, dirigida por el Prof. Raúl Ramos Pollán"
+        - "Cursada en paralelo a mi trabajo como Data Scientist en Frontierx; tesis publicada en Research in International Business and Finance (2022)"
       en:
-        - "Deep learning and generative-model research supervised by Prof. Raúl Ramos Pollán, alongside my work at Frontierx (published thesis: see Publications)"
+        - "Research in deep learning, generative models (GANs), and financial time series, supervised by Prof. Raúl Ramos Pollán"
+        - "Completed alongside my Data Scientist role at Frontierx; thesis published in Research in International Business and Finance (2022)"
     certificate: "https://1drv.ms/b/c/9240cee7dbe6363d/IQDBY4e_J0-vRJ8_y6Z6Pn0IAQaq-3MCYxmm3PYcXXaL5Eo?e=uNd6Y9"
 
   - institution: "Universidad Industrial de Santander"
     location: "Bucaramanga, Colombia"
     degree:
-      es: "Pregrado en Ingeniería de Sistemas (Ciencias de la Computación)"
+      es: "Ingeniero de Sistemas (pregrado en Ciencias de la Computación)"
       en: "B.Sc. in Systems Engineering (Computer Science)"
     field:
       es: "Ciencias de la Computación"
@@ -393,9 +399,9 @@ education:
     endDate: "2018-09"
     highlights:
       es:
-        - "Proyecto de grado: estratificación socioeconómica urbana estimada con CNNs sobre imágenes satelitales"
+        - "Proyecto de grado: estimé la estratificación socioeconómica urbana a partir de imágenes satelitales con CNNs (visión por computador)"
       en:
-        - "Undergraduate thesis: urban socioeconomic stratification estimated with CNNs on satellite imagery"
+        - "Undergraduate thesis: estimated urban socioeconomic strata from satellite imagery with CNNs (computer vision)"
     certificate: null
 
   - institution: "Universidad Industrial de Santander"
