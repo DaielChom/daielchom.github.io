@@ -86,7 +86,7 @@ export function Experience({ jobs, labels, lang }: ExperienceProps) {
       <div className="experience__head">
         <Title text={t(labels.experience.heading, lang)} id="experience-title" />
         <p data-reveal>
-          {lang === 'es' ? 'Retail, banca, trading y academia.' : 'Retail, banking, trading and academia.'}
+          {lang === 'es' ? 'Retail, banca y trading.' : 'Retail, banking and trading.'}
         </p>
       </div>
       <div className="jobs">

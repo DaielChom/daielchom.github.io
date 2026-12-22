@@ -66,6 +66,8 @@ export interface Experience {
   company: string;
   /** One line of context for readers who don't know the company (PDF only). */
   sector?: LocalizedString;
+  /** Kept as a record only: shown neither on the website nor in the PDFs. */
+  hidden?: boolean;
   location: string;
   title: ProfiledLocalizedString;
   startDate: string;
@@ -262,7 +264,7 @@ export function normalizeResumeData(
       // Full summary comes from resume.yaml (per profile)
       full: raw.summary?.full?.[profile] ?? raw.summary?.full?.ml ?? { es: '', en: '' },
     },
-    experience: (raw.experience || []).map((exp) => ({
+    experience: (raw.experience || []).filter((exp) => !exp.hidden).map((exp) => ({
       company: exp.company,
       location: exp.location,
       title: pickTitleForProfile(exp, profile),

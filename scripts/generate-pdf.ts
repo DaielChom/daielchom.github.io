@@ -266,7 +266,7 @@ function createPdfDocument(
   const headerTitle = titles.titles[profile];
 
   // Filter data by profile and showInPdf
-  const pdfExperience = experience.filter(e => e.showInPdf !== false);
+  const pdfExperience = experience.filter(e => e.showInPdf !== false && !e.hidden);
   const pdfEducation = education.filter(e => !e.hidden);
   
   // Certifications follow the standard in resume.yaml: picked per profile, strongest kind first
@@ -295,7 +295,7 @@ function createPdfDocument(
   const contactRow: { text: string; href?: string }[] = [
     { text: personal.email, href: `mailto:${personal.email}` },
     { text: personal.phone },
-    { text: lang === 'es' ? 'Remoto desde Colombia (UTC-5)' : 'Remote from Colombia (UTC-5)' },
+    { text: lang === 'es' ? 'Remoto o híbrido · Colombia (UTC-5)' : 'Remote or hybrid · Colombia (UTC-5)' },
   ];
   const linkRow: { text: string; href?: string }[] = [
     ...(personal.links.linkedin ? [{ text: shortUrl(personal.links.linkedin), href: personal.links.linkedin }] : []),

@@ -20,7 +20,7 @@ export function Shift({ labels, lang, profile }: ShiftProps) {
     {
       key: 'before',
       era: t(s.beforeTab, lang),
-      title: de ? (es ? 'Datos que alimentan modelos' : 'Data that feeds models') : es ? 'Modelos que predicen' : 'Models that predict',
+      title: de ? (es ? 'Datos que alimentan modelos' : 'Data that feeds models') : es ? 'Modelos para trading y banca' : 'Models for trading and banking',
       body: t(de ? s.beforeBodyDe : s.beforeBody, lang),
       tools: de ? ['Python', 'SQL', 'AWS', 'Cloudera', 'BigQuery'] : ['TensorFlow', 'PyTorch', 'GANs', 'BigQuery', 'AWS'],
       icon: 'model' as const,
@@ -28,7 +28,7 @@ export function Shift({ labels, lang, profile }: ShiftProps) {
     {
       key: 'after',
       era: t(s.afterTab, lang),
-      title: de ? (es ? 'La plataforma del equipo' : 'The team\'s data platform') : es ? 'Modelos en producción' : 'Models in production',
+      title: de ? (es ? 'La plataforma del equipo' : 'The team\'s data platform') : es ? 'Datos y ML en producción' : 'Data and ML in production',
       body: t(de ? s.afterBodyDe : s.afterBody, lang),
       tools: de ? ['Databricks', 'Delta Lake', 'Terraform', 'Redis', 'GitHub Actions'] : ['Databricks', 'MLflow', 'PySpark', 'Terraform', 'Claude Code'],
       icon: 'agent' as const,
