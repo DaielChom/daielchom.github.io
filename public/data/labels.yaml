@@ -20,8 +20,8 @@ hero:
 intro:
   title: { es: "En pocas palabras", en: "In short" }
   statement:
-    es: "Ocho años convirtiendo datos en productos. Hoy, en Farmatodo, construyo los datos y modelos con los que marketing llega a más de 5 millones de clientes, e impulso el uso de agentes de IA en el equipo, siempre bajo revisión humana."
-    en: "Eight years turning data into products. Today, at Farmatodo, I build the data and models marketing uses to reach 5M+ customers, and I drive the team's use of AI agents, always under human review."
+    es: "Ocho años convirtiendo datos en productos. Hoy, en Farmatodo, construyo los datos, modelos y audiencias de marketing para unos 6 millones de clientes, e impulso el uso de agentes de IA en el equipo, siempre bajo revisión humana."
+    en: "Eight years turning data into products. Today, at Farmatodo, I build marketing's data, models and audiences for about 6M customers, and I drive the team's use of AI agents, always under human review."
   photoAlt: { es: "Daniel Carvajal Patiño", en: "Daniel Carvajal Patiño" }
   more: { es: "Ver lo que hago", en: "See what I do" }
 
@@ -53,7 +53,7 @@ shift:
     en: "I built predictive models and moved the data that feeds them: commodity prices, synthetic series with GANs (published in RIBAF) and a bank's data warehouse."
   beforeBodyDe:
     es: "Movía los datos que alimentan modelos y negocio: los pipelines de datos de mercado de una mesa de trading y el data warehouse corporativo de un banco, con jobs batch en SQL y Python."
-    en: "I moved the data that feeds models and the business: the market-data pipelines of a trading desk and a bank's enterprise data warehouse, with SQL and Python batch jobs."
+    en: "I built the data pipelines behind models and business reporting: the market-data pipelines of a trading desk and a bank's enterprise data warehouse, with SQL and Python batch jobs."
   afterBodyDe:
     es: "Hoy construyo la plataforma sobre la que trabaja el equipo: el lakehouse en Databricks, el serving a Postgres y Redis y el CI/CD de siete repositorios, con la infraestructura en Terraform y controles que frenan lo que no está listo para producción."
     en: "Today I build the platform the team works on: the Databricks lakehouse, serving to Postgres and Redis, and CI/CD for seven repositories, with infrastructure in Terraform and checks that stop what isn't ready for production."
