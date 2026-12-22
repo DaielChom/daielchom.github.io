@@ -48,7 +48,7 @@ function AppContent({ profile }: { profile: Profile }) {
       <main>
         <Hero data={data} labels={labels} lang={lang} />
         <Experience jobs={data.experience} labels={labels} lang={lang} />
-        <Intro data={data} labels={labels} lang={lang} />
+        <Intro data={data} labels={labels} lang={lang} profile={profile} />
         <Capabilities items={data.capabilities} skills={data.skills.categories} labels={labels} lang={lang} />
         <Shift labels={labels} lang={lang} profile={profile} />
         <Projects projects={data.projects} labels={labels} lang={lang} />

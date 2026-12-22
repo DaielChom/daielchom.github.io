@@ -44,7 +44,7 @@ const MAX_SKILL_CATEGORIES = 5;
 
 // ATS parsers read numeric dates more reliably than Spanish month abbreviations ("abr", "sept").
 function pdfDate(value: string | null, lang: Language): string {
-  if (lang !== 'es') return formatDate(value, lang);
+  if (lang !== 'es') return value ? formatDate(value, lang) : 'Present';
   if (!value) return 'Actual';
   const [year, month] = value.split('-');
   return month ? `${month}/${year}` : year;
@@ -360,13 +360,25 @@ function createPdfDocument(
         View,
         { style: styles.section },
         React.createElement(Text, { style: styles.sectionTitle }, labels.experience),
-        ...pdfExperience.map((job, index) =>
-          React.createElement(
+        ...pdfExperience.map((job, index) => {
+          const bullets = jobHighlightsForProfile(job.highlights, profile, lang).map((highlight, i) =>
+            React.createElement(
+              View,
+              { key: i, style: styles.bulletItem, wrap: false },
+              React.createElement(Text, { style: styles.bullet }, '•'),
+              React.createElement(Text, { style: styles.bulletText }, highlight)
+            )
+          );
+          // The header travels with the first bullet, so a job title never sits alone at the foot of a page.
+          return React.createElement(
             View,
             { key: index, style: styles.itemContainer },
             React.createElement(
               View,
-              { style: styles.itemHeader, minPresenceAhead: 80, wrap: false },
+              { wrap: false },
+            React.createElement(
+              View,
+              { style: styles.itemHeader },
               React.createElement(
                 View,
                 null,
@@ -391,20 +403,11 @@ function createPdfDocument(
                 )
               )
             ),
-            React.createElement(
-              View,
-              { style: styles.bulletList },
-              ...jobHighlightsForProfile(job.highlights, profile, lang).map((highlight, i) =>
-                React.createElement(
-                  View,
-                  { key: i, style: styles.bulletItem, wrap: false },
-                  React.createElement(Text, { style: styles.bullet }, '•'),
-                  React.createElement(Text, { style: styles.bulletText }, highlight)
-                )
-              )
-            )
-          )
-        )
+              React.createElement(View, { style: styles.bulletList }, bullets[0])
+            ),
+            React.createElement(View, { style: styles.bulletList }, ...bullets.slice(1))
+          );
+        })
       ),
       // Education
       React.createElement(

@@ -304,7 +304,7 @@ type Copy<K extends string> = Record<K, LocalizedString>;
 export interface Labels {
   nav: Copy<'experience' | 'capabilities' | 'about' | 'contact' | 'skip'>;
   hero: Copy<'viewAs' | 'download' | 'switchLanguage' | 'switchLanguageName'>;
-  intro: Copy<'title' | 'statement' | 'photoAlt' | 'more'>;
+  intro: Copy<'title' | 'statement' | 'statementDe' | 'photoAlt' | 'more'>;
   experience: Copy<'title' | 'heading' | 'details' | 'more' | 'moreOne' | 'less' | 'tools'>;
   capabilities: Copy<'title' | 'note'>;
   projects: Copy<'title' | 'note' | 'code'>;

@@ -20,7 +20,7 @@ export function parseMonth(value: string): { year: number; month: number | null 
 }
 
 export function formatDate(value: string | null, lang: Language): string {
-  if (!value) return lang === 'es' ? 'Actual' : 'Present';
+  if (!value) return lang === 'es' ? 'actual' : 'present';
   const { year, month } = parseMonth(value);
   if (month === null) return String(year);
   return new Date(year, month - 1, 1).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
@@ -36,7 +36,7 @@ export function formatRange(start: string, end: string | null, lang: Language): 
 /** "2018–2022", or "2023–actual" for an open range. */
 export function yearRange(start: string, end: string | null, lang: Language): string {
   const from = parseMonth(start).year;
-  if (!end) return `${from}–${lang === 'es' ? 'actual' : 'now'}`;
+  if (!end) return `${from}–${lang === 'es' ? 'actual' : 'present'}`;
   const to = parseMonth(end).year;
   return from === to ? String(from) : `${from}–${to}`;
 }
