@@ -73,7 +73,8 @@ export interface Experience {
   startDate: string;
   endDate: string | null;
   highlights: ProfiledHighlights;
-  keywords: string[];
+  /** One list for both profiles, or one per profile. */
+  keywords: string[] | Partial<Record<Profile, string[]>>;
   showInPdf?: boolean;
 }
 
@@ -273,7 +274,7 @@ export function normalizeResumeData(
       startDate: exp.startDate,
       endDate: exp.endDate,
       highlights: pickHighlightsForProfile(exp, profile),
-      keywords: exp.keywords || [],
+      keywords: Array.isArray(exp.keywords) ? exp.keywords : exp.keywords?.[profile] ?? [],
       showInPdf: exp.showInPdf,
     })),
     projects: (raw.projects || []).filter((p) => !p.profiles || p.profiles.includes(profile)),

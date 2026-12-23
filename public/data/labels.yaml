@@ -52,11 +52,11 @@ shift:
   beforeTab: { es: "2018–2023", en: "2018–2023" }
   afterTab: { es: "Hoy", en: "Today" }
   beforeBody:
-    es: "Entrené modelos de predicción con precios de commodities y series sintéticas con GANs (publicadas en RIBAF), y después amplié el data warehouse corporativo de un banco."
-    en: "I trained predictive models on commodity prices and synthetic series with GANs (published in RIBAF), then extended a bank's enterprise data warehouse."
+    es: "Entrené modelos de predicción con precios de commodities y generé series sintéticas con GANs (investigación publicada en RIBAF), y después amplié el data warehouse corporativo de un banco."
+    en: "I trained predictive models on commodity prices and generated synthetic series with GANs (research published in RIBAF), then extended a bank's enterprise data warehouse."
   beforeBodyDe:
-    es: "Construí los pipelines de datos detrás de modelos y reportes de negocio: los pipelines de datos de mercado de una mesa de trading y el data warehouse corporativo de un banco, con jobs batch en SQL y Python."
-    en: "I built the data pipelines behind models and business reporting: the market-data pipelines of a trading desk and a bank's enterprise data warehouse, with SQL and Python batch jobs."
+    es: "Construí los flujos de datos detrás de modelos y reportes de negocio: los pipelines de datos de mercado de una mesa de trading y el data warehouse corporativo de un banco, con jobs batch en SQL y Python."
+    en: "I built the data flows behind models and business reporting: the market-data pipelines of a trading desk and a bank's enterprise data warehouse, with SQL and Python batch jobs."
   afterBodyDe:
     es: "Hoy mi foco es que esa plataforma sea confiable: CI/CD con controles de gobierno que frenan todo job sin alertas, cargas atómicas con verificación de conteos hacia Postgres y Redis, y toda la infraestructura en Terraform."
     en: "Today my focus is a platform the team can trust: CI/CD with governance checks that stop any job without alerts, atomic loads with count checks into Postgres and Redis, and all infrastructure in Terraform."
