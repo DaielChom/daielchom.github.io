@@ -15,7 +15,7 @@ export function Intro({ data, labels, lang, profile }: IntroProps) {
   const years = yearsOfExperience(data.experience);
   const facts = [
     { value: `${years}+`, label: profile === 'de' ? (es ? 'años en datos' : 'years in data') : es ? 'años en datos e IA' : 'years in data and AI' },
-    { value: '2', label: es ? 'países donde corre lo que construyo' : 'countries in production' },
+    { value: '370+', label: es ? 'tiendas en dos países' : 'stores in two countries' },
   ];
 
   return (
@@ -39,9 +39,6 @@ export function Intro({ data, labels, lang, profile }: IntroProps) {
           <Title text={t(labels.intro.title, lang)} id="intro-title" />
           <p className="intro__lead" data-reveal>
             {t(profile === 'de' ? labels.intro.statementDe : labels.intro.statement, lang)}
-          </p>
-          <p className="intro__body" data-reveal>
-            {t(data.summary.short, lang)}
           </p>
           <dl className="intro__facts" data-reveal>
             {facts.map((f) => (
