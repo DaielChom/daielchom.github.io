@@ -20,11 +20,11 @@ hero:
 intro:
   title: { es: "En pocas palabras", en: "In short" }
   statement:
-    es: "Ocho años convirtiendo datos en productos. Hoy, en Farmatodo, construyo los datos, modelos y audiencias de marketing para unos 6 millones de clientes, e impulso el uso de agentes de IA en el equipo, siempre bajo revisión humana."
-    en: "Eight years turning data into products. Today, at Farmatodo, I build the data, models and audiences behind marketing for about 6M customers, and I drive the team's use of AI agents, always under human review."
+    es: "Más de ocho años convirtiendo datos en productos. Hoy, en Farmatodo, construyo los datos, modelos y audiencias de marketing para unos 6 millones de clientes, e impulso el uso de agentes de IA en el equipo, siempre bajo revisión humana."
+    en: "More than eight years turning data into products. Today, at Farmatodo, I build the data, models and audiences behind marketing for about 6M customers, and I drive the team's use of AI agents, always under human review."
   statementDe:
-    es: "Ocho años convirtiendo datos en productos. Hoy, en Farmatodo, construyo la plataforma de datos sobre la que trabaja el equipo: el lakehouse en Databricks, el serving a Postgres y Redis y el CI/CD compartido, con la infraestructura en Terraform."
-    en: "Eight years turning data into products. Today, at Farmatodo, I build the data platform the team works on: the Databricks lakehouse, serving to Postgres and Redis, and the shared CI/CD, with infrastructure in Terraform."
+    es: "Más de ocho años convirtiendo datos en productos. Hoy, en Farmatodo, construyo la plataforma de datos sobre la que trabaja el equipo: el lakehouse en Databricks, el serving a Postgres y Redis y el CI/CD compartido, con la infraestructura en Terraform."
+    en: "More than eight years turning data into products. Today, at Farmatodo, I build the data platform the team works on: the Databricks lakehouse, serving to Postgres and Redis, and the shared CI/CD, with infrastructure in Terraform."
   photoAlt: { es: "Daniel Carvajal Patiño", en: "Daniel Carvajal Patiño" }
   more: { es: "Ver lo que hago", en: "See what I do" }
 

@@ -18,11 +18,9 @@ export function sortCertifications(list: Certification[]): Certification[] {
   );
 }
 
-/** What the web shows for a profile: not hidden, and listed for it (no profiles = every profile). */
+/** What the web shows for a profile: the same picks as its PDF, so both tell the same story. */
 export function webCertifications(list: Certification[], profile: Profile): Certification[] {
-  return sortCertifications(
-    list.filter((c) => !c.hidden && (!c.profiles || c.profiles.includes(profile)))
-  );
+  return pdfCertifications(list, profile);
 }
 
 /** What a profile's PDF shows: only the ones picked for it, at most four. */
