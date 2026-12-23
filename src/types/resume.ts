@@ -321,6 +321,6 @@ export interface Labels {
     | 'records'
     | 'remote'
   >;
-  contact: Copy<'title' | 'sentence' | 'question' | 'write' | 'badge'>;
+  contact: Copy<'title' | 'sentence' | 'sentenceDe' | 'question' | 'write' | 'badge'>;
   footer: Copy<'navigation' | 'social' | 'cv' | 'updated' | 'top'>;
 }

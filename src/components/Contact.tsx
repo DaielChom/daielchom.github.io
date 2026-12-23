@@ -1,4 +1,4 @@
-import type { Labels, Language, Personal } from '@/types/resume';
+import type { Labels, Language, Personal, Profile } from '@/types/resume';
 import { t } from '@/lib/format';
 import { Icon, type IconName } from './ui';
 
@@ -12,10 +12,11 @@ interface ContactProps {
   personal: Personal;
   labels: Labels;
   lang: Language;
+  profile: Profile;
 }
 
 /** The closing call: an orange rounded panel, the question large, the ways to reach me as buttons. */
-export function Contact({ personal, labels, lang }: ContactProps) {
+export function Contact({ personal, labels, lang, profile }: ContactProps) {
   return (
     <section className="contact" id="contacto" aria-labelledby="contact-title">
       <div className="contact__panel">
@@ -24,7 +25,7 @@ export function Contact({ personal, labels, lang }: ContactProps) {
             {t(labels.contact.question, lang)}
           </h2>
           <p className="contact__sentence" data-reveal>
-            {t(labels.contact.sentence, lang)}
+            {t(profile === 'de' ? labels.contact.sentenceDe : labels.contact.sentence, lang)}
           </p>
           <a className="contact__mail" href={`mailto:${personal.email}`} data-reveal>
             {personal.email}

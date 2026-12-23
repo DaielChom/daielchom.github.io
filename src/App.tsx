@@ -53,7 +53,7 @@ function AppContent({ profile }: { profile: Profile }) {
         <Shift labels={labels} lang={lang} profile={profile} />
         <Projects projects={data.projects} labels={labels} lang={lang} />
         <About data={data} labels={labels} lang={lang} />
-        <Contact personal={data.personal} labels={labels} lang={lang} />
+        <Contact personal={data.personal} labels={labels} lang={lang} profile={profile} />
       </main>
       <Footer data={data} labels={labels} lang={lang} />
     </>
