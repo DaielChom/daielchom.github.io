@@ -20,7 +20,7 @@ export function sortCertifications(list: Certification[]): Certification[] {
 
 /** What the web shows for a profile: the same picks as its PDF, so both tell the same story. */
 export function webCertifications(list: Certification[], profile: Profile): Certification[] {
-  return pdfCertifications(list, profile);
+  return [...pdfCertifications(list, profile)].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 }
 
 /** What a profile's PDF shows: only the ones picked for it, at most four. */

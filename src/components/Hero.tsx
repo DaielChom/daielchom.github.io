@@ -70,7 +70,7 @@ export function Hero({ data, labels, lang }: HeroProps) {
   // The proof: an icon, a short bold line and a muted line under it.
   // A profile that lists no publication drops that line rather than showing "0 papers".
   const proof: { icon: IconName; value: string; label: string }[] = [
-    { icon: 'briefcase', value: es ? `${years}+ años` : `${years}+ years`, label: es ? 'en datos e IA' : 'in data and AI' },
+    { icon: 'briefcase', value: es ? `${years}+ años` : `${years}+ years`, label: profile === 'de' ? (es ? 'en datos' : 'in data') : es ? 'en datos e IA' : 'in data and AI' },
     ...(publications > 0
       ? [
           {
