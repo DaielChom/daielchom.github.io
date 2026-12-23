@@ -20,7 +20,7 @@ export function parseMonth(value: string): { year: number; month: number | null 
 }
 
 export function formatDate(value: string | null, lang: Language): string {
-  if (!value) return lang === 'es' ? 'Presente' : 'Present';
+  if (!value) return lang === 'es' ? 'actual' : 'present';
   const { year, month } = parseMonth(value);
   if (month === null) return String(year);
   return new Date(year, month - 1, 1).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
@@ -33,10 +33,10 @@ export function formatRange(start: string, end: string | null, lang: Language): 
   return `${formatDate(start, lang)} – ${formatDate(end, lang)}`;
 }
 
-/** "2018–2022", or "2023–hoy" for an open range. */
+/** "2018–2022", or "2023–actual" for an open range. */
 export function yearRange(start: string, end: string | null, lang: Language): string {
   const from = parseMonth(start).year;
-  if (!end) return `${from}–${lang === 'es' ? 'hoy' : 'now'}`;
+  if (!end) return `${from}–${lang === 'es' ? 'actual' : 'present'}`;
   const to = parseMonth(end).year;
   return from === to ? String(from) : `${from}–${to}`;
 }
@@ -49,7 +49,8 @@ export function monthsBetween(start: string, end: string | null, today = new Dat
 }
 
 export function formatDuration(start: string, end: string | null, lang: Language): string {
-  const months = Math.max(1, monthsBetween(start, end));
+  // Cuenta el mes de inicio y el de fin, igual que LinkedIn (may 2022 – abr 2023 = 1 año).
+  const months = Math.max(1, monthsBetween(start, end) + 1);
   const years = Math.floor(months / 12);
   const rest = months % 12;
   const y = lang === 'es' ? (years === 1 ? 'año' : 'años') : years === 1 ? 'yr' : 'yrs';
@@ -68,7 +69,7 @@ export function yearsOfExperience(jobs: { startDate: string; showInPdf?: boolean
   return first ? Math.floor(monthsBetween(first, null) / 12) : 0;
 }
 
-/** "Ultracom (Cliente: Bancolombia)" is stored in Spanish; English reads "(client: Bancolombia)". */
+/** "Ultracom (cliente: Bancolombia)" is stored in Spanish; English reads "(client: Bancolombia)". */
 export function companyName(company: string, lang: Language): string {
-  return lang === 'en' ? company.replace('(Cliente: ', '(client: ') : company;
+  return lang === 'en' ? company.replace('(cliente: ', '(client: ') : company;
 }

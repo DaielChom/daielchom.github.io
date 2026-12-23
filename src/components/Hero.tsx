@@ -61,8 +61,8 @@ export function Hero({ data, labels, lang }: HeroProps) {
       data.experience
         .filter((j) => j.showInPdf !== false && !j.company.startsWith('Universidad'))
         .map((j) => {
-          const client = j.company.match(/^(.+?) \(Cliente: (.+)\)$/);
-          return client ? `${client[2]} (${es ? 'vía' : 'via'} ${client[1]})` : j.company;
+          const client = j.company.match(/^(.+?) \(cliente: (.+)\)$/);
+          return client ? `${client[1]} (${es ? 'cliente' : 'client'}: ${client[2]})` : j.company;
         })
     ),
   ];
@@ -70,7 +70,7 @@ export function Hero({ data, labels, lang }: HeroProps) {
   // The proof: an icon, a short bold line and a muted line under it.
   // A profile that lists no publication drops that line rather than showing "0 papers".
   const proof: { icon: IconName; value: string; label: string }[] = [
-    { icon: 'briefcase', value: es ? `${years}+ años` : `${years}+ years`, label: es ? 'en datos e IA' : 'in data and AI' },
+    { icon: 'briefcase', value: es ? `${years}+ años` : `${years}+ years`, label: profile === 'de' ? (es ? 'en datos' : 'in data') : es ? 'en datos e IA' : 'in data and AI' },
     ...(publications > 0
       ? [
           {
@@ -89,8 +89,8 @@ export function Hero({ data, labels, lang }: HeroProps) {
         <div className="hero__text">
           <p className="hero__status">
             <span className="hero__dot" aria-hidden="true" />
-            {data.personal.name} · Senior ·{' '}
-            {es ? 'disponible en remoto' : 'open to remote work'}
+            {data.personal.name} ·{' '}
+            {es ? 'remoto o híbrido' : 'remote (Americas)'}
           </p>
           <h1 className="hero__title">
             <RoleTitle text={HERO_ROLES[profile][lang]} />

@@ -48,7 +48,7 @@ export function Capabilities({ items, skills, labels, lang }: CapabilitiesProps)
           <div className="toolbox__group" key={group.name.en} data-reveal>
             <h3>{t(group.name, lang)}</h3>
             <ul>
-              {group.items.map((tool) => (
+              {(lang === 'es' && group.itemsEs ? group.itemsEs : group.items).map((tool) => (
                 <li key={tool}>{tool}</li>
               ))}
             </ul>

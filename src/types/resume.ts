@@ -55,21 +55,26 @@ export interface Personal {
   links: PersonalLinks;
 }
 
-// Summary with short (per profile) and full (shared)
+// Summary with short and full, both per profile
 export interface SummaryRaw {
   short: ProfiledLocalizedString;
-  full: LocalizedString;
+  full: ProfiledLocalizedString;
 }
 
 // Experience con perfiles
 export interface Experience {
   company: string;
+  /** One line of context for readers who don't know the company (PDF only). */
+  sector?: LocalizedString;
+  /** Kept as a record only: shown neither on the website nor in the PDFs. */
+  hidden?: boolean;
   location: string;
   title: ProfiledLocalizedString;
   startDate: string;
   endDate: string | null;
   highlights: ProfiledHighlights;
-  keywords: string[];
+  /** One list for both profiles, or one per profile. */
+  keywords: string[] | Partial<Record<Profile, string[]>>;
   showInPdf?: boolean;
 }
 
@@ -117,6 +122,8 @@ export interface LanguageSkill {
 export interface SkillCategory {
   name: LocalizedString;
   items: string[];
+  /** Versión en español de los ítems; si falta, se usan los de items. */
+  itemsEs?: string[];
   priority?: number;
   profiles?: Profile[];
   showInPdf?: boolean;
@@ -257,17 +264,17 @@ export function normalizeResumeData(
     summary: {
       // Short summary comes from resume.yaml (per profile)
       short: shortSummary,
-      // Full summary comes from resume.yaml (same for all profiles)
-      full: raw.summary?.full || { es: '', en: '' },
+      // Full summary comes from resume.yaml (per profile)
+      full: raw.summary?.full?.[profile] ?? raw.summary?.full?.ml ?? { es: '', en: '' },
     },
-    experience: (raw.experience || []).map((exp) => ({
+    experience: (raw.experience || []).filter((exp) => !exp.hidden).map((exp) => ({
       company: exp.company,
       location: exp.location,
       title: pickTitleForProfile(exp, profile),
       startDate: exp.startDate,
       endDate: exp.endDate,
       highlights: pickHighlightsForProfile(exp, profile),
-      keywords: exp.keywords || [],
+      keywords: Array.isArray(exp.keywords) ? exp.keywords : exp.keywords?.[profile] ?? [],
       showInPdf: exp.showInPdf,
     })),
     projects: (raw.projects || []).filter((p) => !p.profiles || p.profiles.includes(profile)),
@@ -298,11 +305,11 @@ type Copy<K extends string> = Record<K, LocalizedString>;
 export interface Labels {
   nav: Copy<'experience' | 'capabilities' | 'about' | 'contact' | 'skip'>;
   hero: Copy<'viewAs' | 'download' | 'switchLanguage' | 'switchLanguageName'>;
-  intro: Copy<'title' | 'statement' | 'photoAlt' | 'more'>;
+  intro: Copy<'title' | 'statement' | 'statementDe' | 'photoAlt' | 'more'>;
   experience: Copy<'title' | 'heading' | 'details' | 'more' | 'moreOne' | 'less' | 'tools'>;
   capabilities: Copy<'title' | 'note'>;
   projects: Copy<'title' | 'note' | 'code'>;
-  shift: Copy<'title' | 'beforeTab' | 'afterTab' | 'beforeBody' | 'afterBody' | 'beforeAlt' | 'afterAlt'>;
+  shift: Copy<'title' | 'titleDe' | 'beforeTab' | 'afterTab' | 'beforeBody' | 'afterBody' | 'beforeBodyDe' | 'afterBodyDe' | 'beforeAlt' | 'afterAlt'>;
   about: Copy<
     | 'title'
     | 'base'
@@ -315,6 +322,6 @@ export interface Labels {
     | 'records'
     | 'remote'
   >;
-  contact: Copy<'title' | 'sentence' | 'question' | 'write' | 'badge'>;
+  contact: Copy<'title' | 'sentence' | 'sentenceDe' | 'question' | 'write' | 'badge'>;
   footer: Copy<'navigation' | 'social' | 'cv' | 'updated' | 'top'>;
 }

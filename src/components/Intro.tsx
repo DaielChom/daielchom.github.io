@@ -1,4 +1,4 @@
-import type { Labels, Language, ResumeData } from '@/types/resume';
+import type { Labels, Language, Profile, ResumeData } from '@/types/resume';
 import { t, yearsOfExperience } from '@/lib/format';
 import { Icon, Title } from './ui';
 
@@ -6,15 +6,16 @@ interface IntroProps {
   data: ResumeData;
   labels: Labels;
   lang: Language;
+  profile: Profile;
 }
 
 /** "In short": the portrait framed on a pale panel, three tool bubbles around it, the case on the right. */
-export function Intro({ data, labels, lang }: IntroProps) {
+export function Intro({ data, labels, lang, profile }: IntroProps) {
   const es = lang === 'es';
   const years = yearsOfExperience(data.experience);
   const facts = [
-    { value: `${years}+`, label: es ? 'años en datos e IA' : 'years in data and AI' },
-    { value: '2', label: es ? 'países donde corre lo que construyo' : 'countries running what I build' },
+    { value: `${years}+`, label: profile === 'de' ? (es ? 'años en datos' : 'years in data') : es ? 'años en datos e IA' : 'years in data and AI' },
+    { value: '370+', label: es ? 'tiendas en dos países' : 'stores in two countries' },
   ];
 
   return (
@@ -37,10 +38,7 @@ export function Intro({ data, labels, lang }: IntroProps) {
         <div className="intro__text">
           <Title text={t(labels.intro.title, lang)} id="intro-title" />
           <p className="intro__lead" data-reveal>
-            {t(labels.intro.statement, lang)}
-          </p>
-          <p className="intro__body" data-reveal>
-            {t(data.summary.short, lang)}
+            {t(profile === 'de' ? labels.intro.statementDe : labels.intro.statement, lang)}
           </p>
           <dl className="intro__facts" data-reveal>
             {facts.map((f) => (

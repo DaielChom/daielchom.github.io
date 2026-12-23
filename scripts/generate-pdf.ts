@@ -42,6 +42,14 @@ type ProfiledHighlights = ResumeDataRaw['experience'][number]['highlights'];
 /** The PDF keeps to one dense page; these caps decide what fits. */
 const MAX_SKILL_CATEGORIES = 5;
 
+// ATS parsers read numeric dates more reliably than Spanish month abbreviations ("abr", "sept").
+function pdfDate(value: string | null, lang: Language): string {
+  if (lang !== 'es') return value ? formatDate(value, lang) : 'Present';
+  if (!value) return 'Actual';
+  const [year, month] = value.split('-');
+  return month ? `${month}/${year}` : year;
+}
+
 function summaryShortForProfile(
   short: ResumeDataRaw['summary']['short'],
   profile: Profile
@@ -187,43 +195,15 @@ const styles = StyleSheet.create({
     lineHeight: 1.4,
     color: TEXT,
   },
-  skillCategory: {
-    marginBottom: 5,
-  },
   skillCategoryTitle: {
     fontFamily: BOLD,
-    fontSize: 9,
     color: INK,
-    marginBottom: 1,
   },
-  skillItem: {
+  skillLine: {
     fontSize: 9,
     lineHeight: 1.35,
     color: TEXT,
-  },
-  twoColumn: {
-    flexDirection: 'row',
-  },
-  column: {
-    flex: 1,
-    paddingRight: 12,
-  },
-  columnRight: {
-    flex: 1,
-    paddingLeft: 12,
-  },
-  languageRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 3,
-  },
-  languageName: {
-    fontSize: 9.5,
-    color: INK,
-  },
-  languageLevel: {
-    fontSize: 9,
-    color: MUTED,
+    marginBottom: 2,
   },
   publicationItem: {
     marginBottom: 6,
@@ -266,11 +246,11 @@ function createPdfDocument(
   const headerTitle = titles.titles[profile];
 
   // Filter data by profile and showInPdf
-  const pdfExperience = experience.filter(e => e.showInPdf !== false);
+  const pdfExperience = experience.filter(e => e.showInPdf !== false && !e.hidden);
   const pdfEducation = education.filter(e => !e.hidden);
   
   // Certifications follow the standard in resume.yaml: picked per profile, strongest kind first
-  const pdfCerts = pdfCertifications(certifications, profile);
+  const pdfCerts = [...pdfCertifications(certifications, profile)].sort((x, y) => (y.date || '').localeCompare(x.date || ''));
 
   // Filter skills by profile and showInPdf
   const pdfSkills = skills.categories
@@ -290,11 +270,14 @@ function createPdfDocument(
 
   const pdfProjects = (projects || []).filter((p) => !p.profiles || p.profiles.includes(profile));
 
-  // No city: the CV says how the work happens (remote), not where the person lives.
-  const contactParts: { text: string; href?: string }[] = [
+  // No city: the country and time zone are what remote filters ask for.
+  // Two rows (contact, then links) so a separator never ends a line on its own.
+  const contactRow: { text: string; href?: string }[] = [
     { text: personal.email, href: `mailto:${personal.email}` },
     { text: personal.phone },
-    { text: lang === 'es' ? 'Remoto' : 'Remote' },
+    { text: lang === 'es' ? 'Remoto o híbrido · Colombia (UTC-5)' : 'Remote (Americas) · Colombia (UTC-5)' },
+  ];
+  const linkRow: { text: string; href?: string }[] = [
     ...(personal.links.linkedin ? [{ text: shortUrl(personal.links.linkedin), href: personal.links.linkedin }] : []),
     ...(personal.links.github ? [{ text: shortUrl(personal.links.github), href: personal.links.github }] : []),
     { text: shortUrl(urlFor(profile, lang)), href: urlFor(profile, lang) },
@@ -306,14 +289,25 @@ function createPdfDocument(
     education: lang === 'es' ? 'Educación' : 'Education',
     skills: lang === 'es' ? 'Habilidades técnicas' : 'Technical skills',
     languages: lang === 'es' ? 'Idiomas' : 'Languages',
-    certifications: lang === 'es' ? 'Certificaciones y cursos' : 'Certifications and courses',
+    // "Certifications" only once there is a proctored vendor certification; until then they are courses.
+    certifications: pdfCerts.some((c) => c.kind === 'certification')
+      ? (lang === 'es' ? 'Certificaciones y cursos' : 'Certifications and courses')
+      : (lang === 'es' ? 'Cursos' : 'Courses'),
     publications: lang === 'es' ? 'Publicaciones' : 'Publications',
     projects: lang === 'es' ? 'Proyectos personales' : 'Personal projects',
   };
 
   return React.createElement(
     Document,
-    null,
+    {
+      title: `${personal.name} · ${t(headerTitle, lang)}`,
+      author: personal.name,
+      subject: lang === 'es' ? 'Hoja de vida' : 'Resume',
+      keywords: pdfSkills.flatMap((c) => c.items).join(', '),
+      creator: personal.name,
+      producer: personal.name,
+      language: lang,
+    },
     React.createElement(
       Page,
       { size: 'A4', style: styles.page },
@@ -323,15 +317,17 @@ function createPdfDocument(
         { style: styles.header },
         React.createElement(Text, { style: styles.name }, personal.name),
         React.createElement(Text, { style: styles.title }, t(headerTitle, lang)),
-        React.createElement(
-          View,
-          { style: styles.contactRow },
-          ...contactParts.flatMap((part, i) => [
-            i > 0 ? React.createElement(Text, { key: `sep-${i}`, style: styles.contactSep }, '·') : null,
-            part.href
-              ? React.createElement(Link, { key: part.text, src: part.href, style: styles.link }, part.text)
-              : React.createElement(Text, { key: part.text, style: styles.contactItem }, part.text),
-          ])
+        ...[contactRow, linkRow].map((row, r) =>
+          React.createElement(
+            View,
+            { key: `row-${r}`, style: styles.contactRow },
+            ...row.flatMap((part, i) => [
+              i > 0 ? React.createElement(Text, { key: `sep-${i}`, style: styles.contactSep }, '·') : null,
+              part.href
+                ? React.createElement(Link, { key: part.text, src: part.href, style: styles.link }, part.text)
+                : React.createElement(Text, { key: part.text, style: styles.contactItem }, part.text),
+            ])
+          )
         )
       ),
       // Summary (short version for this profile)
@@ -345,18 +341,44 @@ function createPdfDocument(
           t(summaryShortForProfile(summary.short, profile), lang)
         )
       ),
+      // Skills, single column right after the summary so ATS and recruiters see keywords first
+      React.createElement(
+        View,
+        { style: styles.section },
+        React.createElement(Text, { style: styles.sectionTitle }, labels.skills),
+        ...pdfSkills.slice(0, MAX_SKILL_CATEGORIES).map((category, index) =>
+          React.createElement(
+            Text,
+            { key: index, style: styles.skillLine },
+            React.createElement(Text, { style: styles.skillCategoryTitle }, `${t(category.name, lang)}: `),
+            (lang === 'es' && category.itemsEs ? category.itemsEs : category.items).join(', ')
+          )
+        )
+      ),
       // Experience
       React.createElement(
         View,
         { style: styles.section },
         React.createElement(Text, { style: styles.sectionTitle }, labels.experience),
-        ...pdfExperience.map((job, index) =>
-          React.createElement(
+        ...pdfExperience.map((job, index) => {
+          const bullets = jobHighlightsForProfile(job.highlights, profile, lang).map((highlight, i) =>
+            React.createElement(
+              View,
+              { key: i, style: styles.bulletItem, wrap: false },
+              React.createElement(Text, { style: styles.bullet }, '•'),
+              React.createElement(Text, { style: styles.bulletText }, highlight)
+            )
+          );
+          // The header travels with the first bullet, so a job title never sits alone at the foot of a page.
+          return React.createElement(
             View,
             { key: index, style: styles.itemContainer },
             React.createElement(
               View,
-              { style: styles.itemHeader, minPresenceAhead: 48 },
+              { wrap: false },
+            React.createElement(
+              View,
+              { style: styles.itemHeader },
               React.createElement(
                 View,
                 null,
@@ -365,7 +387,11 @@ function createPdfDocument(
                   { style: styles.itemTitle },
                   t(job.title[profile], lang)
                 ),
-                React.createElement(Text, { style: styles.itemSubtitle }, companyName(job.company, lang))
+                React.createElement(
+                  Text,
+                  { style: styles.itemSubtitle },
+                  job.sector ? `${companyName(job.company, lang)} · ${t(job.sector, lang)}` : companyName(job.company, lang)
+                )
               ),
               React.createElement(
                 View,
@@ -373,34 +399,26 @@ function createPdfDocument(
                 React.createElement(
                   Text,
                   { style: styles.itemDate },
-                  `${formatDate(job.startDate, lang)} – ${formatDate(job.endDate, lang)}`
+                  `${pdfDate(job.startDate, lang)} – ${pdfDate(job.endDate, lang)}`
                 )
               )
             ),
-            React.createElement(
-              View,
-              { style: styles.bulletList },
-              ...jobHighlightsForProfile(job.highlights, profile, lang).map((highlight, i) =>
-                React.createElement(
-                  View,
-                  { key: i, style: styles.bulletItem, wrap: false },
-                  React.createElement(Text, { style: styles.bullet }, '•'),
-                  React.createElement(Text, { style: styles.bulletText }, highlight)
-                )
-              )
-            )
-          )
-        )
+              React.createElement(View, { style: styles.bulletList }, bullets[0])
+            ),
+            React.createElement(View, { style: styles.bulletList }, ...bullets.slice(1))
+          );
+        })
       ),
       // Education
       React.createElement(
         View,
         { style: styles.section },
-        React.createElement(Text, { style: styles.sectionTitle }, labels.education),
         ...pdfEducation.map((edu, index) =>
           React.createElement(
             View,
             { key: index, style: styles.itemContainer, wrap: false },
+            // The heading travels with the first degree, so it never sits alone at the foot of a page.
+            index === 0 ? React.createElement(Text, { style: styles.sectionTitle }, labels.education) : null,
             React.createElement(
               View,
               { style: styles.itemHeader },
@@ -416,7 +434,7 @@ function createPdfDocument(
                 React.createElement(
                   Text,
                   { style: styles.itemDate },
-                  `${formatDate(edu.startDate, lang)} – ${formatDate(edu.endDate, lang)}`
+                  `${pdfDate(edu.startDate, lang)} – ${pdfDate(edu.endDate, lang)}`
                 )
               )
             ),
@@ -464,53 +482,30 @@ function createPdfDocument(
           )
         )
       ),
-      // Two columns: Skills and Languages/Certifications
+      // Languages, one line
       React.createElement(
         View,
-        { style: styles.twoColumn },
-        // Skills column
+        { style: styles.section },
+        React.createElement(Text, { style: styles.sectionTitle }, labels.languages),
         React.createElement(
-          View,
-          { style: [styles.section, styles.column] },
-          React.createElement(Text, { style: styles.sectionTitle }, labels.skills),
-          ...pdfSkills.slice(0, MAX_SKILL_CATEGORIES).map((category, index) =>
-            React.createElement(
-              View,
-              { key: index, style: styles.skillCategory },
-              React.createElement(Text, { style: styles.skillCategoryTitle }, `${t(category.name, lang)}:`),
-              React.createElement(Text, { style: styles.skillItem }, category.items.join(', '))
-            )
-          )
-        ),
-        // Languages and certifications column
-        React.createElement(
-          View,
-          { style: [styles.section, styles.columnRight] },
-          React.createElement(Text, { style: styles.sectionTitle }, labels.languages),
-          ...languages.map((language, index) =>
-            React.createElement(
-              View,
-              { key: index, style: styles.languageRow },
-              React.createElement(Text, { style: styles.languageName }, t(language.name, lang)),
-              React.createElement(
-                Text,
-                { style: styles.languageLevel },
-                `${t(language.level, lang)}${language.score ? ` (${language.score})` : ''}`
-              )
-            )
-          ),
-          pdfCerts.length > 0 && React.createElement(
-            View,
-            { style: { marginTop: 12 } },
-            React.createElement(Text, { style: styles.sectionTitle }, labels.certifications),
-            ...pdfCerts.slice(0, MAX_PDF_CERTIFICATIONS).map((cert, index) =>
-              React.createElement(
-                View,
-                { key: index, style: { marginBottom: 3 } },
-                React.createElement(Text, { style: styles.skillCategoryTitle }, cert.name),
-                React.createElement(Text, { style: styles.skillItem }, `${cert.issuer} • ${formatDate(cert.date, lang)}`)
-              )
-            )
+          Text,
+          { style: styles.skillLine },
+          languages
+            .map((language) => `${t(language.name, lang)}: ${t(language.level, lang)}${language.score ? ` (${language.score})` : ''}`)
+            .join(' · ')
+        )
+      ),
+      // Courses, one line each
+      pdfCerts.length > 0 && React.createElement(
+        View,
+        { style: styles.section },
+        React.createElement(Text, { style: styles.sectionTitle }, labels.certifications),
+        ...pdfCerts.slice(0, MAX_PDF_CERTIFICATIONS).map((cert, index) =>
+          React.createElement(
+            Text,
+            { key: index, style: styles.skillLine },
+            React.createElement(Text, { style: styles.skillCategoryTitle }, cert.name),
+            ` · ${cert.issuer} · ${pdfDate(cert.date, lang)}`
           )
         )
       )
