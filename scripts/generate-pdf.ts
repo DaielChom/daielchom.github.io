@@ -8,7 +8,7 @@ import { renderToFile } from '@react-pdf/renderer';
 import * as fs from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
-import yaml from 'js-yaml';
+import { load } from 'js-yaml';
 import React from 'react';
 import {
   Document,
@@ -540,7 +540,7 @@ async function main() {
   // Read YAML data
   const yamlPath = path.join(projectRoot, 'public', 'data', 'resume.yaml');
   const yamlContent = fs.readFileSync(yamlPath, 'utf-8');
-  const data = yaml.load(yamlContent) as ResumeDataRaw;
+  const data = load(yamlContent) as ResumeDataRaw;
 
   // Read titles.json
   const titlesPath = path.join(projectRoot, 'public', 'data', 'titles.json');
