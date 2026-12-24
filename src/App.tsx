@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import yaml from 'js-yaml';
+import { load } from 'js-yaml';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { useLanguage } from '@/context/language';
 import type { Labels, Language, Profile, ResumeDataRaw, TitlesData } from '@/types/resume';
@@ -25,8 +25,8 @@ import { About } from '@/components/About';
 import { Contact } from '@/components/Contact';
 import { Footer } from '@/components/Footer';
 
-const rawResume = yaml.load(resumeText) as ResumeDataRaw;
-const labels = yaml.load(labelsText) as Labels;
+const rawResume = load(resumeText) as ResumeDataRaw;
+const labels = load(labelsText) as Labels;
 const titles = titlesJson as unknown as TitlesData;
 
 function AppContent({ profile }: { profile: Profile }) {
