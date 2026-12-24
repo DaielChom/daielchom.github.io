@@ -15,8 +15,8 @@
       "en": "I build models and data products on Databricks for about 6M customers."
     },
     "de": {
-      "es": "Construyo el lakehouse y los pipelines que alimentan modelos, audiencias y productos de datos.",
-      "en": "I build the lakehouse and the pipelines that feed models, audiences and data products."
+      "es": "Construyo sobre Databricks los pipelines que alimentan modelos, audiencias y productos de datos.",
+      "en": "I build the Databricks pipelines that feed models, audiences and data products."
     }
   },
   "descriptions": {

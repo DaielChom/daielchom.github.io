@@ -20,11 +20,11 @@ hero:
 intro:
   title: { es: "En pocas palabras", en: "In short" }
   statement:
-    es: "Más de ocho años convirtiendo datos en productos. Hoy, en Farmatodo, construyo los datos, modelos y audiencias detrás del marketing para unos 6 millones de clientes, e impulso el uso de agentes de IA en el equipo, siempre bajo revisión humana."
-    en: "More than eight years turning data into products. Today, at Farmatodo, I build the data, models and audiences behind marketing for about 6M customers, and I drive the team's use of AI agents, always under human review."
+    es: "Más de ocho años convirtiendo datos en productos. Hoy, en Farmatodo, construyo los datos, modelos y audiencias detrás del marketing para unos 6 millones de clientes, y diseño las skills y los controles con los que el equipo usa agentes de IA, siempre bajo revisión humana."
+    en: "More than eight years turning data into products. Today, at Farmatodo, I build the data, models and audiences behind marketing for about 6M customers, and I design the skills and guardrails the team uses to work with AI agents, always under human review."
   statementDe:
-    es: "Más de ocho años convirtiendo datos en productos. Hoy, en Farmatodo, construyo la plataforma de datos sobre la que trabaja el equipo: el lakehouse en Databricks, el serving a Postgres y Redis y el CI/CD compartido, con la infraestructura en Terraform."
-    en: "More than eight years turning data into products. Today, at Farmatodo, I build the data platform the team works on: the Databricks lakehouse, serving to Postgres and Redis, and the shared CI/CD, with infrastructure in Terraform."
+    es: "Más de ocho años convirtiendo datos en productos. Hoy, en Farmatodo, construyo piezas clave de la plataforma de datos en Databricks: el serving a Postgres y Redis, el CI/CD compartido y el motor de audiencias, con la infraestructura en Terraform."
+    en: "More than eight years turning data into products. Today, at Farmatodo, I build key parts of the data platform on Databricks: serving to Postgres and Redis, the shared CI/CD and the audience engine, with infrastructure in Terraform."
   photoAlt: { es: "Daniel Carvajal Patiño", en: "Daniel Carvajal Patiño" }
   more: { es: "Ver lo que hago", en: "See what I do" }
 
