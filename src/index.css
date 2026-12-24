@@ -1583,6 +1583,10 @@ html {
   color: var(--on-dark-muted);
 }
 .footer__legal a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: max(2.25rem, 32px);
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
