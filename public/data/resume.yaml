@@ -492,6 +492,7 @@ certifications:
     kind: course  # curso con quiz (80 % o más), no el examen supervisado
     certificate: "https://credentials.databricks.com/50c03dcd-158a-4c4f-be0a-1405edfd814c"
     profiles: ["ml"]
+    pdf: ["ml"]
 
   - name: "Get Started with Databricks for Machine Learning"
     issuer: "Databricks Academy"
@@ -548,7 +549,7 @@ certifications:
     kind: course
     certificate: null
     profiles: ["ml"]
-    pdf: ["ml"]
+    # sin pdf: cedió su lugar a la insignia de MLOps de Databricks (máximo 4 por perfil)
 
   - name: "Big Data and Machine Learning Fundamentals"
     issuer: "Google Cloud Skills Boost"
