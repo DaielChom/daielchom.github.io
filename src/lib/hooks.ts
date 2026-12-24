@@ -1,18 +1,21 @@
 import { useEffect, useState } from 'react';
 
-/** Adds `is-in` to every [data-reveal] element once it scrolls into view; re-runs when `deps` change. */
+/**
+ * Sets `data-in` on every [data-reveal] element once it scrolls into view; re-runs when `deps` change.
+ * An attribute, not a class: React rewrites className on re-render and would hide the element again.
+ */
 export function useReveal(deps: unknown[] = []) {
   useEffect(() => {
-    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)'));
+    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-in])'));
     if (!('IntersectionObserver' in window)) {
-      items.forEach((el) => el.classList.add('is-in'));
+      items.forEach((el) => el.setAttribute('data-in', ''));
       return;
     }
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-in');
+            entry.target.setAttribute('data-in', '');
             observer.unobserve(entry.target);
           }
         }

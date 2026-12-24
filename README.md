@@ -20,7 +20,7 @@ Sitio personal bilingüe (español / inglés) con el CV en dos perfiles y sus PD
 | ML Engineer (por defecto) | `/` | `/en/` | `CV_Daniel_Carvajal_MLEngineer_{ES,EN}.pdf` |
 | Data Engineer | `/data-engineer/` | `/en/data-engineer/` | `CV_Daniel_Carvajal_DataEngineer_{ES,EN}.pdf` |
 
-Las rutas se definen en `src/lib/routes.ts`. Después de compilar, `scripts/build-routes.ts` copia el `index.html` a cada carpeta y le pone su título, descripción, URL canónica y enlaces `hreflang`. El botón de idioma lleva a la página equivalente del otro idioma. Los enlaces viejos con `?perfil=de&lang=en` se redirigen a la página nueva. El perfil Data Scientist se retiró: `/data-scientist/` cae en `404.html` y la app muestra el perfil ML.
+Las rutas se definen en `src/lib/routes.ts`. Después de compilar, `scripts/build-routes.ts` copia el `index.html` a cada carpeta y le pone su título, descripción, URL canónica y enlaces `hreflang`. El botón de idioma lleva a la página equivalente del otro idioma y, al final del pie, un enlace discreto lleva al otro perfil. Los enlaces viejos con `?perfil=de&lang=en` se redirigen a la página nueva. El perfil Data Scientist se retiró: `/data-scientist/` cae en `404.html` y la app muestra el perfil ML.
 
 ## Dónde cambian los textos
 

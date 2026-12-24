@@ -1,6 +1,7 @@
 import type { Labels, Language, ResumeData } from '@/types/resume';
 import { t } from '@/lib/format';
-import { PROFILE_LABELS, cvFileName } from '@/lib/profiles';
+import { PROFILES, PROFILE_LABELS, cvFileName } from '@/lib/profiles';
+import { pathFor } from '@/lib/routes';
 
 interface FooterProps {
   data: ResumeData;
@@ -87,6 +88,12 @@ export function Footer({ data, labels, lang }: FooterProps) {
         <p>
           © {new Date().getFullYear()} Daniel Carvajal Patiño. {t(f.updated, lang)} {formatDay(data.meta.lastUpdated, lang)}.
         </p>
+        {/* The only way to the other profile: quiet on purpose, so each page reads as one role. */}
+        {PROFILES.filter((p) => p !== data.profile).map((p) => (
+          <a key={p} href={pathFor(p, lang)}>
+            {t(labels.hero.viewAs, lang)} {t(PROFILE_LABELS[p], lang)}
+          </a>
+        ))}
       </div>
     </footer>
   );
