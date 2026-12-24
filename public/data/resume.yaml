@@ -64,13 +64,13 @@ summary:
   short:
     ml:
       es: >-
-        Machine Learning Engineer con más de 8 años llevando modelos a producción sobre Databricks y GCP: registro en MLflow
-        y Unity Catalog, inferencia batch, controles de calidad y un piloto contra grupo de control. En Farmatodo llevé a
+        Machine Learning Engineer con más de 8 años llevando datos y modelos a producción sobre Databricks y GCP: registro en MLflow
+        y Unity Catalog, inferencia batch, controles de calidad antes de publicar (silhouette, ARI) y monitoreo de modelos. En Farmatodo llevé a
         producción la segmentación y las reglas de churn para millones de clientes en dos países, y construí el motor de audiencias; en trading,
         2 estrategias de ML pasaron al mercado real. Investigación publicada en modelos generativos (GANs).
       en: >-
         Machine Learning Engineer with 8+ years taking data and models to production on Databricks and GCP: models registered
-        in MLflow and Unity Catalog, batch inference, pre-publish quality gates, and a pilot measured against a control group. At
+        in MLflow and Unity Catalog, batch inference, pre-publish quality gates (silhouette, ARI stability), and model monitoring. At
         Farmatodo I deployed segmentation and churn rules for millions of customers in two countries and built the marketing
         audience engine; before that, in trading, 2 ML strategies went live in the real market. Published research on
         generative models (GANs).
@@ -102,7 +102,8 @@ summary:
         centraliza y gobierna las audiencias de marketing, la segmentación de millones de clientes en Colombia y Venezuela,
         reglas de churn según el ciclo de compra de cada cliente y el resumen anual personalizado de los clientes, en sus
         ediciones 2023 y 2026. También creé la plataforma interna de analítica y la librería que usa todo el equipo, y
-        unifiqué el CI/CD. Desde inicios de 2026 trabajo en que el equipo use bien los agentes de IA: diseño las skills, los hooks
+        unifiqué el CI/CD. En el equipo somos dueños de cada producto desde que nace la idea hasta que marketing, retail u
+        operaciones lo usan. Desde inicios de 2026 trabajo en que el equipo use bien los agentes de IA: diseño las skills, los hooks
         y las reglas con los que trabajan; el agente propone código y una persona lo revisa y lo aprueba. Antes de Farmatodo fui data engineer en banca y, antes, estuve en trading, donde llevé 2 estrategias de machine learning de la simulación al mercado real e investigué
         datos sintéticos con GANs (investigación publicada en RIBAF, 2022).
       en: >-
@@ -114,7 +115,8 @@ summary:
         centralizes and governs marketing audiences, segmentation for millions of customers in Colombia and Venezuela,
         churn rules based on each customer's purchase cycle, and the 2023 and 2026 editions of the personalized
         customer year-in-review. I also created the internal analytics platform and the library the
-        whole team uses, and unified the CI/CD. Since early 2026 I have worked on making sure the team uses AI agents well: I design the skills, hooks and
+        whole team uses, and unified the CI/CD. Our team owns each product from the first idea until marketing, retail, or
+        operations are using it. Since early 2026 I have worked on making sure the team uses AI agents well: I design the skills, hooks and
         rules they work with; the agent proposes code, and a person reviews and approves it.
         Before Farmatodo I was a data engineer in banking, and before that I worked in trading, where I took 2 ML strategies from simulation to the real market and researched
         synthetic data with GANs (published in RIBAF, 2022).
@@ -164,25 +166,25 @@ experience:
     highlights:
       ml:
         es:
-          - "Desplegué la segmentación de clientes en dos países (7 segmentos de negocio, con seguimiento quincenal de quién cambia de segmento): modelos registrados en MLflow y Unity Catalog, con alias para promover versiones, e inferencia batch programada (PCA, KMeans)"
+          - "Desplegué la segmentación de clientes en dos países (7 segmentos de negocio): modelos registrados en MLflow y Unity Catalog, con alias para promover versiones, e inferencia batch programada (PCA, KMeans). Un seguimiento quincenal de cambios de segmento funciona como monitoreo: detecta inestabilidad del modelo, fallas en los datos o cambios reales en el comportamiento de los clientes"
           - "Sobre esa segmentación diseñé las reglas de churn para unos 4,7 millones de clientes con hábito de compra: umbrales estadísticos calibrados con los percentiles de los intervalos de compra de cada cliente y validados contra los clientes que realmente dejaron de comprar; estas reglas alimentan audiencias de retención"
-          - "Unifiqué el CI/CD de modelos y jobs en 7 repositorios de Databricks con un pipeline reutilizable para Asset Bundles que bloquea en producción todo job sin alertas de fallo, además de una librería Python compartida, y fijé las reglas de producción del equipo"
-          - "Implementé la medición de A/B tests (productos sugeridos, banners) y la atribución de impresiones digitales a compras, con ventanas configurables y deduplicación de identidad (funnel, conversión e ingreso estimado)"
+          - "Colideré la migración de los procesos de ciencia de datos a Databricks (proyecto de 3 equipos) y convertí los lineamientos que definí ahí en un CI/CD unificado para modelos y jobs en 7 repositorios: un pipeline reutilizable de Asset Bundles que bloquea en producción todo job sin alertas de fallo, y una librería Python compartida"
+          - "Construí el cálculo y el monitoreo de la atribución en los A/B tests de productos sugeridos y banners: impresiones digitales a compras, con ventanas configurables y deduplicación de identidad (funnel, conversión e ingreso estimado)"
           - "Desarrollé la segmentación de tiendas con controles antes de publicar (silhouette en holdout, estabilidad con ARI) y alertas diarias de productos con inventario en sistema que dejan de venderse, priorizadas por venta perdida esperada: en un piloto de 7 semanas, las alertas detectaron problemas de stock reales entre 1,4 y 2,2 veces más a menudo que un grupo de control aleatorio, según el país"
           - "Construí desde cero el motor de audiencias de marketing: cada audiencia se define una vez sobre 60 rasgos de cliente, con versión y dueño, y se publica sola en Amplitude, en vez de recrearse a mano en Braze. Migré las 48 audiencias activas con conteos idénticos y sumé 44 de retail media: el motor ya mantiene unos 30 millones de membresías de 6 millones de clientes, listas cada día antes de las 9 a. m. (Databricks, Delta SCD2, FastAPI)"
-          - "Creé la plataforma interna de analítica e IA de marketing, operaciones y CRM y sigo siendo su principal desarrollador. También entregué las ediciones 2023 y 2026 del resumen anual personalizado de compras de cada cliente (al estilo Spotify Wrapped); la de 2026 llegó a más de 5 millones de clientes en la app y por correo, servida desde Redis y una API en Cloud Run detrás de un WAF (Docker, Terraform, Cloud Armor)"
+          - "Creé la plataforma interna donde publicamos cada modelo nuevo para que marketing, retail y operaciones vean y analicen sus resultados, y sigo siendo su principal desarrollador. También entregué las ediciones 2023 y 2026 del resumen anual de compras (al estilo Spotify Wrapped); la de 2026 llegó a más de 5 millones de clientes (Redis, Cloud Run, Terraform)"
           - "Diseñé las reglas y herramientas con las que un equipo de 7 personas usa agentes LLM (Claude Code): 10 skills compartidas (una valida el Spark SQL generado), hooks que dejan los PR del agente en borrador hasta la revisión humana y conexión MCP a Databricks Genie"
-          - "Colideré la migración de los procesos de ciencia de datos a Databricks, en un proyecto de 3 equipos: hice trabajo técnico y definí los lineamientos y buenas prácticas para desarrollar y desplegar jobs y modelos. Antes participé en la primera versión del data lake en BigQuery. También arranqué la wiki técnica (unas 80 páginas) y doy mentoría a ingenieros junior y a una aprendiz"
+          - "Arranqué la wiki técnica del equipo (unas 80 páginas) y doy mentoría a ingenieros junior y a una aprendiz"
         en:
-          - "Deployed customer segmentation in two countries (7 business segments, with segment moves tracked every two weeks): models registered in MLflow and Unity Catalog, with aliases for version promotion, and scheduled batch inference (PCA, KMeans)"
+          - "Deployed customer segmentation in two countries (7 business segments): models registered in MLflow and Unity Catalog, with aliases for version promotion, and scheduled batch inference (PCA, KMeans). Biweekly segment-migration tracking works as monitoring, catching model instability, data issues, or real shifts in customer behavior"
           - "Designed churn rules on top of the segmentation for ~4.7M habitual buyers: statistical thresholds calibrated on the percentiles of each customer's purchase intervals and validated against customers who actually stopped buying; they feed retention audiences"
-          - "Unified CI/CD for models and jobs across 7 Databricks repositories with a reusable Asset Bundles pipeline that blocks any production job without failure alerts, plus a shared Python library, and set the team's production rules"
-          - "Implemented A/B test measurement (product suggestions, banners) and the attribution of digital impressions to purchases, with configurable windows and identity deduplication (funnel, conversion, estimated revenue)"
+          - "Co-led the migration of data science workloads to Databricks (a 3-team project) and turned the guidelines I set there into unified CI/CD for models and jobs across 7 repositories: a reusable Asset Bundles pipeline that blocks any production job without failure alerts, plus a shared Python library"
+          - "Built the attribution calculation and monitoring for product-suggestion and banner A/B tests: digital impressions to purchases, with configurable windows and identity deduplication (funnel, conversion, estimated revenue)"
           - "Developed store segmentation with pre-publish quality gates (holdout silhouette, ARI stability) and daily alerts for in-stock products that stop selling, ranked by expected lost sales; in a 7-week pilot, alerts flagged real stock problems 1.4–2.2× more often than a random control group, depending on the country"
           - "Built a marketing audience engine from scratch: each audience is defined once over 60 customer traits, versioned and owned, and auto-published to Amplitude instead of being rebuilt by hand in Braze. Migrated all 48 live audiences with identical counts and added 44 retail-media audiences; it now holds ~30M memberships for 6M customers, ready daily before 9 a.m. (Databricks, Delta SCD2, FastAPI)"
-          - "Created the internal analytics and AI platform for marketing, operations, and CRM and remain its main developer. Also delivered the 2023 and 2026 editions of the personalized year-in-review (a Spotify Wrapped-style recap of each customer's purchases); the 2026 one reached 5M+ customers in-app and by email, served from Redis and a Cloud Run API behind a WAF (Docker, Terraform, Cloud Armor)"
+          - "Created the internal platform where we publish every new model so marketing, retail, and operations can see and analyze its results, and remain its main developer. Also delivered the 2023 and 2026 editions of the purchase year-in-review (Spotify Wrapped-style); the 2026 one reached 5M+ customers (Redis, Cloud Run, Terraform)"
           - "Designed the rules and tooling a 7-person team uses to work with LLM agents (Claude Code): 10 shared skills, including one that validates generated Spark SQL, hooks that keep agent PRs as drafts until a person reviews them, and an MCP connection to Databricks Genie"
-          - "Co-led the migration of data science workloads to Databricks, within a 3-team project: did hands-on work and set the guidelines and best practices for building and deploying jobs and models. Before that, worked with the team on the first version of the BigQuery data lake. Also started the team's technical wiki (~80 pages) and currently mentor junior engineers and an apprentice"
+          - "Started the team's technical wiki (~80 pages) and mentor junior engineers and an apprentice"
       de:
         es:
           - "Diseñé la capa de serving de tablas gold a Postgres (Lakebase) y Redis: un patrón de un bundle por tabla que hoy usan más de 20 tablas y unos 50 jobs de sincronización, con carga atómica y verificación de conteos por muestreo"
@@ -266,11 +268,11 @@ experience:
     highlights:
       ml:
         es:
-          - "Diseñé y validé en simulación estrategias de trading con machine learning en metales, energía y agro; 2 pasaron al mercado real con la mesa de trading (Python, TensorFlow, PyTorch)"
+          - "Creé y validé en simulación estrategias de trading con machine learning en metales, energía y agro; 2 pasaron al mercado real con la mesa de trading (Python, TensorFlow, PyTorch)"
           - "Construí el simulador de estrategias en tiempo real: recibía precios de mercado cada segundo por socket y Apache ActiveMQ, y cada tick disparaba la predicción de los modelos, el cálculo de métricas y la orden simulada de compra o venta (Python)"
           - "Desarrollé modelos predictivos de series de tiempo para posicionar cartera en el mercado eléctrico español"
         en:
-          - "Designed and validated ML-driven algorithmic trading strategies in simulation for metals, energy, and agri commodities; 2 went live in the real market with the trading desk (Python, TensorFlow, PyTorch)"
+          - "Created and validated ML-driven algorithmic trading strategies in simulation for metals, energy, and agri commodities; 2 went live in the real market with the trading desk (Python, TensorFlow, PyTorch)"
           - "Built the real-time strategy simulator: it received market prices every second over a socket and Apache ActiveMQ, and each tick triggered model predictions, metric updates, and a simulated buy or sell order (Python)"
           - "Developed time-series predictive models for portfolio positioning in the Spanish power market"
       de:
