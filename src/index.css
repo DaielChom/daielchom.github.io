@@ -1904,7 +1904,7 @@ html {
       opacity 700ms var(--ease-out) var(--d, 0ms),
       transform 700ms var(--ease-out) var(--d, 0ms);
   }
-  .js [data-reveal].is-in {
+  .js [data-reveal][data-in] {
     opacity: 1;
     transform: none;
   }
