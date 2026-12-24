@@ -38,7 +38,7 @@ La regla de los perfiles está escrita al inicio de `resume.yaml`: una sola hist
 
 ## Stack
 
-React 18, TypeScript, Vite, CSS propio (Tailwind solo aporta el reset), `@react-pdf/renderer` y GitHub Actions para el despliegue en Pages.
+React 19, TypeScript, Vite, CSS propio (Tailwind solo aporta el reset), `@react-pdf/renderer` y GitHub Actions para el despliegue en Pages.
 
 ## Estructura
 
