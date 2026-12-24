@@ -65,7 +65,7 @@ summary:
     ml:
       es: >-
         Machine Learning Engineer con más de 8 años llevando datos y modelos a producción sobre Databricks y GCP: registro en MLflow
-        y Unity Catalog, inferencia batch, controles de calidad antes de publicar (silhouette, ARI) y monitoreo de modelos. En Farmatodo llevé a
+        y Unity Catalog, inferencia batch, controles de calidad antes de publicar (silhouette, estabilidad con ARI) y monitoreo de modelos. En Farmatodo llevé a
         producción la segmentación y las reglas de churn para millones de clientes en dos países, y construí el motor de audiencias; en trading,
         2 estrategias de ML pasaron al mercado real. Investigación publicada en modelos generativos (GANs).
       en: >-
@@ -95,8 +95,7 @@ summary:
     ml:
       es: >-
         Llevo más de ocho años trabajando con datos y machine learning, y lo que más me gusta es ver un modelo salir del
-        notebook y llegar a la gente. Entré a Farmatodo como científico de datos y trabajé con el equipo en la primera
-        versión del data lake en BigQuery. Después, cuando tres equipos
+        notebook y llegar a la gente. Entré a Farmatodo como científico de datos. Después, cuando tres equipos
         llevamos la plataforma a Databricks, colideré la migración de los procesos de ciencia de datos y definí los lineamientos
         para desarrollar y desplegar jobs y modelos. Construí el motor que
         centraliza y gobierna las audiencias de marketing, la segmentación de millones de clientes en Colombia y Venezuela,
@@ -108,8 +107,7 @@ summary:
         datos sintéticos con GANs (investigación publicada en RIBAF, 2022).
       en: >-
         I have spent more than eight years working with data and machine learning, and what I enjoy most is seeing a model
-        leave the notebook and reach people. I joined Farmatodo as a data scientist and worked with the team on the first version
-        of the BigQuery data lake. Later, when three teams
+        leave the notebook and reach people. I joined Farmatodo as a data scientist. Later, when three teams
         moved the platform to Databricks, I co-led the migration of the data science workloads and set the guidelines for
         building and deploying jobs and models. I built the engine that
         centralizes and governs marketing audiences, segmentation for millions of customers in Colombia and Venezuela,
@@ -126,7 +124,7 @@ summary:
         Farmatodo como científico de datos y trabajé con el equipo en la primera versión del data lake en BigQuery, alimentado
         desde Oracle, Braze, Amplitude y otras fuentes. Después, cuando tres equipos
         llevamos la plataforma a Databricks, colideré la migración de las ETL de integración (envíos a Braze, Qualtrics y Amplitude,
-        ingesta de Braze Currents) y después de los procesos de ciencia de datos, y definí los lineamientos para desarrollar y
+        ingesta de Braze Currents) y, más tarde, la de los procesos de ciencia de datos, y definí los lineamientos para desarrollar y
         desplegar jobs y modelos. Esos lineamientos se volvieron herramientas: ahora diseño la capa de serving que lleva
         las tablas gold a Postgres y Redis, el CI/CD reutilizable con el que despliegan 7 repositorios y la librería
         Python que los acompaña, con controles de gobierno que impiden que un job llegue a producción sin alertas. También
@@ -166,24 +164,24 @@ experience:
     highlights:
       ml:
         es:
-          - "Desplegué la segmentación de clientes en dos países (7 segmentos de negocio): modelos registrados en MLflow y Unity Catalog, con alias para promover versiones, e inferencia batch programada (PCA, KMeans). Un seguimiento quincenal de cambios de segmento funciona como monitoreo: detecta inestabilidad del modelo, fallas en los datos o cambios reales en el comportamiento de los clientes"
+          - "Desplegué la segmentación de clientes en dos países (7 segmentos de negocio): modelos registrados en MLflow y Unity Catalog, con alias para promover versiones, e inferencia batch programada (PCA, KMeans). Monté un seguimiento quincenal de cambios de segmento que funciona como monitoreo: detecta inestabilidad del modelo, fallas en los datos o cambios reales en el comportamiento de los clientes"
           - "Sobre esa segmentación diseñé las reglas de churn para unos 4,7 millones de clientes con hábito de compra: umbrales estadísticos calibrados con los percentiles de los intervalos de compra de cada cliente y validados contra los clientes que realmente dejaron de comprar; estas reglas alimentan audiencias de retención"
           - "Colideré la migración de los procesos de ciencia de datos a Databricks (proyecto de 3 equipos) y convertí los lineamientos que definí ahí en un CI/CD unificado para modelos y jobs en 7 repositorios: un pipeline reutilizable de Asset Bundles que bloquea en producción todo job sin alertas de fallo, y una librería Python compartida"
           - "Construí el cálculo y el monitoreo de la atribución en los A/B tests de productos sugeridos y banners: impresiones digitales a compras, con ventanas configurables y deduplicación de identidad (funnel, conversión e ingreso estimado)"
           - "Desarrollé la segmentación de tiendas con controles antes de publicar (silhouette en holdout, estabilidad con ARI) y alertas diarias de productos con inventario en sistema que dejan de venderse, priorizadas por venta perdida esperada: en un piloto de 7 semanas, las alertas detectaron problemas de stock reales entre 1,4 y 2,2 veces más a menudo que un grupo de control aleatorio, según el país"
           - "Construí desde cero el motor de audiencias de marketing: cada audiencia se define una vez sobre 60 rasgos de cliente, con versión y dueño, y se publica sola en Amplitude, en vez de recrearse a mano en Braze. Migré las 48 audiencias activas con conteos idénticos y sumé 44 de retail media: el motor ya mantiene unos 30 millones de membresías de 6 millones de clientes, listas cada día antes de las 9 a. m. (Databricks, Delta SCD2, FastAPI)"
           - "Creé la plataforma interna donde publicamos cada modelo nuevo para que marketing, retail y operaciones vean y analicen sus resultados, y sigo siendo su principal desarrollador. También entregué las ediciones 2023 y 2026 del resumen anual de compras (al estilo Spotify Wrapped); la de 2026 llegó a más de 5 millones de clientes (Redis, Cloud Run, Terraform)"
-          - "Diseñé las reglas y herramientas con las que un equipo de 7 personas usa agentes LLM (Claude Code): 10 skills compartidas (una valida el Spark SQL generado), hooks que dejan los PR del agente en borrador hasta la revisión humana y conexión MCP a Databricks Genie"
+          - "Definí las reglas y herramientas con las que un equipo de 7 personas usa agentes LLM (Claude Code): 10 skills compartidas (una valida el Spark SQL generado), hooks que dejan los PR del agente en borrador hasta la revisión humana y conexión MCP a Databricks Genie"
           - "Arranqué la wiki técnica del equipo (unas 80 páginas) y doy mentoría a ingenieros junior y a una aprendiz"
         en:
-          - "Deployed customer segmentation in two countries (7 business segments): models registered in MLflow and Unity Catalog, with aliases for version promotion, and scheduled batch inference (PCA, KMeans). Biweekly segment-migration tracking works as monitoring, catching model instability, data issues, or real shifts in customer behavior"
+          - "Deployed customer segmentation in two countries (7 business segments): models registered in MLflow and Unity Catalog, with aliases for version promotion, and scheduled batch inference (PCA, KMeans). Set up biweekly segment-migration tracking that works as monitoring, catching model instability, data issues, or real shifts in customer behavior"
           - "Designed churn rules on top of the segmentation for ~4.7M habitual buyers: statistical thresholds calibrated on the percentiles of each customer's purchase intervals and validated against customers who actually stopped buying; they feed retention audiences"
           - "Co-led the migration of data science workloads to Databricks (a 3-team project) and turned the guidelines I set there into unified CI/CD for models and jobs across 7 repositories: a reusable Asset Bundles pipeline that blocks any production job without failure alerts, plus a shared Python library"
           - "Built the attribution calculation and monitoring for product-suggestion and banner A/B tests: digital impressions to purchases, with configurable windows and identity deduplication (funnel, conversion, estimated revenue)"
           - "Developed store segmentation with pre-publish quality gates (holdout silhouette, ARI stability) and daily alerts for in-stock products that stop selling, ranked by expected lost sales; in a 7-week pilot, alerts flagged real stock problems 1.4–2.2× more often than a random control group, depending on the country"
           - "Built a marketing audience engine from scratch: each audience is defined once over 60 customer traits, versioned and owned, and auto-published to Amplitude instead of being rebuilt by hand in Braze. Migrated all 48 live audiences with identical counts and added 44 retail-media audiences; it now holds ~30M memberships for 6M customers, ready daily before 9 a.m. (Databricks, Delta SCD2, FastAPI)"
           - "Created the internal platform where we publish every new model so marketing, retail, and operations can see and analyze its results, and remain its main developer. Also delivered the 2023 and 2026 editions of the purchase year-in-review (Spotify Wrapped-style); the 2026 one reached 5M+ customers (Redis, Cloud Run, Terraform)"
-          - "Designed the rules and tooling a 7-person team uses to work with LLM agents (Claude Code): 10 shared skills, including one that validates generated Spark SQL, hooks that keep agent PRs as drafts until a person reviews them, and an MCP connection to Databricks Genie"
+          - "Set up the rules and tooling a 7-person team uses to work with LLM agents (Claude Code): 10 shared skills, including one that validates generated Spark SQL, hooks that keep agent PRs as drafts until a person reviews them, and an MCP connection to Databricks Genie"
           - "Started the team's technical wiki (~80 pages) and mentor junior engineers and an apprentice"
       de:
         es:
@@ -191,7 +189,7 @@ experience:
           - "Unifiqué el CI/CD de 7 repositorios de Databricks (unos 70 Asset Bundles) con un pipeline reutilizable y versionado cuyos controles de gobierno frenan todo despliegue sin alertas de fallo o sin service principal"
           - "Creé la librería Python compartida del equipo (MLflow, grants de Unity Catalog, Lakebase, Redis, monitoreo de jobs), usada por los 7 repositorios de Databricks y cubierta por más de 150 tests"
           - "Construí el motor de audiencias de marketing como fuente única y gobernada: unos 30 millones de membresías de 6 millones de clientes listas cada día antes de las 9 a. m., 48 audiencias migradas con conteos idénticos y 44 nuevas de retail media; plano de control en Postgres con permisos por fila (RLS), historial SCD2 en Delta, API en FastAPI y publicación automática en Amplitude"
-          - "Colideré en 2025, en un proyecto de 3 equipos, la migración de BigQuery a Databricks de las ETL de integración (envíos a Braze, Qualtrics y Amplitude, ingesta de Braze Currents) y después de los procesos de ciencia de datos (jobs en Terraform, capas medallion en Unity Catalog); definí los lineamientos y buenas prácticas de desarrollo y despliegue que luego llevé al CI/CD y a la librería compartida"
+          - "Colideré en 2025, en un proyecto de 3 equipos, la migración de BigQuery a Databricks de las ETL de integración (envíos a Braze, Qualtrics y Amplitude, ingesta de Braze Currents) y, después, la de los procesos de ciencia de datos (jobs en Terraform, capas medallion en Unity Catalog); definí los lineamientos y buenas prácticas de desarrollo y despliegue que luego llevé al CI/CD y a la librería compartida"
           - "Implementé la resolución de identidad de clientes entre app, e-commerce y tiendas con coincidencia determinista sobre identificadores de contacto normalizados (correo, teléfono en formato internacional E.164, documento)"
           - "Definí en Terraform la infraestructura del resumen anual de compras 2026, que llegó a más de 5 millones de clientes (Cloud Run, balanceador, Cloud Armor como WAF, Redis), y la de la plataforma interna de analítica"
           - "Diseñé las skills y los hooks con los que el equipo usa agentes LLM (Claude Code) con revisión humana obligatoria: validan Spark SQL, generan nuevas sincronizaciones y dejan los PR del agente en borrador; incluye conexión MCP a Databricks Genie"
