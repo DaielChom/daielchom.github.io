@@ -463,7 +463,7 @@ education:
 # 5. hidden: true = no aparece en ningún lado (queda como registro): cursos de
 #    más de 5 años que ya no cuentan, habilidades blandas, niveles de inglés
 #    por debajo del actual.
-# 6. El inglés no va aquí: el EF SET está en languages, con su enlace.
+# 6. El inglés no va aquí: el nivel está en languages.
 # 7. Siguiente paso recomendado: una certificación de Databricks (Data Engineer
 #    Associate o Machine Learning Associate) entraría primera en ml y de.
 # -----------------------------------------------------------------------------
@@ -486,6 +486,13 @@ certifications:
     pdf: ["ml"]
 
   # === DATABRICKS Y SPARK ===
+  - name: "Knowledge Badge - Machine Learning Operations"
+    issuer: "Databricks Academy"
+    date: "2026-05"
+    kind: course  # curso con quiz (80 % o más), no el examen supervisado
+    certificate: "https://credentials.databricks.com/50c03dcd-158a-4c4f-be0a-1405edfd814c"
+    profiles: ["ml"]
+
   - name: "Get Started with Databricks for Machine Learning"
     issuer: "Databricks Academy"
     date: "2026-05"
@@ -820,10 +827,9 @@ languages:
       es: "Inglés"
       en: "English"
     level:
-      es: "C1 Avanzado"
-      en: "C1 Advanced"
-    score: "EF SET"
-    certificate: "https://www.efset.org/cert/YLSHpu"
+      es: "B2 Intermedio alto"
+      en: "B2 Upper Intermediate"
+    certificate: null
 
 # -----------------------------------------------------------------------------
 # HABILIDADES TÉCNICAS
