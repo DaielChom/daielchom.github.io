@@ -76,17 +76,19 @@ summary:
         generative models (GANs).
     de:
       es: >-
-        Data Engineer con más de 8 años de experiencia: actualmente construyo plataformas en Databricks sobre GCP, y antes trabajé con AWS
-        en banca. En Farmatodo participé en la primera
-        versión del data lake, colideré la migración de los procesos de ciencia de datos a Databricks y hoy soy responsable de la capa de serving (tablas gold a Postgres
-        y Redis), el CI/CD compartido de 7 repositorios y el motor de audiencias, con la infraestructura en Terraform. A diario, la capa de serving y el motor
-        sincronizan más de 20 tablas gold y unos 30 millones de membresías.
+        Data Engineer con más de 8 años de experiencia, hoy en Databricks sobre GCP y antes en AWS en banca. En Farmatodo soy
+        responsable de la capa que lleva los datos a producción: serving de tablas gold a Postgres y Redis, CI/CD compartido de
+        7 repositorios, la librería Python común y el motor de audiencias, con la infraestructura en Terraform. Llegué a ese rol
+        coliderando la migración a Databricks de las ETL de integración y de los procesos de ciencia de datos, y convertí los
+        lineamientos que definí ahí en el CI/CD y la librería. A diario, la capa de serving y el motor sincronizan más de 20
+        tablas gold y unos 30 millones de membresías.
       en: >-
-        Data Engineer with 8+ years of experience: today I build platforms on Databricks (GCP), and before that I worked on
-        AWS in banking. At Farmatodo I worked on the
-        first version of the data lake, co-led the move of data science workloads to Databricks, and now own the serving layer (gold tables to Postgres and Redis), the shared
-        CI/CD for 7 repositories, and the audience engine, with infrastructure in Terraform. Every day, the serving layer and audience
-        engine sync 20+ gold tables and ~30M audience memberships.
+        Data Engineer with 8+ years of experience, today on Databricks (GCP) and before that on AWS in banking. At Farmatodo I
+        own the layer that takes data to production: serving gold tables to Postgres and Redis, shared CI/CD for 7
+        repositories, the common Python library, and the audience engine, with infrastructure in Terraform. I got there by
+        co-leading the migration of integration ETLs and data science workloads to Databricks, then turning the guidelines I
+        set there into the CI/CD and the library. Every day, the serving layer and audience engine sync 20+ gold tables and
+        ~30M audience memberships.
 
   # Versión completa para la sección "Sobre mí" de la web, una por perfil.
   full:
@@ -121,8 +123,9 @@ summary:
         Llevo más de ocho años trabajando con datos, y desde 2022 me dedico sobre todo a la ingeniería de datos. Entré a
         Farmatodo como científico de datos y trabajé con el equipo en la primera versión del data lake en BigQuery, alimentado
         desde Oracle, Braze, Amplitude y otras fuentes. Después, cuando tres equipos
-        llevamos la plataforma a Databricks, colideré la migración de los procesos de ciencia de datos y definí los lineamientos
-        para desarrollar y desplegar jobs y modelos. Ahora diseño la capa de serving que lleva
+        llevamos la plataforma a Databricks, colideré la migración de las ETL de integración (envíos a Braze, Qualtrics y Amplitude,
+        ingesta de Braze Currents) y después de los procesos de ciencia de datos, y definí los lineamientos para desarrollar y
+        desplegar jobs y modelos. Esos lineamientos se volvieron herramientas: ahora diseño la capa de serving que lleva
         las tablas gold a Postgres y Redis, el CI/CD reutilizable con el que despliegan 7 repositorios y la librería
         Python que los acompaña, con controles de gobierno que impiden que un job llegue a producción sin alertas. También
         construí el motor de audiencias de marketing. Desde inicios de 2026 diseño las skills, los hooks y las reglas con los que
@@ -132,8 +135,9 @@ summary:
         I have spent more than eight years working with data, and since 2022 I have focused mostly on data engineering. I joined
         Farmatodo as a data scientist and worked with the team on the first version of the BigQuery data lake, fed from Oracle,
         Braze, Amplitude, and other sources. Later, when three teams
-        moved the platform to Databricks, I co-led the migration of the data science workloads and set the guidelines for
-        building and deploying jobs and models. Today I design the serving layer that takes gold tables to Postgres and
+        moved the platform to Databricks, I co-led the migration of the integration ETLs (outputs to Braze, Qualtrics, and Amplitude,
+        Braze Currents ingestion) and then of the data science workloads, and set the guidelines for building and deploying jobs
+        and models. Those guidelines became tooling: today I design the serving layer that takes gold tables to Postgres and
         Redis, the reusable CI/CD used by 7 repositories, and the shared Python library behind them, with
         governance checks that keep any job without alerts out of production. I also built the
         marketing audience engine. Since early 2026 I have designed the skills, hooks and rules the team uses to work with AI agents, always with human review. Before that I extended Bancolombia's enterprise data warehouse and built the market-data
@@ -181,27 +185,27 @@ experience:
           - "Co-led the migration of data science workloads to Databricks, within a 3-team project: did hands-on work and set the guidelines and best practices for building and deploying jobs and models. Before that, worked with the team on the first version of the BigQuery data lake. Also started the team's technical wiki (~80 pages) and currently mentor junior engineers and an apprentice"
       de:
         es:
-          - "Colideré en 2025 la migración de los procesos de ciencia de datos de BigQuery a Databricks, en un proyecto de 3 equipos: hice trabajo técnico (jobs en Terraform, capas medallion en Unity Catalog, exportaciones diarias a Braze y Amplitude) y definí los lineamientos y buenas prácticas para desarrollar y desplegar jobs y modelos"
-          - "Implementé la resolución de identidad de clientes entre app, e-commerce y tiendas con coincidencia determinista sobre identificadores de contacto normalizados (correo, teléfono en formato internacional E.164, documento)"
-          - "Unifiqué el CI/CD de 7 repositorios de Databricks (unos 70 Asset Bundles) con un pipeline reutilizable y versionado cuyos controles de gobierno frenan todo despliegue sin alertas de fallo o sin service principal"
           - "Diseñé la capa de serving de tablas gold a Postgres (Lakebase) y Redis: un patrón de un bundle por tabla que hoy usan más de 20 tablas y unos 50 jobs de sincronización, con carga atómica y verificación de conteos por muestreo"
+          - "Unifiqué el CI/CD de 7 repositorios de Databricks (unos 70 Asset Bundles) con un pipeline reutilizable y versionado cuyos controles de gobierno frenan todo despliegue sin alertas de fallo o sin service principal"
           - "Creé la librería Python compartida del equipo (MLflow, grants de Unity Catalog, Lakebase, Redis, monitoreo de jobs), usada por los 7 repositorios de Databricks y cubierta por más de 150 tests"
           - "Construí el motor de audiencias de marketing como fuente única y gobernada: unos 30 millones de membresías de 6 millones de clientes listas cada día antes de las 9 a. m., 48 audiencias migradas con conteos idénticos y 44 nuevas de retail media; plano de control en Postgres con permisos por fila (RLS), historial SCD2 en Delta, API en FastAPI y publicación automática en Amplitude"
+          - "Colideré en 2025, en un proyecto de 3 equipos, la migración de BigQuery a Databricks de las ETL de integración (envíos a Braze, Qualtrics y Amplitude, ingesta de Braze Currents) y después de los procesos de ciencia de datos (jobs en Terraform, capas medallion en Unity Catalog); definí los lineamientos y buenas prácticas de desarrollo y despliegue que luego llevé al CI/CD y a la librería compartida"
+          - "Implementé la resolución de identidad de clientes entre app, e-commerce y tiendas con coincidencia determinista sobre identificadores de contacto normalizados (correo, teléfono en formato internacional E.164, documento)"
           - "Definí en Terraform la infraestructura del resumen anual de compras 2026, que llegó a más de 5 millones de clientes (Cloud Run, balanceador, Cloud Armor como WAF, Redis), y la de la plataforma interna de analítica"
           - "Diseñé las skills y los hooks con los que el equipo usa agentes LLM (Claude Code) con revisión humana obligatoria: validan Spark SQL, generan nuevas sincronizaciones y dejan los PR del agente en borrador; incluye conexión MCP a Databricks Genie"
-          - "Trabajé con el equipo en la primera versión del data lake por dominios (ítems, clientes, eventos, ventas) en BigQuery y Cloud SQL, con ingestas desde Oracle, Braze Currents (Cloud Functions, Airflow), Amplitude, Talon.One y Qualtrics, y cargas hacia Algolia"
           - "Escribí en 2023 los estándares de ingeniería del equipo (librerías Python versionadas por fuente, plantilla de ETL por capas, documentación por ETL); más adelante arranqué la wiki técnica del equipo (unas 80 páginas) y hoy doy mentoría técnica a ingenieros junior y a una aprendiz"
+          - "Trabajé con el equipo en la primera versión del data lake por dominios (ítems, clientes, eventos, ventas) en BigQuery y Cloud SQL, con ingestas desde Oracle, Braze Currents (Cloud Functions, Airflow), Amplitude, Talon.One y Qualtrics, y cargas hacia Algolia"
         en:
-          - "Co-led the 2025 migration of data science workloads from BigQuery to Databricks, within a 3-team project: did hands-on work (Terraform-defined jobs, medallion layers in Unity Catalog, daily exports to Braze and Amplitude) and set the guidelines and best practices for building and deploying jobs and models"
-          - "Implemented customer identity resolution across app, e-commerce, and stores with deterministic matching on normalized contact identifiers (email, E.164 phone, national ID)"
-          - "Unified CI/CD for 7 Databricks repositories (~70 Asset Bundles) with a reusable, versioned pipeline whose governance checks fail any deploy without failure alerts or a service principal"
           - "Designed the serving layer from gold tables to Postgres (Lakebase) and Redis: a one-bundle-per-table pattern now used by 20+ tables and ~50 sync jobs, with atomic loads and sampled count checks"
+          - "Unified CI/CD for 7 Databricks repositories (~70 Asset Bundles) with a reusable, versioned pipeline whose governance checks fail any deploy without failure alerts or a service principal"
           - "Created the team's shared Python library (MLflow, Unity Catalog grants, Lakebase, Redis, job monitoring), used by the 7 Databricks repositories and covered by 150+ tests"
           - "Built the marketing audience engine as one governed source: ~30M memberships for 6M customers ready daily before 9 a.m., 48 audiences migrated with identical counts, and 44 new retail-media audiences; a Postgres control plane with row-level security, SCD2 history in Delta, a FastAPI service, and auto-publishing to Amplitude"
+          - "Co-led the 2025 migration from BigQuery to Databricks within a 3-team project: first the integration ETLs (outputs to Braze, Qualtrics, and Amplitude, Braze Currents ingestion), then the data science workloads (Terraform-defined jobs, medallion layers in Unity Catalog); set the build-and-deploy guidelines I later turned into the shared CI/CD and library"
+          - "Implemented customer identity resolution across app, e-commerce, and stores with deterministic matching on normalized contact identifiers (email, E.164 phone, national ID)"
           - "Defined in Terraform the infrastructure for the 2026 purchase year-in-review, which reached 5M+ customers (Cloud Run, load balancer, Cloud Armor WAF, Redis), and for the internal analytics platform"
           - "Designed the skills and hooks the team uses to work with LLM agents (Claude Code) under mandatory human review: they validate Spark SQL, scaffold new syncs, and keep agent PRs as drafts; includes an MCP connection to Databricks Genie"
-          - "Worked with the team on the first version of the domain data lake (items, customers, events, sales) on BigQuery and Cloud SQL, ingesting from Oracle, Braze Currents (Cloud Functions, Airflow), Amplitude, Talon.One, and Qualtrics, and loading into Algolia"
           - "Wrote the team's engineering standards in 2023 (versioned Python libraries per source, a layered ETL template, per-ETL docs); later started the team's technical wiki (~80 pages) and now mentor junior engineers and an apprentice"
+          - "Worked with the team on the first version of the domain data lake (items, customers, events, sales) on BigQuery and Cloud SQL, ingesting from Oracle, Braze Currents (Cloud Functions, Airflow), Amplitude, Talon.One, and Qualtrics, and loading into Algolia"
     keywords:
       ml: ["Python", "SQL", "Databricks", "PySpark", "scikit-learn", "MLflow", "Unity Catalog", "FastAPI", "Redis", "Terraform", "GCP", "Claude Code", "MCP", "GitHub Actions"]
       de: ["Python", "SQL", "Databricks", "PySpark", "Delta Lake", "Unity Catalog", "Lakebase", "Airflow", "BigQuery", "Redis", "Terraform", "GCP", "Braze", "Amplitude", "GitHub Actions"]
